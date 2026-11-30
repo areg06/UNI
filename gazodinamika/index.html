@@ -1,41 +1,36 @@
 <!doctype html>
 <html lang="hy">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Գազադինամիկա</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..700&display=swap">
-<style>
-:root{--bg:#f6f7f7;--card:#fff;--fg:#1b2127;--muted:#5d6870;--line:#dde2e4;--accent:#2a4c9c}
-@media (prefers-color-scheme:dark){:root{--bg:#121619;--card:#1a2025;--fg:#e6eaec;--muted:#98a4ac;--line:#2c363c;--accent:#8fa9f2}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Noto Sans Armenian",system-ui,sans-serif;padding:40px 16px}
-main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
-h1{font-size:1.7rem;margin:0}
-p.sub{margin:4px 0 0;color:var(--muted)}
-.back{color:var(--muted);font-size:.95rem}
-.list{display:grid;gap:12px}
-a.card{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
-.card b{display:block;font-size:1.1rem;color:var(--accent)}
-.card span{color:var(--muted);font-size:.95rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="Ա. Ռ. Բարսեղյան, «Թերմոդինամիկա և ջերմափոխանակություն»">
+  <title>Գազադինամիկա · Համալսարան</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/home/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/home/subjects.css">
 </head>
-<body>
-<main>
-<a class="back" href="../">← Առարկաներ</a>
-<header><h1>Գազադինամիկա</h1><p class="sub">Ա. Ռ. Բարսեղյան, «Թերմոդինամիկա և ջերմափոխանակություն»</p></header>
-<div class="list">
-  <a class="card" href="Գազադինամիկա_միջանկյալ_1.html"><b>Միջանկյալ 1</b><span>24 հարց՝ պատասխաններով, քննության փորձ, քարտեր, թեստ, գազադինամիկական ֆունկցիաների հաշվիչ</span></a>
-  <a class="card" href="banadzever.html"><b>Բանաձևեր՝ մեկ էջում</b><span>24 հարցերի հիմնական բանաձևերը կրկնելու համար, տպվում է մեկ A4 էջով</span></a>
-  <a class="card" href="Գազադինամիկա_բանաձևեր.pdf"><b>Բանաձևեր (PDF)</b><span>Նույն բանաձևերի էջը՝ PDF ֆայլով, մեկ A4 թերթ</span></a>
-  <a class="card" href="Գազադինամիկա_բանաձևեր_քառորդ.pdf"><b>Բանաձևեր՝ A4-ի 1/4 չափով (PDF)</b><span>Մեկ թերթի վրա 4 փոքր օրինակ, կտրել մեջտեղից</span></a>
-  <a class="card" href="translation/gazadinamika_hy.html"><b>Դասագրքի հայերեն թարգմանություն</b><span>Ամբողջական թարգմանություն՝ տերմինաբանական բառարանով (HTML)</span></a>
-  <a class="card" href="translation/gazadinamika_hy.docx" download><b>Թարգմանությունը Word ձևաչափով</b><span>Խմբագրվող տեքստ, բանաձևեր և աղյուսակներ՝ բոլոր նկարներով (DOCX)</span></a>
-  <a class="card" href="Ջերմադինամիկա_և_ջերմափոխանցում_ՀԱՅ.pdf"><b>Թարգմանությունը PDF-ով</b><span>172 էջ, տպելու համար</span></a>
-  <a class="card" href="գազադինամիկա.pdf"><b>Բնագիր (ռուսերեն)</b><span>Термодинамика и теплопередача. Конспект лекций, 2017</span></a>
-</div>
-</main>
+<body class="subject-page">
+  <a class="skip-link" href="#materials">Անցնել նյութերին</a>
+  <div class="site-wrap">
+    <header class="site-header"><a class="brand" href="../" aria-label="Համալսարան․ գլխավոր էջ"><svg class="brand-mark" viewBox="0 0 40 44" aria-hidden="true"><path d="m3 29 17-9 17 9-17 10Z"/><path d="m3 21 17-9 17 9-17 10Z"/><path d="m3 13 17-9 17 9-17 10Z"/></svg><span>համալսարան<span class="brand-dot">․</span></span></a><nav aria-label="Հիմնական ցանկ"><a href="../">← Առարկաներ</a><a class="repo-link" href="https://github.com/areg06/UNI" target="_blank" rel="noreferrer">Պահոցը <span aria-hidden="true">↗</span></a></nav></header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Էջի դիրքը"><a href="../">Առարկաներ</a><span aria-hidden="true">/</span><span aria-current="page">Գազադինամիկա</span></nav>
+      <section class="subject-hero" aria-labelledby="subject-title"><div class="subject-intro"><p class="eyebrow"><span class="little-star" aria-hidden="true">✳</span> ՈՒՍՈՒՄՆԱԿԱՆ ՀԱՎԱՔԱԾՈՒ / 04</p><h1 id="subject-title">Գազադինամիկա</h1><p class="subject-summary">Ա. Ռ. Բարսեղյան, «Թերմոդինամիկա և ջերմափոխանակություն»</p><a class="explore-link" href="#materials">Անցնել նյութերին <span aria-hidden="true">↓</span></a></div><figure class="subject-figure"><div class="subject-illustration gas-art" aria-hidden="true"><svg class="nozzle-art" viewBox="0 0 480 235"><defs><linearGradient id="gas-flow"><stop stop-color="#bccfca" stop-opacity=".12"/><stop offset=".5" stop-color="#6c9b91" stop-opacity=".3"/><stop offset="1" stop-color="#a1c5b9" stop-opacity=".06"/></linearGradient></defs><path class="nozzle-fill" d="M55 55C130 55 155 94 215 94S320 40 425 40v145c-105 0-150-54-210-54S130 170 55 170Z"/><g class="flow-lines"><path d="M25 68c110 0 132 32 190 32s131-46 240-46M25 89c110 0 132 19 190 19s131-25 240-25M25 112h430M25 135c110 0 132-19 190-19s131 25 240 25M25 157c110 0 132-32 190-32s131 46 240 46"/></g><g class="nozzle-wall"><path d="M55 48c75 0 100 39 160 39S320 33 425 33M55 177c75 0 100-39 160-39s105 54 210 54"/><path d="M55 55c75 0 100 39 160 39S320 40 425 40M55 170c75 0 100-39 160-39s105 54 210 54"/></g><g class="flow-arrows"><path d="M70 112h40m-8-5 8 5-8 5M200 112h30m-8-5 8 5-8 5M355 112h50m-8-5 8 5-8 5"/></g><g class="flow-labels"><text x="72" y="211">p₁, v₁</text><text x="227" y="66">M = 1</text><text x="368" y="217">p₂, v₂</text><path d="M221 70v13"/></g></svg></div><figcaption>Գազեր և շարժում</figcaption></figure></section>
+      <section class="resource-section" id="materials" tabindex="-1" aria-labelledby="resources-title"><div class="resource-heading"><div><p class="eyebrow">ՏԵՍՈՒԹՅՈՒՆԻՑ՝ ԴԵՊԻ ԿԻՐԱՌՈՒՄ</p><h2 id="resources-title">Բաժնի նյութերը</h2></div><span class="resource-count">08 նյութ</span></div><div class="resource-grid">
+        <a class="resource-card" href="Գազադինամիկա_միջանկյալ_1.html"><div class="resource-top"><span>Ուսումնական նյութ</span><span aria-hidden="true">01</span></div><div class="resource-copy"><b>Միջանկյալ 1</b><span>24 հարց՝ պատասխաններով, քննության փորձ, քարտեր, թեստ, գազադինամիկական ֆունկցիաների հաշվիչ</span></div><div class="resource-action"><span>Բացել նյութը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="banadzever.html"><div class="resource-top"><span>Ուսումնական նյութ</span><span aria-hidden="true">02</span></div><div class="resource-copy"><b>Բանաձևեր՝ մեկ էջում</b><span>24 հարցերի հիմնական բանաձևերը կրկնելու համար, տպվում է մեկ A4 էջով</span></div><div class="resource-action"><span>Բացել նյութը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="Գազադինամիկա_բանաձևեր.pdf"><div class="resource-top"><span>PDF</span><span aria-hidden="true">03</span></div><div class="resource-copy"><b>Բանաձևեր (PDF)</b><span>Նույն բանաձևերի էջը՝ PDF ֆայլով, մեկ A4 թերթ</span></div><div class="resource-action"><span>Բացել PDF-ը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="Գազադինամիկա_բանաձևեր_քառորդ.pdf"><div class="resource-top"><span>PDF</span><span aria-hidden="true">04</span></div><div class="resource-copy"><b>Բանաձևեր՝ A4-ի 1/4 չափով (PDF)</b><span>Մեկ թերթի վրա 4 փոքր օրինակ, կտրել մեջտեղից</span></div><div class="resource-action"><span>Բացել PDF-ը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="translation/gazadinamika_hy.html"><div class="resource-top"><span>Ուսումնական նյութ</span><span aria-hidden="true">05</span></div><div class="resource-copy"><b>Դասագրքի հայերեն թարգմանություն</b><span>Ամբողջական թարգմանություն՝ տերմինաբանական բառարանով (HTML)</span></div><div class="resource-action"><span>Բացել նյութը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="translation/gazadinamika_hy.docx" download><div class="resource-top"><span>Փաստաթուղթ</span><span aria-hidden="true">06</span></div><div class="resource-copy"><b>Թարգմանությունը Word ձևաչափով</b><span>Խմբագրվող տեքստ, բանաձևեր և աղյուսակներ՝ բոլոր նկարներով (DOCX)</span></div><div class="resource-action"><span>Ներբեռնել փաստաթուղթը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="Ջերմադինամիկա_և_ջերմափոխանցում_ՀԱՅ.pdf"><div class="resource-top"><span>PDF</span><span aria-hidden="true">07</span></div><div class="resource-copy"><b>Թարգմանությունը PDF-ով</b><span>172 էջ, տպելու համար</span></div><div class="resource-action"><span>Բացել PDF-ը</span><span aria-hidden="true">↗</span></div></a>
+        <a class="resource-card" href="գազադինամիկա.pdf"><div class="resource-top"><span>PDF</span><span aria-hidden="true">08</span></div><div class="resource-copy"><b>Բնագիր (ռուսերեն)</b><span>Термодинамика и теплопередача. Конспект лекций, 2017</span></div><div class="resource-action"><span>Բացել PDF-ը</span><span aria-hidden="true">↗</span></div></a>
+      </div></section>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="../">համալսարան<span>․</span></a><span>Հասկանալ այն, ինչ սովորում ենք։</span><a href="../">Բոլոր առարկաները <span aria-hidden="true">↗</span></a></footer>
+  </div>
 </body>
 </html>
