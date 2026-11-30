@@ -1,38 +1,99 @@
 <!doctype html>
 <html lang="hy">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Համալսարան · առարկաներ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..700&display=swap">
-<style>
-:root{--bg:#f6f7f7;--card:#fff;--fg:#1b2127;--muted:#5d6870;--line:#dde2e4;--accent:#2a4c9c}
-@media (prefers-color-scheme:dark){:root{--bg:#121619;--card:#1a2025;--fg:#e6eaec;--muted:#98a4ac;--line:#2c363c;--accent:#8fa9f2}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Noto Sans Armenian",system-ui,sans-serif;padding:40px 16px}
-main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
-h1{font-size:1.7rem;margin:0}
-p.sub{margin:4px 0 0;color:var(--muted)}
-.list{display:grid;gap:12px}
-a.card{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
-.card b{display:block;font-size:1.1rem;color:var(--accent)}
-.card span{color:var(--muted);font-size:.95rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="Համալսարանական առարկաների քո հավաքածուն․ դասախոսություններ, հաշվարկներ, գծագրեր և լաբորատոր աշխատանքներ՝ հայերեն։">
+  <title>Համալսարան · սովորելու քո տարածքը</title>
+  <link rel="icon" type="image/svg+xml" href="assets/home/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/home/home.css">
+  <script src="assets/home/home.js" defer></script>
 </head>
 <body>
-<main>
-<header><h1>Առարկաներ</h1><p class="sub">Բոլոր առարկաների աշխատանքները մեկ տեղում</p></header>
-<div class="list">
-  <a class="card" href="nyutagitutyun/"><b>Նյութագիտություն</b><span>Դասախոսություններ 1–7, առաջին միջանկյալի հարցեր և պատասխաններ</span></a>
-  <a class="card" href="meqenamaseri tesutyun/"><b>Մեքենամասերի տեսություն</b><span>Ռեդուկտորի կինեմատիկական և ատամնանիվների հաշվարկ, բացատրություն</span></a>
-  <a class="card" href="kursayin ashxatanq/Variant1/"><b>Կուրսային աշխատանք (ՄՄՏ)</b><span>Տարբերակ 1՝ աշխատանքը, բացատրությունը, A3 գծագրեր, տետրում գրելու</span></a>
-  <a class="card" href="gazodinamika/"><b>Գազադինամիկա</b><span>Առաջին միջանկյալի հարցեր և պատասխաններ, դասագրքի հայերեն թարգմանություն</span></a>
-  <a class="card" href="jermatexnika/"><b>Ջերմատեխնիկա</b><span>Գործնական աշխատանք՝ թերմոդինամիկական ցիկլի հաշվարկ (տարբերակ 10), բացատրություն</span></a>
-  <a class="card" href="chapagrutyun/"><b>Չափագրություն</b><span>Դասախոսությունների նշումներ՝ թույլտվածքներ և նստվածքներ (թվայնացված տետրից)</span></a>
-  <a class="card" href="hidravlika/"><b>Հիդրավլիկա</b><span>Լաբորատոր աշխատանքներ (Բեռնուլիի հավասարում, գոլորշացման ջերմաստիճան), առաջին միջանկյալ</span></a>
-</div>
-</main>
+  <a class="skip-link" href="#subjects">Անցնել առարկաներին</a>
+  <div class="site-wrap">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Համալսարան․ գլխավոր էջ">
+        <svg class="brand-mark" viewBox="0 0 40 44" aria-hidden="true"><path d="m3 29 17-9 17 9-17 10Z"/><path d="m3 21 17-9 17 9-17 10Z"/><path d="m3 13 17-9 17 9-17 10Z"/></svg>
+        <span>համալսարան<span class="brand-dot">․</span></span>
+      </a>
+      <nav aria-label="Հիմնական ցանկ"><a class="nav-subjects" href="#subjects">Առարկաներ</a><a class="repo-link" href="https://github.com/areg06/UNI" target="_blank" rel="noreferrer">Պահոցը <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="little-star" aria-hidden="true">✳</span> ԱՐԵԳԻ ՈՒՍՈՒՄՆԱԿԱՆ ՏԱՐԱԾՔԸ</p>
+          <h1 id="intro-title">Տեսությունից՝<br><em>դեպի կիրառում։</em></h1>
+          <p class="intro-description">Դասեր, հաշվարկներ ու գծագրեր՝ մեկ տեղում։<br>Ամեն բարդ թեմա սկսվում է մի պարզ քայլից։</p>
+          <a class="explore-link" href="#subjects">Ընտրել առարկան <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-middle"></div><div class="orbit orbit-inner"></div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span>
+          <div class="drawing-sheet"><span class="sheet-corner">01 / ԷՍՔԻԶ</span><svg viewBox="0 0 200 220"><g class="sheet-guide"><path d="M30 177H178M45 32V190M45 147 142 65M45 147H163"/><circle cx="87" cy="113" r="54"/><path d="m30 185 6-4m126 4 6-4M31 177v16m137-16v16M33 188h133"/></g><path class="sheet-link" d="m45 147 42-34 55-48 21 82Z"/><path class="sheet-link thin" d="m87 113 76 34"/><g class="sheet-joint"><circle cx="45" cy="147" r="5"/><circle cx="87" cy="113" r="5"/><circle cx="142" cy="65" r="5"/><circle cx="163" cy="147" r="5"/></g><g class="sheet-label"><text x="28" y="143">A</text><text x="82" y="99">B</text><text x="146" y="57">C</text><text x="169" y="145">D</text><text x="86" y="204">μ = 1:2</text></g></svg></div>
+          <div class="notebook"><div class="notebook-spine"></div><div class="notebook-frame"><span class="notebook-top">ՄՏՔԻՑ՝ ԳԾԱԳԻՐ</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><ellipse cx="50" cy="50" rx="15" ry="38" transform="rotate(40 50 50)"/><path d="M12 50h76M50 12v76"/><circle class="notebook-point" cx="50" cy="50" r="5"/></svg><strong>Հասկանալ։<br>Կառուցել։</strong><span class="notebook-bottom">ՀԱՄԱԼՍԱՐԱՆ / ՆՇՈՒՄՆԵՐ</span></div></div>
+          <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><span class="art-caption">ԱՄԵՆ ԻՆՉ ՍԿՍՎՈՒՄ Է ՀԱՐՑԻՑ։</span>
+        </div>
+      </section>
+      <section class="collection" id="subjects" tabindex="-1" aria-labelledby="collection-title">
+        <div class="collection-heading"><div><p class="eyebrow">ՔՈ ՈՒՍՈՒՄՆԱԿԱՆ ՀԱՎԱՔԱԾՈՒՆ</p><h2 id="collection-title">Այսօր ի՞նչ ենք սովորում։</h2></div><span class="subject-count"><i aria-hidden="true"></i><span id="subject-count">07 առարկա</span></span></div>
+        <div class="collection-toolbar" id="collection-tools" hidden>
+          <div class="filters" role="group" aria-label="Զտել առարկաները"><button class="filter active" type="button" data-filter="all" aria-pressed="true">Բոլորը <span>7</span></button><button class="filter" type="button" data-filter="study" aria-pressed="false">Դասեր <span>3</span></button><button class="filter" type="button" data-filter="practice" aria-pressed="false">Գործնական <span>4</span></button></div>
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Փնտրել առարկաների և նյութերի մեջ</span><input id="subject-search" type="search" placeholder="Գտնել առարկան…" autocomplete="off"></label>
+        </div>
+        <p class="sr-only" id="filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="subject-grid">
+          <a class="subject-card materials-card" aria-labelledby="subject-materials" href="nyutagitutyun/" data-category="study">
+            <div class="subject-art materials-art" aria-hidden="true"><span class="art-label">ՆՅՈՒԹԻ ՆԵՐՍՈՒՄ</span><span class="art-number">01 / 07</span>
+              <svg class="lattice-art" viewBox="0 0 480 235"><defs><radialGradient id="atom"><stop stop-color="#f4dfac"/><stop offset="1" stop-color="#c9b075"/></radialGradient></defs><g class="lattice-orbits"><ellipse cx="240" cy="120" rx="180" ry="88"/><ellipse cx="240" cy="120" rx="210" ry="109"/></g><g class="lattice-back"><path d="m158 162 82-47 82 47M240 22v93m-82 47V69m164 93V69M240 115v94"/></g><g class="lattice-lines"><path d="m240 22 82 47v93l-82 47-82-47V69Zm-82 47 82 47 82-47m-82 47v93M158 162l82-47 82 47"/></g><g class="lattice-atoms"><circle cx="240" cy="22" r="10"/><circle cx="158" cy="69" r="10"/><circle cx="322" cy="69" r="10"/><circle cx="158" cy="162" r="10"/><circle cx="322" cy="162" r="10"/><circle cx="240" cy="209" r="10"/><circle cx="240" cy="115" r="13"/></g><g class="science-notes"><text x="64" y="164">Fe</text><text x="365" y="80">α</text><path d="M78 177h31m-15-15v30M366 149h30m-15-15v30"/></g></svg>
+              <span class="art-caption">ԿԱՌՈՒՑՎԱԾՔԻՑ՝ ՀԱՏԿՈՒԹՅՈՒՆ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">◈</span> Նյութեր և կառուցվածքներ</p><h3 id="subject-materials">Նյութագիտություն</h3><p class="subject-description">Նյութերի կառուցվածքն ու հատկությունները․ դասախոսություններ <span class="keep-together">1–7</span> և առաջին միջանկյալի հարցերն ու պատասխանները։</p><div class="subject-tags"><span>Դասախոսություններ</span><span>Միջանկյալ 1</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Կարդալ ու ամրապնդել</span></div></div>
+          </a>
+          <a class="subject-card machine-card" aria-labelledby="subject-machines" href="meqenamaseri tesutyun/" data-category="practice">
+            <div class="subject-art machine-art" aria-hidden="true"><span class="art-label">ՇԱՐԺՄԱՆ ՏՐԱՄԱԲԱՆՈՒԹՅՈՒՆԸ</span><span class="art-number">02 / 07</span>
+              <svg class="gear-art" viewBox="0 0 480 235"><g class="draft-lines"><path d="M80 140h320M195 15v203M312 35v180"/><circle cx="195" cy="133" r="85"/><circle cx="312" cy="108" r="54"/><path d="M117 226v-14m156 14v-14m-153 7h150M124 215l-7 8m156-8-7 8"/></g><g class="gear-big"><path class="gear-body" d="m181 61 28 0 4 14 13 5 13-8 20 20-8 13 5 13 14 4v28l-14 4-5 13 8 13-20 20-13-8-13 5-4 14h-28l-4-14-13-5-13 8-20-20 8-13-5-13-14-4v-28l14-4 5-13-8-13 20-20 13 8 13-5Z"/><circle class="gear-inner" cx="195" cy="136" r="42"/><circle class="gear-hub" cx="195" cy="136" r="14"/><path class="gear-detail" d="M195 103v18m0 30v18m-33-33h18m30 0h18"/></g><g class="gear-small"><path class="gear-body" d="M302 60h20l3 11 11 5 11-5 14 14-6 10 5 11 10 3v20l-11 3-5 11 5 11-14 14-10-6-11 5-3 10h-20l-3-11-11-5-11 5-14-14 6-10-5-11-10-3v-20l11-3 5-11-5-11 14-14 10 6 11-5Z" transform="translate(8 -9) scale(.98)"/><circle class="gear-inner" cx="314" cy="107" r="27"/><circle class="gear-hub" cx="314" cy="107" r="9"/></g><g class="draft-labels"><text x="78" y="76">n₁</text><path d="M83 84q-17 30 7 45m-1-10 1 10-10-1"/><text x="364" y="177">i = n₁/n₂</text></g></svg>
+              <span class="art-caption">ՀԱՇՎԱՐԿԻՑ՝ ՌԵԴՈՒԿՏՈՐ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">⚙</span> Մեխանիկա և նախագծում</p><h3 id="subject-machines">Մեքենամասերի տեսություն</h3><p class="subject-description">Ռեդուկտորի կինեմատիկական և ատամնանիվների հաշվարկ, քայլ առ քայլ բացատրություն ու A3 հարմարադասում։</p><div class="subject-tags"><span>Հաշվարկներ</span><span>A3 գծագիր</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Հասկանալ ու նախագծել</span></div></div>
+          </a>
+          <a class="subject-card coursework-card" aria-labelledby="subject-coursework" href="kursayin ashxatanq/Variant1/" data-category="practice">
+            <div class="subject-art coursework-art" aria-hidden="true"><span class="art-label">ԿԵՏԻՑ՝ ՄԵԽԱՆԻԶՄ</span><span class="art-number">03 / 07</span>
+              <svg class="linkage-art" viewBox="0 0 480 235"><g class="linkage-grid"><path d="M65 55h350M65 95h350M65 135h350M65 175h350M100 30v175M160 30v175M220 30v175M280 30v175M340 30v175M400 30v175"/></g><g class="linkage-trace"><circle cx="138" cy="154" r="66"/><path d="M138 154 111 94l137-11 94 72M138 154l54-38 104 26 47 13M80 154h320"/></g><path class="linkage-fill" d="m138 154 54-92 95 44 56 48Z"/><path class="linkage-bars" d="m138 154 54-92 95 44 56 48M192 62l64 107 31-63"/><g class="linkage-joints"><circle cx="138" cy="154" r="8"/><circle cx="192" cy="62" r="8"/><circle cx="287" cy="106" r="8"/><circle cx="343" cy="154" r="8"/><circle cx="256" cy="169" r="6"/></g><g class="linkage-ground"><path d="m138 163-13 19h26Zm205 0-13 19h26ZM119 187h38m168 0h38M122 187l-5 7m16-7-5 7m16-7-5 7m16-7-5 7m177-7-5 7m16-7-5 7m16-7-5 7m16-7-5 7"/></g><g class="linkage-labels"><text x="118" y="148">A</text><text x="188" y="43">B</text><text x="293" y="95">C</text><text x="351" y="147">D</text><text x="83" y="79">φ</text><text x="374" y="67">ω</text></g></svg>
+              <span class="art-caption">ՏԱՐԲԵՐԱԿ 1 · ՉՈՐՍ ԹԵՐԹ · ՔԱՅԼ ԱՌ ՔԱՅԼ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">⌁</span> Մեքենաների և մեխանիզմների տեսություն</p><h3 id="subject-coursework">Կուրսային աշխատանք <span class="title-detail">ՄՄՏ</span></h3><p class="subject-description">Տարբերակ 1-ի աշխատանքը՝ տետրում գրելուց մինչև չորս գծագրերը։ Բացատրություններ և գծագրերի հայերեն տեսադաս։</p><div class="subject-tags"><span>Տարբերակ 1</span><span>Գծագրեր</span><span>Տեսադաս</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Հերթով, մինչև վերջ</span></div></div>
+          </a>
+          <a class="subject-card gas-card" aria-labelledby="subject-gas" href="gazodinamika/" data-category="study">
+            <div class="subject-art gas-art" aria-hidden="true"><span class="art-label">ՀՈՍՔԻ ՀԵՏՔԵՐՈՎ</span><span class="art-number">04 / 07</span>
+              <svg class="nozzle-art" viewBox="0 0 480 235"><defs><linearGradient id="gas-flow"><stop stop-color="#bccfca" stop-opacity=".12"/><stop offset=".5" stop-color="#6c9b91" stop-opacity=".3"/><stop offset="1" stop-color="#a1c5b9" stop-opacity=".06"/></linearGradient></defs><path class="nozzle-fill" d="M55 55C130 55 155 94 215 94S320 40 425 40v145c-105 0-150-54-210-54S130 170 55 170Z"/><g class="flow-lines"><path d="M25 68c110 0 132 32 190 32s131-46 240-46M25 89c110 0 132 19 190 19s131-25 240-25M25 112h430M25 135c110 0 132-19 190-19s131 25 240 25M25 157c110 0 132-32 190-32s131 46 240 46"/></g><g class="nozzle-wall"><path d="M55 48c75 0 100 39 160 39S320 33 425 33M55 177c75 0 100-39 160-39s105 54 210 54"/><path d="M55 55c75 0 100 39 160 39S320 40 425 40M55 170c75 0 100-39 160-39s105 54 210 54"/></g><g class="flow-arrows"><path d="M70 112h40m-8-5 8 5-8 5M200 112h30m-8-5 8 5-8 5M355 112h50m-8-5 8 5-8 5"/></g><g class="flow-labels"><text x="72" y="211">p₁, v₁</text><text x="227" y="66">M = 1</text><text x="368" y="217">p₂, v₂</text><path d="M221 70v13"/></g></svg>
+              <span class="art-caption">ՃՆՇՈՒՄ · ԱՐԱԳՈՒԹՅՈՒՆ · ՇԱՐԺՈՒՄ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">↝</span> Գազեր և շարժում</p><h3 id="subject-gas">Գազադինամիկա</h3><p class="subject-description">Գազերի շարժման հիմունքները․ դասագրքի հայերեն թարգմանություն և առաջին միջանկյալի հարցերն ու պատասխանները։</p><div class="subject-tags"><span>Դասագիրք</span><span>Թարգմանություն</span><span>Միջանկյալ 1</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Հոսքի օրենքները</span></div></div>
+          </a>
+          <a class="subject-card heat-card" aria-labelledby="subject-heat" href="jermatexnika/" data-category="practice">
+            <div class="subject-art heat-art" aria-hidden="true"><span class="art-label">ԷՆԵՐԳԻԱՅԻ ՓՈԽԱԿԵՐՊՈՒՄՆԵՐԸ</span><span class="art-number">05 / 07</span>
+              <svg class="cycle-art" viewBox="0 0 480 235"><defs><linearGradient id="cycle-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c1845c" stop-opacity=".3"/><stop offset="1" stop-color="#c1845c" stop-opacity=".06"/></linearGradient></defs><g class="cycle-grid"><path d="M120 56h240M120 99h240M120 142h240M164 28v161M220 28v161M276 28v161M332 28v161"/></g><path class="cycle-area" d="M153 66h113c9 19 25 63 65 97-76 0-126-14-178-34Z"/><g class="cycle-axes"><path d="M108 27v168h267m-5-5 5 5-5 5M103 33l5-6 5 6"/></g><path class="cycle-path" d="M153 66h113c9 19 25 63 65 97-76 0-126-14-178-34Z"/><g class="cycle-direction"><path d="m202 61 8 5-8 5m83 45 8 3 1-9m-59 51-7-7 10-3m-90-49 5-8 5 8"/></g><g class="cycle-points"><circle cx="153" cy="66" r="4"/><circle cx="266" cy="66" r="4"/><circle cx="331" cy="163" r="4"/><circle cx="153" cy="129" r="4"/></g><g class="cycle-labels"><text x="139" y="53">1</text><text x="274" y="57">2</text><text x="340" y="169">3</text><text x="133" y="139">4</text><text x="86" y="29">p</text><text x="378" y="202">v</text><text x="221" y="120">∮ p dv</text></g></svg>
+              <span class="art-caption">ՋԵՐՄՈՒԹՅՈՒՆԻՑ՝ ԱՇԽԱՏԱՆՔ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">↻</span> Ջերմություն և էներգիա</p><h3 id="subject-heat">Ջերմատեխնիկա</h3><p class="subject-description">Իդեալական գազի թերմոդինամիկական ցիկլի հաշվարկ՝ տարբերակ 10։ Գործնական աշխատանքն ու դրա բացատրությունը։</p><div class="subject-tags"><span>Գործնական</span><span>Տարբերակ 10</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Հաշվել ու հասկանալ</span></div></div>
+          </a>
+          <a class="subject-card measurement-card" aria-labelledby="subject-measurement" href="chapagrutyun/" data-category="study">
+            <div class="subject-art measurement-art" aria-hidden="true"><span class="art-label">ՃՇՏՈՒԹՅՈՒՆԸ՝ ՄԱՆՐՈՒՔՆԵՐՈՒՄ</span><span class="art-number">06 / 07</span>
+              <svg class="caliper-art" viewBox="0 0 480 235"><defs><pattern id="ruler-ticks" width="20" height="30" patternUnits="userSpaceOnUse"><path d="M0 0v24M10 0v13" stroke="#778574" stroke-width="1"/></pattern></defs><g transform="rotate(-10 240 120)"><path class="caliper-shadow" d="M82 106h324v33H82Z"/><path class="caliper-body" d="M82 87h324v34H82ZM82 87V52h15v35m-15 34v62h35v-13H97v-49"/><path class="caliper-ticks" d="M109 89h280v28H109Z"/><path class="caliper-slider" d="M204 80h56v51h-56Zm0 51v39h-25v13h39v-52M204 80V52h14v28"/><rect class="caliper-window" x="214" y="89" width="35" height="22" rx="2"/><path class="caliper-detail" d="M219 119h26m-18-5v11m-5-11v11m10-11v11m5-11v11m5-11v11M211 68h13"/><g class="caliper-numbers"><text x="119" y="79">0</text><text x="159" y="79">1</text><text x="279" y="79">4</text><text x="319" y="79">5</text><text x="359" y="79">6</text><text x="219" y="104">0,02</text></g><path class="measure-dimension" d="M106 199h99m-99-8v15m99-15v15m-96-11-6 7m105-7-6 7"/><text class="measure-label" x="135" y="221">± 0,01</text></g></svg>
+              <span class="art-caption">ՉԱՓԵԼ · ՀԱՄԵՄԱՏԵԼ · ՍՏՈՒԳԵԼ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">⊣</span> Չափումներ և թույլտվածքներ</p><h3 id="subject-measurement">Չափագրություն</h3><p class="subject-description">Դասախոսությունների նշումներ՝ թվայնացված տետրից։ Թույլտվածքներ, նստվածքներ և չափումների հիմնական հասկացությունները։</p><div class="subject-tags"><span>Դասախոսություններ</span><span>Տետրի նշումներ</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Ամեն չափը կարևոր է</span></div></div>
+          </a>
+          <a class="subject-card hydraulics-card" aria-labelledby="subject-hydraulics" href="hidravlika/" data-category="practice">
+            <div class="subject-art hydraulics-art" aria-hidden="true"><span class="art-label">ՀԵՂՈՒԿԻ ՇԱՐԺՄԱՆ ԼԵԶՈՒՆ</span><span class="art-number">07 / 07</span>
+              <svg class="pipe-art" viewBox="0 0 480 235"><defs><linearGradient id="water-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#95c3bb" stop-opacity=".4"/><stop offset="1" stop-color="#b8d5ce" stop-opacity=".1"/></linearGradient></defs><path class="pipe-water" d="M45 132h110c30 0 41 22 85 22s55-22 85-22h110v64H325c-30 0-41-22-85-22s-55 22-85 22H45Z"/><g class="pipe-tubes"><path d="M110 130V40h15v90m104 23V67h15v86m105-23V48h15v82"/><path class="tube-water" d="M111 131V61h13v70m106 22V91h13v62m107-22V70h13v61"/></g><g class="pipe-walls"><path d="M45 132h110c30 0 41 22 85 22s55-22 85-22h110M45 196h110c30 0 41-22 85-22s55 22 85 22h110"/></g><g class="water-lines"><path d="M45 149c95 0 130 0 195 12s100-12 195-12M45 179c95 0 130 0 195-12s100 12 195 12"/><path d="M56 164h50m-8-5 8 5-8 5m101 0h50m-8-5 8 5-8 5m103 0h50m-8-5 8 5-8 5"/></g><g class="pipe-levels"><path d="M90 61h65m54 30h65m53-21h65M70 38v86m-4-81 4-6 4 6m-4 81-4-6m4 6 4-6"/></g><g class="pipe-labels"><text x="46" y="87">h</text><text x="106" y="30">p₁</text><text x="227" y="56">p₂</text><text x="346" y="38">p₃</text></g></svg>
+              <span class="art-caption">ԲԵՌՆՈՒԼԻԻ ՀԱՎԱՍԱՐՈՒՄԸ՝ ԳՈՐԾՆԱԿԱՆՈՒՄ</span></div>
+            <div class="subject-content"><p class="subject-kind"><span aria-hidden="true">≈</span> Հեղուկներ և հավասարակշռություն</p><h3 id="subject-hydraulics">Հիդրավլիկա</h3><p class="subject-description">Բեռնուլիի հավասարում, գոլորշացման ջերմաստիճան և հաշվարկվող լաբորատոր աղյուսակներ։ Նաև՝ առաջին միջանկյալի նյութերը։</p><div class="subject-tags"><span>Լաբորատոր</span><span>Միջանկյալ 1</span></div><div class="subject-footer"><span>Բացել առարկան <span aria-hidden="true">→</span></span><span class="resource-note">Փորձից՝ բացատրություն</span></div></div>
+          </a>
+        </div>
+        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Այդպիսի նյութ չգտնվեց։</h3><p>Փորձիր առարկայի անունը կամ ընտրիր բոլոր առարկաները։</p><button id="reset-search" type="button">Ցույց տալ բոլորը <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <aside class="study-note" aria-label="Հավաքածուի մասին"><span class="note-star" aria-hidden="true">✳</span><div><h2>Մի տեղ՝ բոլոր «ինչու»-ների համար։</h2><p>Տեսություն, գծագիր, փորձ․ տարբեր ճանապարհներ՝ նույն նպատակի համար։<br>Հասկանալ այն, ինչ սովորում ենք։</p></div><span class="note-caption">ՀԱՅԵՐԵՆ։ ՔԱՅԼ ԱՌ ՔԱՅԼ։</span></aside>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="./">համալսարան<span>․</span></a><span>Սովորելու ընթացքը՝ մեկ հավաքածուում։</span><a href="https://github.com/areg06/UNI" target="_blank" rel="noreferrer">Բացել պահոցը <span aria-hidden="true">↗</span></a></footer>
+  </div>
 </body>
 </html>
