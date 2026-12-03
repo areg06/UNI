@@ -3,7 +3,8 @@ import math
 
 # ---------------- task data (variant 1) ----------------
 VARIANT = 1
-DATA = dict(HF=70, L1=350, L2=150, lEF=200, lED=210, n1=210, G2=38, G5=175, IS2=350, Fmax=78)
+DATA = dict(HF=70, L1=350, L2=150, lEF=200, lED=210, n1=210, G2=38, G5=175, IS2=350, Fmax=78,
+            delta=0.05)  # permissible speed irregularity, task_sheet.jpg, note 4
 HF = DATA['HF']/1000; L1 = DATA['L1']/1000; L2 = DATA['L2']/1000
 lEF = DATA['lEF']/1000; lED = DATA['lED']/1000; n1 = DATA['n1']
 FMAX = DATA['Fmax']*100.0

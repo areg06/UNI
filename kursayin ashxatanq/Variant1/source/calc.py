@@ -111,6 +111,21 @@ IP_YMAX = 80                                             # mm for I_P max (teach
 MU_I = r(IP_MAX/IP_YMAX, 7)                              # (kg·m²)/mm
 for x in IP: x['Imm'] = r(x['I']/MU_I, 1)
 
+# ---------------- 1.11–1.12: energy–mass loop and flywheel inertia ----------------
+# Manual pp.45–47: eliminate the common position parameter of the EXISTING PCHIPs;
+# use the printed tangent slopes (no extra 1/2), delta from task note 4, and W1 as
+# rounded in the notebook. Tangent contacts are not the intercepts a and b.
+import flywheel as _FW
+DELTA = M.DATA['delta']
+EM_ROWS = [dict(j=j, I=IP[j]['I'], Imm=IP[j]['Imm'], DEmm=DE[j],
+                DEjoule=r(DE[j]*MU_A, 3)) for j in range(9)]
+FLYWHEEL = _FW.build(EM_ROWS, MU_I, MU_A, W1, DELTA, M._pchip_slopes)
+TAN_PSI_MAX = FLYWHEEL['tan_psi_max']; TAN_PSI_MIN = FLYWHEEL['tan_psi_min']
+PSI_MAX = FLYWHEEL['psi_max_deg']; PSI_MIN = FLYWHEEL['psi_min_deg']
+TANGENT_MAX = FLYWHEEL['upper']; TANGENT_MIN = FLYWHEEL['lower']
+AB_MM = FLYWHEEL['ab_mm']
+I_FLYWHEEL = FLYWHEEL['inertia']
+
 if __name__ == '__main__':
     print('AC0', AC0, 'AC0p', AC0P, 'BC', BC, 'AB', AB, 'lAB', LAB, 'lBC', LBC, 'lBS2', LBS2, 'BS2*', BS2S)
     print('W1', W1, 'VB4', VB4, 'VB', VB, 'PB', PB, 'aB', AB_ACC, 'PIB', PIB, 'CE*', round(CE_S, 2))

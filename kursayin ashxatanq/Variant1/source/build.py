@@ -166,10 +166,12 @@ PANELS = [  # (id, group, nav label, kicker shown above the panel title)
     ('s4', 'Տետրի հաշվարկը', '§4 Բերված մոմենտ', 'Տետրի հաշվարկը'),
     ('s5', 'Տետրի հաշվարկը', '§5 Աշխատանքներ և ΔE', 'Տետրի հաշվարկը'),
     ('s6', 'Տետրի հաշվարկը', '§6 Բերված իներցիայի մոմենտ', 'Տետրի հաշվարկը'),
+    ('s7', 'Տետրի հաշվարկը', '§7 Էներգիա–զանգված դիագրամ', 'Տետրի հաշվարկը'),
+    ('s8', 'Տետրի հաշվարկը', '§8 Թափանիվի իներցիայի մոմենտ', 'Տետրի հաշվարկը'),
     ('sheet1', 'Թերթեր (գծել)', 'Թերթ 1. դիրքերի պլան (A3)', 'Թերթեր (գծել)'),
     ('sheet2', 'Թերթեր (գծել)', 'Թերթ 2. արագություններ (A3)', 'Թերթեր (գծել)'),
     ('sheet3', 'Թերթեր (գծել)', 'Թերթ 3. գրաֆիկներ (A4)', 'Թերթեր (գծել)'),
-    ('sheet4', 'Թերթեր (գծել)', 'Թերթ 4. իներցիայի մոմենտ (A3)', 'Թերթեր (գծել)'),
+    ('sheet4', 'Թերթեր (գծել)', 'Թերթ 4. էներգիա–զանգված (A3)', 'Թերթեր (գծել)'),
     ('fre', 'Թերթեր (գծել)', 'F<sub>re</sub> գրաֆիկ', 'Թերթեր (գծել)'),
     ('tables', 'Թվեր', 'Բոլոր դիրքերի աղյուսակները', 'Թվեր'),
 ]
@@ -222,7 +224,7 @@ data_sec = f'''
         <li>{lCD} = 0,9·{lED} = 0,9·{si(D_['lED'])} = <b>{LCDT} մ</b>. CD լծակի երկարությունը</li>
         <li>{lBS2} = 0,5·{lBC}. 2 օղակի զանգվածի կենտրոնը</li>
         <li><i>M</i><sub>m</sub> = const. շարժիչ ուժերի մոմենտը</li>
-        <li><i>δ</i> = 0,05. շարժման անհավասարաչափության գործակիցը</li>
+        <li><i>δ</i> = {n(C.DELTA,2)}. շարժման անհավասարաչափության թույլատրելի գործակիցը</li>
         <li><i>β</i> = 3°÷5°. ընդունում ենք <b>β = 3°</b></li>
         <li><i>α</i> = 50°. ∠CDE (նկարից)</li>
       </ol>
@@ -241,7 +243,7 @@ data_sec = f'''
       </tbody>
     </table>
   </div>
-  <p class="note">Այս թերթի (կինեմատիկայի) համար պետք են <i>H</i><sub>F</sub>, <i>L</i><sub>1</sub>, <i>L</i><sub>2</sub>, {lEF}, {lED}, {lCD}, <i>n</i><sub>1</sub>, <i>α</i>, <i>β</i> և F<sub>re</sub> գրաֆիկի ձևը։ <i>G</i><sub>2</sub>, <i>G</i><sub>5</sub> և F<sub>re</sub><sup>max</sup>-ը պետք են <a href="#s4">§4</a>-ում (բերված մոմենտ), <i>M</i><sub>m</sub>-ը որոշվում է <a href="#s5">§5</a>-ում, <i>I</i><sub>S₂</sub>-ը պետք է <a href="#s6">§6</a>-ում (բերված իներցիայի մոմենտ), <i>δ</i>-ն՝ հետագա բաժիններում (թափանիվ)։ <i>I</i><sub>S₂</sub>-ի միավորի աստիճանը լուսանկարում վատ էր երևում. դասախոսն ասաց՝ ×10⁻³։</p>
+  <p class="note">Այս թերթի (կինեմատիկայի) համար պետք են <i>H</i><sub>F</sub>, <i>L</i><sub>1</sub>, <i>L</i><sub>2</sub>, {lEF}, {lED}, {lCD}, <i>n</i><sub>1</sub>, <i>α</i>, <i>β</i> և F<sub>re</sub> գրաֆիկի ձևը։ <i>G</i><sub>2</sub>, <i>G</i><sub>5</sub> և F<sub>re</sub><sup>max</sup>-ը պետք են <a href="#s4">§4</a>-ում (բերված մոմենտ), <i>M</i><sub>m</sub>-ը որոշվում է <a href="#s5">§5</a>-ում, <i>I</i><sub>S₂</sub>-ը պետք է <a href="#s6">§6</a>-ում (բերված իներցիայի մոմենտ), <i>δ</i>-ն՝ <a href="#s8">§8</a>-ի թափանիվի հաշվարկում։ <i>I</i><sub>S₂</sub>-ի սյունակի միավորը առաջադրանքում 10⁻³ կգ·մ² է։</p>
 </div>'''
 
 # ---------------- step-by-step derivation of the key results ----------------
@@ -317,10 +319,13 @@ road = [
     ('Հաշվեք բերված մոմենտը և կառուցեք M<sub>P</sub>(φ) գրաֆիկը', '<a href="#s4">§4</a>', [_tg('p17', 'p18'), _ts(3)]),
     ('Ինտեգրեք M<sub>P</sub>(φ)-ն և կառուցեք A<sub>r</sub>, A<sub>m</sub>, ΔE գրաֆիկները', '<a href="#s5">§5</a>', [_tg('p19', 'p20'), _ts(3)]),
     ('Հաշվեք բերված իներցիայի մոմենտը և կառուցեք I<sub>P</sub>(φ) գրաֆիկը', '<a href="#s6">§6</a>', [_tg('p21', 'p22'), _ts(4)]),
+    ('Նույն դիրքերի պրոյեկցիաներով կառուցեք փակ ΔT(I<sub>P</sub>) դիագրամը', '<a href="#s7">§7</a>', [_tg('p23', 'p24'), _ts(4)]),
+    ('Տարեք երկու շոշափողը, չափեք ab-ն և հաշվեք թափանիվի իներցիայի մոմենտը', '<a href="#s8">§8</a>', [_tg('p25', 'p26'), _ts(4)]),
 ]
 _groups = [('§1', 'Սինթեզ և դիրքեր', ['p10', 'p11']), ('§2', 'Արագություններ', ['p12', 'p13', 'p13a']),
            ('§3', 'Արագացումներ', ['p14', 'p15', 'p16']), ('§4', 'Բերված մոմենտ', ['p17', 'p18']),
-           ('§5', 'Աշխատանքներ և ΔE', ['p19', 'p20']), ('§6', 'Բերված իներցիայի մոմենտ', ['p21', 'p22'])]
+           ('§5', 'Աշխատանքներ և ΔE', ['p19', 'p20']), ('§6', 'Բերված իներցիայի մոմենտ', ['p21', 'p22']),
+           ('§7', 'Էներգիա–զանգված դիագրամ', ['p23', 'p24']), ('§8', 'Թափանիվի իներցիայի մոմենտ', ['p25', 'p26'])]
 _pg = {x[0]: x for x in T.PAGES}
 assert sorted(sum((g[2] for g in _groups), [])) == sorted(_pg)
 cp_groups = ''.join(
@@ -338,9 +343,9 @@ sheet_cards = [
     ('thumb_A4_graf.jpg', 636, 900, 'Թերթ 3. Գրաֆիկներ', 'A4 · ուղղաձիգ', 'sheet3', 'chertej_A4_graf.pdf',
      'Թերթ 3-ի նախադիտում՝ M<sub>P</sub>(φ), A<sub>r</sub>, A<sub>m</sub> և ΔE գրաֆիկները',
      ['M<sub>P</sub>(φ) գրաֆիկը', 'A<sub>r</sub>, A<sub>m</sub> (գրաֆիկական ինտեգրում)', 'ΔE գրաֆիկը']),
-    ('thumb_A3_4.jpg', 900, 646, 'Թերթ 4. Իներցիայի մոմենտ', 'A3 · հորիզոնական', 'sheet4', 'chertej_A3_4.pdf',
-     'Թերթ 4-ի նախադիտում՝ I<sub>P</sub>(φ) (շրջված 90°-ով) և ΔT(φ) գրաֆիկները',
-     ['I<sub>P</sub>(φ) գրաֆիկը՝ շրջված 90°-ով', 'ΔT(φ) գրաֆիկը (= ΔE)', 'Ազատ տեղ հաջորդ քայլի համար']),
+    ('thumb_A3_4.jpg', 900, 646, 'Թերթ 4. Էներգիա–զանգված և թափանիվ', 'A3 · հորիզոնական', 'sheet4', 'chertej_A3_4.pdf',
+     'Թերթ 4-ի նախադիտում՝ I<sub>P</sub>(φ), ΔT(φ), էներգիա–զանգված դիագրամը և շոշափողները',
+     ['I<sub>P</sub>(φ) գրաֆիկը՝ շրջված 90°-ով', 'ΔT(φ) գրաֆիկը (= ΔE)', 'ΔT(I<sub>P</sub>) փակ դիագրամը և a, b շոշափողների հատումները']),
 ]
 sc_html = ''.join(
     f'<article class="sc"><a class="sc-img" href="#{pid}"><img src="{img}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></a>'
@@ -349,10 +354,10 @@ sc_html = ''.join(
     for img, w, h, t, badge, pid, pdf, alt, bl in sheet_cards)
 overview_head = f'''
 <h2 class="ptitle">Ինչ պետք է անել</h2>
-<p class="lede">Աշխատանքը՝ <b>տետրի էջեր 10–22</b> և <b>4 միլիմետրական թերթ</b> (3 × A3, 1 × A4)։ Թվերը բոլորն արդեն հաշված են. ձախում՝ ինչ գրել տետրում, աջում՝ ինչ գծել թղթի վրա։</p>
+<p class="lede">Աշխատանքը՝ <b>տետրի էջեր 10–26</b> և <b>4 միլիմետրական թերթ</b> (3 × A3, 1 × A4)։ Թվերը բոլորն արդեն հաշված են. ձախում՝ ինչ գրել տետրում, աջում՝ ինչ գծել թղթի վրա։</p>
 <div class="ov2">
   <section class="ovb ovb-t" aria-labelledby="ov-t">
-    <h3 id="ov-t">✍ Տետր <small>էջ 10–22</small></h3>
+    <h3 id="ov-t">✍ Տետր <small>էջ 10–26</small></h3>
     <p class="cp-prog" id="cp-prog" aria-live="polite">0 / {len(T.PAGES)} էջ գրված</p>
     <div class="cp-list">{cp_groups}</div>
     <a class="btn btn-t" href="tetr.html">Բացել տետրի էջերը</a>
@@ -380,6 +385,7 @@ results_sec = f'''
     <div><dt>B կետի արագացում</dt><dd>{a_('B')} = {n(C.AB_ACC,2)} մ/վ²</dd></div>
     <div><dt>Արագացումների մասշտաբ</dt><dd>{mu_a} = {MUAT} (մ/վ²)/մմ <span>πb = {n(C.PIB)} մմ</span></dd></div>
     <div><dt>Բերված մոմենտ (առավելագույն)</dt><dd><i>M</i><sub>P</sub> = {n(C.MP[2]['M'])} Ն·մ <span>դիրք 2, μ<sub>M</sub> = {n(C.MU_M,2)}</span></dd></div>
+    <div><dt>Թափանիվի անհրաժեշտ իներցիա</dt><dd><i>I</i><sub>թ</sub> ≈ {n(C.I_FLYWHEEL,2)} կգ·մ² <span>δ = {n(C.DELTA,2)}, ab ≈ {n(C.AB_MM,3)} մմ</span></dd></div>
     <div><dt>Ընթացքների անկյուններ</dt><dd>{n(M.PHI_W)}° / {n(M.PHI_I)}° <span>աշխատանքային / պարապ</span></dd></div>
   </dl>
   {calc_html}
@@ -423,7 +429,7 @@ tools = ''.join(f'<label class="chip" for="{i}"><input type="checkbox" id="{i}" 
 def zoom(k): return (f'<div class="zoom" role="group" aria-label="Մեծացում" data-for="{k}">'
                      '<button type="button" data-zoom="1" aria-pressed="true">Ամբողջը</button><button type="button" data-zoom="2" aria-pressed="false">×2</button><button type="button" data-zoom="3.2" aria-pressed="false">×3</button></div>')
 def frame(k, svg): return (f'<div class="sheet-frame" data-sheet="{k}"><div class="sheet-scroll"><div class="sheet-inner">{svg}</div></div>'
-                           '<p class="readout" aria-live="polite">Տարեք մկնիկը թերթի վրա</p></div>')
+                           '<p class="readout" aria-live="polite">Տարեք մկնիկը կամ հպեք կետին՝ կոորդինատները տեսնելու համար</p></div>')
 
 VTH = '<thead><tr><th scope="col">Կետ</th><th scope="col">x</th><th scope="col">y</th><th scope="col">p-ից, մմ</th><th scope="col">V, մ/վ</th></tr></thead>'
 vplan_tbls = ''.join(f'<div><h4 class="vel">Դիրք {i}{" (հաստ դիրք)" if i == P2 else ""}</h4>'
@@ -799,7 +805,7 @@ s5 = f'''
   <p class="tetr-link">✍ Տետրում՝ <a href="tetr.html#p19">էջ 19–20</a>։ Մեթոդականում՝ 1.8 և 1.9 կետեր (դասախոսի ձևով)։</p>
   <div class="prose">
     <h3>1) Ինչու է սա պետք</h3>
-    <p>Թափանիվը հաշվելու համար պետք է իմանալ, թե կռունկի մեկ պտույտի ընթացքում մեքենայի կինետիկ էներգիան որքանով է փոխվում։ Դրա համար M<sub>P</sub>(φ)-ն <b>ինտեգրում ենք</b>. մոմենտի գրաֆիկի տակ մնացած մակերեսը աշխատանք է։ Ստանում ենք դիմադրության ուժերի աշխատանքը A<sub>r</sub>(φ) (բացասական է)։ Շարժիչի մոմենտը M<sub>m</sub> = const է, ուստի նրա աշխատանքը A<sub>m</sub>(φ)-ն <b>ուղիղ գիծ</b> է։ Հավասարաչափ շարժման դեպքում մեկ ցիկլում A<sub>m</sub> + A<sub>r</sub> = 0, ուստի A<sub>m</sub>-ը վերջանում է A<sub>r</sub>-ի վերջի հայելային կետում։ Կինետիկ էներգիայի աճը (դասախոսը այն գրում է ΔE) յուրաքանչյուր դիրքում՝ ΔE = A<sub>m</sub> + A<sub>r</sub>։</p>
+    <p>Թափանիվը հաշվելու համար պետք է իմանալ, թե կռունկի մեկ պտույտի ընթացքում մեքենայի կինետիկ էներգիան որքանով է փոխվում։ Դրա համար M<sub>P</sub>(φ)-ն <b>ինտեգրում ենք</b>. մոմենտի գրաֆիկի տակ մնացած մակերեսը աշխատանք է։ Ստանում ենք դիմադրության ուժերի աշխատանքը A<sub>r</sub>(φ) (բացասական է)։ Շարժիչի մոմենտը M<sub>m</sub> = const է, ուստի նրա աշխատանքը A<sub>m</sub>(φ)-ն <b>ուղիղ գիծ</b> է։ Հաստատված պարբերական աշխատանքի դեպքում մեկ ցիկլում A<sub>m</sub> + A<sub>r</sub> = 0, ուստի A<sub>m</sub>-ը վերջանում է A<sub>r</sub>-ի վերջի հայելային կետում։ Կինետիկ էներգիայի աճը (դասախոսը այն գրում է ΔE) յուրաքանչյուր դիրքում՝ ΔE = A<sub>m</sub> + A<sub>r</sub>։</p>
     <h3>2) Ինչ կառուցել A4 թերթի վրա</h3>
     <ol class="mini">
       <li><b>M<sub>P</sub>(φ)։</b> φ առանցքը՝ թերթի վերևից 40 մմ ցածր, 8 միջակայք × 20 մմ = 160 մմ, {v('μ','φ')} = 2π/160 = {n(C.MU_PHI,3)} ռադ/մմ։ y<sub>j</sub> = M<sub>j</sub>/{v('μ','M')} ({v('μ','M')} = {n(C.MU_M,2)} Ն·մ/մմ), դրականը՝ վեր, բացասականը՝ ներքև (§4-ի վերջին սյունակ)։ Կետերը միացրեք հարթ կորով։</li>
@@ -879,7 +885,7 @@ s6 = f'''
     <p>{I_P}<sub>max</sub>-ը ներկայացնում ենք 80 մմ հատվածով, φ-ն՝ ինչպես §4-ում (8 × 20 = 160 մմ).</p>
     {eq(f"{mu_I} = {fr(I_P+'<sub>max</sub>', '80 մմ')} = {fr(n(C.IP_MAX,5), '80')} = {res(MUI4+' կգ·մ²/մմ')},&nbsp;&nbsp; {mu_phi} = {n(C.MU_PHI,3)} ռադ/մմ")}
     {eq(f"({I_P})<sub>j</sub><sup>գծ</sup> = {fr(I_P+'<sub>j</sub>', mu_I)}")}
-    <p><b>Գրաֆիկը շրջված է 90°-ով</b> (մեթոդականի նկ. 14). {I_P}-ի առանցքը հորիզոնական է, φ-ինը՝ ուղղաձիգ, ներքև, դիրքերի միջև՝ 20 մմ։ Կետերը միացրեք հարթ կորով։ Շրջում ենք, որովհետև հաջորդ քայլում φ-ն «արտաքսվելու» է (էներգիա–զանգված դիագրամ ΔT({I_P})). դա կավելացվի, երբ դասախոսը բացատրի։</p>
+    <p><b>Գրաֆիկը շրջված է 90°-ով</b> (մեթոդականի նկ. 14). {I_P}-ի առանցքը հորիզոնական է, φ-ինը՝ ուղղաձիգ, ներքև, դիրքերի միջև՝ 20 մմ։ Կետերը միացրեք հարթ կորով։ Շրջում ենք, որովհետև հաջորդ քայլում φ-ն «արտաքսվելու» է (էներգիա–զանգված դիագրամ ΔT({I_P})). այդ կառուցումը կատարվում է <a href="#s7">§7</a>-ում։</p>
   </div>
   <p class="tetr-link">📐 <a href="#sheet4">Գծել՝ Թերթ 4 (A3)</a>՝ թերթը, գծելու հերթականությունը և հիմնական կետերը։</p>
   <aside class="aside">
@@ -888,30 +894,101 @@ s6 = f'''
   </aside>
 </div>'''
 
+# ---------------- §§7–8 (methodology 1.11–1.12) ----------------
+EM_ROWS = C.EM_ROWS
+em_rows = ''.join(
+    f'<tr data-pt="em{x["j"]}"><th scope="row">{x["j"]}</th>'
+    f'<td class="n">{n(x["I"],5)}</td><td class="n">{n(x["DEjoule"],2)}</td>'
+    f'<td class="n">{n(x["Imm"])}</td><td class="n">{n(x["DEmm"])}</td></tr>' for x in EM_ROWS)
+s7 = f'''
+<div class="secbody">
+  <h2 class="ptitle"><span class="secno">§7</span> Էներգիա–զանգված դիագրամի կառուցումը</h2>
+  <p class="tetr-link">✍ Տետրում՝ <a href="tetr.html#p23">էջ 23–24</a>։ Մեթոդական՝ 1.11, էջ 45, նկ. 15։</p>
+  <div class="prose">
+    <h3>1) Ինչ է նշանակում «φ-ի արտաքսում»</h3>
+    <p>Յուրաքանչյուր դիրքի համար արդեն գիտենք երկու թիվ՝ {I_P}<sub>j</sub> և ΔT<sub>j</sub> (= ΔE<sub>j</sub>)։ Այժմ անկյունը չենք դնում առանցքի վրա. նույն դիրքի <b>իներցիան դնում ենք հորիզոնական</b>, <b>էներգիայի փոփոխությունը՝ ուղղաձիգ</b>։ Ստացվում է մեխանիզմի մեկ ցիկլը նկարագրող փակ կոր։</p>
+    {eq(f"x_j = {fr(I_P+'<sub>j</sub>', mu_I)},&nbsp;&nbsp; y_j = {fr('ΔT<sub>j</sub>', 'μ<sub>ΔT</sub>')}", 'երկու հատվածն էլ միլիմետրերով')}
+    {eq(f"μ<sub>ΔT</sub> = μ<sub>A</sub> = {n(C.MU_A,2)} Ջ/մմ,&nbsp;&nbsp; {mu_I} = {n(C.MU_I,7)} կգ·մ²/մմ")}
+    <h3>2) Ինչու են այս երկու պրոյեկցիաները հատվում ճիշտ կետում</h3>
+    <p>Թերթ 4-ում I<sub>P</sub>(φ)-ի j կետից իջեցրած <b>ուղղաձիգը պահպանում է I<sub>P</sub>-ի հորիզոնական չափը</b>։ ΔT(φ)-ի նույն j կետից տարված <b>հորիզոնականը պահպանում է էներգիայի բարձրությունը</b>։ Դրանց հատումն ունի հենց այդ երկու արժեքները։ Այդպես կառուցեք 0…8 բոլոր կետերը՝ ամեն անգամ վերցնելով նույն համարը։</p>
+    <h3>3) Դիրք 2-ի օրինակ</h3>
+    {eq(f"x_2 = {fr(n(EM_ROWS[2]['I'],5), n(C.MU_I,7))} ≈ {res(n(EM_ROWS[2]['Imm'])+' մմ')},&nbsp;&nbsp; y_2 = {fr(n(EM_ROWS[2]['DEjoule'],2), n(C.MU_A,2))} = {res(n(EM_ROWS[2]['DEmm'])+' մմ')}")}
+    <p>Դիագրամի սկզբից չափեք {n(EM_ROWS[2]['Imm'])} մմ դեպի աջ և {n(abs(EM_ROWS[2]['DEmm']))} մմ ներքև։ Կետերը <b>միացրեք դիրքերի հերթականությամբ՝ 0 → 1 → … → 8 ≡ 0</b>։ Ըստ I<sub>P</sub>-ի աճի դասավորել չի կարելի. մեկ ցիկլի տարբեր պահերին նույն իներցիան կարող է ունենալ էներգիայի տարբեր արժեքներ։</p>
+  </div>
+  <div class="tscroll"><table class="coords"><thead><tr><th>j</th><th>I<sub>P</sub>, կգ·մ²</th><th>ΔT, Ջ</th><th>x = I<sub>P</sub>/μ<sub>I</sub>, մմ</th><th>y = ΔT/μ<sub>ΔT</sub>, մմ</th></tr></thead><tbody>{em_rows}</tbody></table></div>
+  <aside class="aside"><p class="aside-h">Փակման ստուգում</p><p>I<sub>P0</sub> = I<sub>P8</sub>, ΔT<sub>0</sub> = ΔT<sub>8</sub> = 0, հետևաբար առաջին ու վերջին կետերը համընկնում են։ Հարթ կորը պահպանում է սկզբնական երկու գրաֆիկների նույն միջակայքերի կապը. միջանկյալ արժեքները առանձին նոր կորով չեն հորինվում։</p></aside>
+  <p class="tetr-link">📐 <a href="#sheet4">Թերթ 4</a>․ միացրեք «Պրոյեկցիաներ» և «Էներգիա–զանգված» շերտերը՝ կապը տեսնելու համար։</p>
+</div>'''
+
+ta, tb = C.TANGENT_MAX, C.TANGENT_MIN
+s8 = f'''
+<div class="secbody">
+  <h2 class="ptitle"><span class="secno">§8</span> Թափանիվի իներցիայի մոմենտի որոշումը</h2>
+  <p class="tetr-link">✍ Տետրում՝ <a href="tetr.html#p25">էջ 25–26</a>։ Մեթոդական՝ 1.12, էջ 46–47, նկ. 16։</p>
+  <div class="prose">
+    <h3>1) Օգտագործում ենք մեր տարբերակի տվյալները</h3>
+    <p>Թույլատրելի անհավասարաչափությունը տրված է առաջադրանքով՝ δ = {n(C.DELTA,2)}։ Կռունկի անկյունային արագությունը {w1} = {n(C.W1,2)} վ⁻¹ է։ Մասշտաբներն արդեն ընտրված են՝ μ<sub>I</sub> = {n(C.MU_I,7)} կգ·մ²/մմ և μ<sub>ΔT</sub> = {n(C.MU_A,2)} Ջ/մմ։ Մեթոդականի օրինակի թվերը այստեղ չեն տեղափոխվում։</p>
+    <h3>2) Հաշվում ենք երկու թեքությունները</h3>
+    <p>Մեթոդականի 1.12 կետի գրառմամբ՝</p>
+    {eq(f"tan ψ<sub>max</sub> = {fr('μ<sub>I</sub>', 'μ<sub>ΔT</sub>')}·ω<sub>1</sub>²·(1+δ) = {fr(n(C.MU_I,7),n(C.MU_A,2))}·{n(C.W1,2)}²·(1+{n(C.DELTA,2)}) ≈ {res(n(C.TAN_PSI_MAX,6))}")}
+    {eq(f"ψ<sub>max</sub> = arctan({n(C.TAN_PSI_MAX,6)}) ≈ {res(n(C.PSI_MAX,3)+'°')}")}
+    {eq(f"tan ψ<sub>min</sub> = {fr('μ<sub>I</sub>', 'μ<sub>ΔT</sub>')}·ω<sub>1</sub>²·(1−δ) = {fr(n(C.MU_I,7),n(C.MU_A,2))}·{n(C.W1,2)}²·(1−{n(C.DELTA,2)}) ≈ {res(n(C.TAN_PSI_MIN,6))}")}
+    {eq(f"ψ<sub>min</sub> = arctan({n(C.TAN_PSI_MIN,6)}) ≈ {res(n(C.PSI_MIN,3)+'°')}")}
+    <h3>3) Ինչպես այդ թեքությամբ շոշափող տանել</h3>
+    <p>Անկյունը չափվում է <b>I<sub>P</sub> հորիզոնական առանցքից</b>։ Կարելի է նախ կառուցել թեքության փոքր եռանկյուն. 100 մմ աջ քայլի համար վերին գիծը բարձրանում է {n(100*C.TAN_PSI_MAX,2)} մմ, ստորինը՝ {n(100*C.TAN_PSI_MIN,2)} մմ։ Այդ ուղղությանը զուգահեռ գիծը տեղափոխեք մինչև փակ կորին դիպչելը՝ ψ<sub>max</sub>-ով <b>վերևից</b>, ψ<sub>min</sub>-ով <b>ներքևից</b>։ Դրանք հատող գծեր չեն. ամբողջ կորը պետք է մնա դրանց միջև։</p>
+    <p>Շոշափողների հատումները դիագրամի ΔT ուղղաձիգ առանցքի հետ նշանակում ենք a և b։ Վերին հպումը ստացվում է 1-ին դիրքում, ստորինը՝ 2–3 միջակայքում՝ 3-րդին շատ մոտ։ Հպման կետերը պարտադիր չեն ընկնի ամբողջ համարով դիրքերի վրա։</p>
+    {eq(f"y_a ≈ {n(ta['intercept_mm'],3)} մմ,&nbsp;&nbsp; y_b ≈ {n(tb['intercept_mm'],3)} մմ")}
+    {eq(f"ab = y_a-y_b = {n(ta['intercept_mm'],3)}−({n(tb['intercept_mm'],3)}) ≈ {res(n(C.AB_MM,3)+' մմ')}")}
+    <h3>4) Վերջնական հաշվարկը</h3>
+    {eq(f"I<sub>թ</sub> = {fr('ab·μ<sub>ΔT</sub>', 'δ·ω<sub>1</sub>²')} = {fr(n(C.AB_MM,3)+'·'+n(C.MU_A,2), n(C.DELTA,2)+'·'+n(C.W1,2)+'²')} ≈ {res(n(C.I_FLYWHEEL,2)+' կգ·մ²')}")}
+    <p>Թափանիվը տեղադրվում է մուտքային լիսեռի վրա. արագանալիս կուտակում է կինետիկ էներգիա, դանդաղելիս վերադարձնում այն մեխանիզմին՝ սահմանափակելով արագության տատանումները։ Այս պահանջվող իներցիայի որոշմամբ ավարտվում է առաջադրանքի կրճատված հաշվարկը։</p>
+    <p>Կգ·մ²-ը <b>իներցիայի մոմենտի</b> միավորն է։ Սա թափանիվից պահանջվող իներցիան է, ոչ միայն նրա զանգվածը։ Գծագրում ab-ն չափում ենք հենց a և b հատումների միջև. այն չենք փոխարինում ΔT կորի ամենաբարձր և ամենացածր կետերի պարզ տարբերությամբ։</p>
+  </div>
+  <aside class="aside"><p class="aside-h">Վերջնական ինքնաստուգում</p><p>δ = {n(C.DELTA,2)}, ψ<sub>max</sub> &gt; ψ<sub>min</sub>, a-ն b-ից վեր է, ab &gt; 0։ Վերին գիծը փակ կորի վերևից է դիպչում, ստորինը՝ ներքևից։ Կլորացումները պահեք վերջում. գծագրից մի փոքր այլ ab չափելիս նույն բանաձևով կստանաք համապատասխան մոտավոր արդյունքը։</p></aside>
+  <p class="tetr-link">📐 <a href="#sheet4">Թերթ 4-ի շոշափողները, a/b կետերն ու կոորդինատները</a>։</p>
+</div>'''
+
 sheet4_svg = a3_sheet4('sh4')
 IYS = lambda j: G4YI0 - 20*j
 key4_rows = [(f'I<sub>P</sub> {j}' + (' (max)' if j == JI else ''), (G4XI + IP[j]['Imm'], IYS(j)), f'i{j}',
               f'I<sub>P</sub>-ի կետ, դիրք {j}. x = {n(G4XI,0)} + {n(IP[j]["Imm"])}, y = {n(G4YI0,0)} − {20*j}') for j in range(9)]
 key4_rows += [(f'ΔT {j}' + (' (max)' if j == C.J_MAX else ' (min)' if j == C.J_MIN else ''), (G4XT0 + 20*j, G4YT + C.DE[j]), f't{j}',
                f'ΔT-ի կետ, դիրք {j}. x = {n(G4XT0,0)} + {20*j}, y = {n(G4YT,0)} + ({n(C.DE[j])})') for j in range(9)]
+key4_rows += [(f'Էներգիա–զանգված {x["j"]}', (G4XI+x['Imm'], G4YT+x['DEmm']), f'em{x["j"]}',
+               f'Նույն j-ի պրոյեկցիաների հատում. x = {n(G4XI,0)} + {n(x["Imm"])}, y = {n(G4YT,0)} + ({n(x["DEmm"])})') for x in C.EM_ROWS]
+key4_rows += [
+    ('Վերին հպում', (G4XI+ta['contact_x_mm'],G4YT+ta['contact_y_mm']), 'contactMax', 'ψmax թեքությամբ վերին շոշափողի հպման կետը'),
+    ('Ստորին հպում', (G4XI+tb['contact_x_mm'],G4YT+tb['contact_y_mm']), 'contactMin', 'ψmin թեքությամբ ստորին շոշափողի հպման կետը՝ 2–3 միջակայքում'),
+    ('a', (G4XI,G4YT+ta['intercept_mm']), 'a', f'Վերին շոշափողի հատումը ΔT առանցքի հետ. yₐ = {n(ta["intercept_mm"],3)} մմ'),
+    ('b', (G4XI,G4YT+tb['intercept_mm']), 'b', f'Ստորին շոշափողի հատումը ΔT առանցքի հետ. yᵦ = {n(tb["intercept_mm"],3)} մմ'),
+]
 key4_tbl = ''.join(f'<tr data-pt="{k}"><th scope="row">{lab}</th>{pt_sheet(p)}<td class="t">{note}</td></tr>' for lab, p, k, note in key4_rows)
 order4_items = [
     f'Թերթը դրեք հորիզոնական (A3). O(0; 0)՝ ցանցի ներքևի ձախ անկյունը։ Ներքևի աջ անկյունում (x = 277…377, y = 3…19) թողեք տեղ հիմնական մակագրության համար։',
-    f'<b>I<sub>P</sub>(φ)</b>. I<sub>P</sub> առանցքը՝ հորիզոնական y = {n(G4YI0,0)}, x = {n(G4XI-4,0)}-ից {n(G4XI+96,0)}։ φ առանցքը՝ ուղղաձիգ x = {n(G4XI,0)}, y = {n(G4YI0,0)}-ից <b>ներքև</b> մինչև y = {n(G4YI0-170,0)}։',
+    f'<b>I<sub>P</sub>(φ)</b>. I<sub>P</sub> առանցքը՝ հորիզոնական y = {n(G4YI0,0)}, x = {n(G4XI-4,0)}-ից {n(G4XI+96,0)}։ φ առանցքը՝ ուղղաձիգ x = {n(G4XI,0)}, y = {n(G4YI0,0)}-ից <b>ներքև</b> մինչև y = {n(G4YI0-164,0)}։',
     f'φ առանցքի վրա նշեք դիրքերը 0…8՝ y = {n(IYS(0),0)}, {n(IYS(1),0)}, … {n(IYS(8),0)} (20 մմ-ը մեկ, 0-ն վերևում, ներքև՝ աճող)։',
     f'I<sub>P</sub>-ի կետերը՝ ({n(G4XI,0)} + (I<sub>P</sub>)<sup>գծ</sup><sub>j</sub>; {n(G4YI0,0)} − 20·j) (աղյուսակը §6-ում). օր.՝ j = {JI}՝ ({n(G4XI + IP[JI]["Imm"],0)}; {n(IYS(JI),0)}), սա I<sub>P max</sub> = {C.IP_YMAX} մմ է։ Յուրաքանչյուր կետից տարեք հորիզոնական օրդինատ մինչև φ առանցքը։',
     f'Կետերը 0-ից 8 միացրեք <b>հարթ կորով</b>։ 8-րդ դիրքը ունի նույն x-ը, ինչ 0-ն ({n(G4XI + IP[0]["Imm"])}), բայց y = {n(IYS(8),0)}։',
     f'Չափերը. I<sub>P max</sub> = {C.IP_YMAX} մմ (հորիզոնական), φ-ն՝ 8 × 20 = 160 մմ (ուղղաձիգ)։ Գրեք {mu_I} = {MUI4} կգ·մ²/մմ և {mu_phi} = {n(C.MU_PHI,3)} ռադ/մմ։',
     f'<b>ΔT(φ)</b> (ձախում). φ առանցքը՝ հորիզոնական y = {n(G4YT,0)}, 0-ն՝ x = {n(G4XT0,0)}-ում, 20 մմ-ը մեկ դիրքի համար (8 դիրք՝ x = {n(G4XT0+160,0)}-ում)։ ΔT առանցքը՝ ուղղաձիգ x = {n(G4XT0,0)}։',
     f'ΔT-ի կետերը՝ ({n(G4XT0,0)} + 20·j; {n(G4YT,0)} + y<sub>ΔE</sub>), y<sub>ΔE</sub>-ը՝ թերթ 3-ի ΔE (§5 աղյուսակ, μ<sub>ΔT</sub> = μ<sub>A</sub> = {n(C.MU_A,2)} Ջ/մմ). օր.՝ j = {C.J_MIN}՝ ({n(G4XT0 + 20*C.J_MIN,0)}; {n(G4YT + C.DE[C.J_MIN])}). միացրեք հարթ կորով։',
-    f'<b>Ազատ տեղը</b>՝ I<sub>P</sub>(φ)-ի տակ (մոտ x = 250…330, y = 40…90), <b>թողեք դատարկ</b>. հաջորդ քայլում այնտեղ կկառուցվի ΔT(I<sub>P</sub>) էներգիա–զանգված դիագրամը (φ-ի արտաքսում)՝ երբ դասախոսը բացատրի։',
+    f'<b>Էներգիա–զանգված դիագրամի առանցքները.</b> I<sub>P</sub> հորիզոնական առանցքը շարունակեք ΔT(φ)-ի φ առանցքով՝ y = {n(G4YT,0)}, իսկ ΔT ուղղաձիգ առանցքը՝ I<sub>P</sub>(φ)-ի φ առանցքով՝ x = {n(G4XI,0)}։ Դիագրամի սկիզբը ({n(G4XI,0)}; {n(G4YT,0)}) է։',
     f'Գրեք կորերի անունները, մասշտաբները և լրացրեք հիմնական մակագրությունը (Թերթ 4, A3)։',
+    f'<b>Նույն դիրքերի պրոյեկցիաները.</b> I<sub>P</sub>(φ)-ի j կետից իջեցրեք ուղղաձիգ, ΔT(φ)-ի նույն j կետից տարեք հորիզոնական։ Հատումը նշեք j համարով։ Օրինակ՝ 2 → ({n(G4XI+C.EM_ROWS[2]["Imm"])}; {n(G4YT+C.EM_ROWS[2]["DEmm"])}). աղյուսակը՝ <a href="#s7">§7</a>։',
+    f'<b>Փակ կորը.</b> Նոր կետերը միացրեք հարթ կորով 0→1→…→8=0 կարգով։ 0 և 8 կետերը համընկնում են. ըստ I<sub>P</sub>-ի աճի մի վերադասավորեք։',
+    f'<b>Թեքության ուղղությունները.</b> <a href="#s8">§8</a>-ից՝ tan ψ<sub>max</sub> = {n(C.TAN_PSI_MAX,6)}, tan ψ<sub>min</sub> = {n(C.TAN_PSI_MIN,6)}։ Օժանդակ 100 մմ հորիզոնականի վրա բարձրացումները՝ {n(100*C.TAN_PSI_MAX,2)} և {n(100*C.TAN_PSI_MIN,2)} մմ։ Այդ ուղղություններին զուգահեռները երկու քանոնով տեղափոխեք մինչև փակ կորին վերևից և ներքևից դիպչելը։',
+    f'<b>a և b հատումները.</b> Շոշափողները շարունակեք մինչև x = {n(G4XI,0)} առանցքը։ a → ({n(G4XI,0)}; {n(G4YT+ta["intercept_mm"],3)}), b → ({n(G4XI,0)}; {n(G4YT+tb["intercept_mm"],3)})։ ab ≈ {n(C.AB_MM,3)} մմ. վերջնական I<sub>թ</sub> ≈ {n(C.I_FLYWHEEL,2)} կգ·մ²։',
+    'Վերջնական ստուգում՝ ամբողջ կորը երկու շոշափողների միջև է, դիրքերը համընկնում են նախորդ գրաֆիկներին, մասշտաբներն ունեն իրենց միավորները։',
 ]
+sheet4_tools = ''.join(
+    f'<label class="chip" for="ly4-{key}"><input type="checkbox" id="ly4-{key}" data-layer-target="sh4" data-target-layers="{key}" checked> {label}</label>'
+    for key,label in [('grid','Ցանց'),('ip','I_P(φ)'),('dt','ΔT(φ)'),('em_proj','Պրոյեկցիաներ'),('em','Էներգիա–զանգված'),('em_tangent','Շոշափողներ և ab')])
 sheet4_sec = f'''
-<h2 class="ptitle">Թերթ 4. իներցիայի մոմենտ (A3)</h2>
-<p class="lede">Բերված իներցիայի մոմենտի I<sub>P</sub>(φ) գրաֆիկը (շրջված 90°-ով) և կինետիկ էներգիայի աճի ΔT(φ) գրաֆիկը։ Թերթը դրեք հորիզոնական. <b>O(0; 0)</b>-ն ցանցի ներքևի ձախ անկյունն է։ Հաշվարկը՝ <a href="#s6">§6</a>, տետրում՝ <a href="tetr.html#p21">էջ 21–22</a>։</p>
-<p class="hint">1 մմ = 1 մմ թղթի վրա։ Աջում՝ I<sub>P</sub>(φ), ձախում՝ ΔT(φ) (նույնն է, ինչ ΔE թերթ 3-ում)։ I<sub>P</sub>(φ)-ի տակ ազատ տեղ է մնացել հաջորդ քայլի՝ ΔT(I<sub>P</sub>) էներգիա–զանգված դիագրամի համար։</p>
+<h2 class="ptitle">Թերթ 4. էներգիա–զանգված դիագրամ և թափանիվ (A3)</h2>
+<p class="lede">Բերված իներցիայի մոմենտի I<sub>P</sub>(φ) գրաֆիկը (շրջված 90°-ով) և կինետիկ էներգիայի աճի ΔT(φ) գրաֆիկը։ Թերթը դրեք հորիզոնական. <b>O(0; 0)</b>-ն ցանցի ներքևի ձախ անկյունն է։ Հաշվարկը՝ <a href="#s6">§6</a>, <a href="#s7">§7</a>, <a href="#s8">§8</a>, տետրում՝ <a href="tetr.html#p21">էջ 21–26</a>։</p>
+<p class="hint">1 մմ = 1 մմ թղթի վրա։ Աջում՝ I<sub>P</sub>(φ), ձախում՝ ΔT(φ) (նույնն է, ինչ ΔE թերթ 3-ում)։ I<sub>P</sub>(φ)-ի տակ նույն դիրքերի պրոյեկցիաներով կառուցված է փակ ΔT(I<sub>P</sub>) դիագրամը՝ երկու շոշափողներով և a, b հատումներով։</p>
 <div class="sheet-bar"><span class="dl"><a href="chertej_A3_4.pdf">PDF (A3)</a> · <a href="chertej_A3_4.png">PNG</a> · <a href="chertej_A3_4.svg">SVG</a></span>{zoom(4)}</div>
+<div class="tools" role="group" aria-label="Թերթ 4-ի շերտերը">{sheet4_tools}</div>
 {frame(4, sheet4_svg)}
 <div class="split">
   <div>
@@ -974,10 +1051,11 @@ tables_sec = f'''
 
 next_sec = f'''
 <div class="secbody">
-  <h3 class="bh">Հաջորդ բաժինները</h3>
+  <h3 class="bh">Աշխատանքի ավարտական ստուգում</h3>
   <div class="prose">
-    <p>Այս էջը ընդգրկում է A3 և A4 թերթերը և տետրի §1–§6 բաժինները (§4՝ բերված մոմենտը, §5՝ աշխատանքների և կինետիկ էներգիայի աճի գրաֆիկները, §6՝ բերված իներցիայի մոմենտը)։ Հաջորդը էներգիա–զանգված դիագրամն է՝ ΔT(<i>I</i><sub>P</sub>), «φ-ի արտաքսումը», ապա թափանիվի հաշվարկը. դրանք կավելացվեն, երբ դասախոսը բացատրի (թերթ 4-ի վրա դրա համար թողնված է ազատ տեղ)։ ΔE<sub>max</sub> − ΔE<sub>min</sub> = {n(C.DE_RANGE)} Ջ, <i>I</i><sub>P max</sub> = {n(C.IP_MAX,5)} կգ·մ², <i>δ</i> = 0,05 մեծությունները պետք կգան թափանիվի հաշվարկում։</p>
-    <p class="note">Բոլոր թվերը հաշվված են ծրագրով և ստուգված թվային ածանցմամբ։ Ձեր գծագրում չափված երկարությունները կարող են տարբերվել ±0,5 մմ-ով. դա նորմալ է։</p>
+    <p>Այս էջը ընդգրկում է տետրի <b>§1–§8 բաժինները՝ էջ 10–26</b>, և բոլոր չորս թերթերը։ Թերթ 4-ում ավարտված են I<sub>P</sub>(φ), ΔT(φ), փակ ΔT(I<sub>P</sub>) դիագրամը և երկու շոշափողները։ Վերջնական արդյունքը՝ I<sub>թ</sub> ≈ <b>{n(C.I_FLYWHEEL,2)} կգ·մ²</b>։</p>
+    <p>Հանձնման ժամանակ ստուգեք նույն դիրքերի համարների կապը բոլոր թերթերում, կետերի փակումը՝ 0 = 8, մասշտաբների միավորները, a և b հատումների ab տարբերությունն ու տետրի թվերի համընկնումը գծագրին։</p>
+    <p class="note">Հաշվարկը պահում է ընտրված գծագրական կլորացումները։ Ձեր չափված հատվածների տարբերության դեպքում համապատասխան տողերը վերահաշվեք նույն բանաձևերով։ Տեսանյութի նախկին տարբերակը հասնում է մինչև I<sub>P</sub> և ΔT գրաֆիկները. նոր ավարտական կառուցումը ներկայացված է <a href="#s7">§7</a>, <a href="#s8">§8</a> և թարմացված թերթ 4-ում։</p>
   </div>
 </div>'''
 
@@ -1176,9 +1254,25 @@ JS = r'''
       scroller.scrollTop = cy * scroller.scrollHeight - scroller.clientHeight / 2;
     }));
     const pt = svg.createSVGPoint();
+    const readPoint = t => { ro.textContent = t.dataset.k + ':  x = ' + t.dataset.x + ',  y = ' + t.dataset.y + ' մմ'; };
+    svg.addEventListener('click', e => {
+      const direct = e.target.closest ? e.target.closest('.pt') : null;
+      if (direct) { readPoint(direct); return; }
+      // Small SVG dots remain tappable on a phone: accept the nearest visible
+      // point within 16 screen pixels without changing its geometric radius.
+      const matrix = svg.getScreenCTM(); if (!matrix) return;
+      let nearest = null, distance = 16;
+      svg.querySelectorAll('.pt').forEach(dot => {
+        if (dot.closest('[hidden]')) return;
+        const rect = dot.getBoundingClientRect();
+        const delta = Math.hypot(e.clientX-(rect.left+rect.width/2), e.clientY-(rect.top+rect.height/2));
+        if (delta < distance) { distance = delta; nearest = dot; }
+      });
+      if (nearest) readPoint(nearest);
+    });
     svg.addEventListener('pointermove', e => {
       const t = e.target.closest ? e.target.closest('.pt') : null;
-      if (t) { ro.textContent = t.dataset.k + ':  x = ' + t.dataset.x + ',  y = ' + t.dataset.y + ' մմ'; return; }
+      if (t) { readPoint(t); return; }
       const m = svg.getScreenCTM(); if (!m) return;
       pt.x = e.clientX; pt.y = e.clientY;
       const p = pt.matrixTransform(m.inverse());
@@ -1187,6 +1281,13 @@ JS = r'''
     });
   });
   let rings = [];
+  document.querySelectorAll('input[data-layer-target]').forEach(inp => {
+    const target = document.getElementById(inp.dataset.layerTarget);
+    if (!target) return;
+    const paint = () => inp.dataset.targetLayers.split(' ').forEach(name =>
+      target.querySelectorAll('[data-layer="' + name + '"]').forEach(g => g.toggleAttribute('hidden', !inp.checked)));
+    inp.addEventListener('change', paint); paint();
+  });
   const clear = () => { rings.forEach(r => r.remove()); rings = []; };
   document.querySelectorAll('tr[data-pt]').forEach(row => {
     row.addEventListener('pointerenter', () => {
@@ -1206,6 +1307,15 @@ JS = r'''
     let done = {};
     try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+    try {
+      const MIGRATION = 'tmm-variant1-sheet4-energy-v1';
+      if (!localStorage.getItem(MIGRATION)) {
+        delete done['s4-9'];
+        localStorage.setItem(KEY, JSON.stringify(done));
+        localStorage.setItem(MIGRATION, '1');
+      }
+    } catch (e) {}
+
     document.querySelectorAll('.stp-wrap').forEach(wrap => {
       const boxes = [...wrap.querySelectorAll('input[data-step]')];
       const count = wrap.querySelector('.stp-count'), reset = wrap.querySelector('.stp-reset');
@@ -1292,6 +1402,7 @@ h4.vel{font-size:1rem;margin:14px 0 2px}
 .road b{font-weight:600}.road span{color:var(--ink-2);font-size:.9rem}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}
 .sheet-frame{max-width:none;padding-inline:0}
+.sheet g[hidden]{display:none!important}
 .sheet-bar{margin:6px 0 10px}
 ol.mini{padding-left:1.3em;display:grid;gap:5px;margin:0 0 10px}
 .calc-more{margin-top:22px;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;background:var(--surface)}
@@ -1375,7 +1486,7 @@ html = (f'<title>Առաջադրանք 2, տարբերակ {VAR}</title>\n<meta n
         + FONTS + '\n<style>' + CSS + FRAME_CSS + SH.SHEET_CSS + A4_CSS + (G4.A3_4_CSS if G4.A3_4_CSS != A4_CSS else '') + '.a4frame{max-width:760px;margin-inline:auto}.a4frame .sheet-frame{padding-inline:0}.dl{font-size:.9rem}</style>\n'
         + header + '<div class="shell">' + side_nav() + '<main id="main">'
         + panel('overview', overview_head) + panel('data', '<h2 class="ptitle">Տվյալներ և արդյունքներ</h2>' + results_sec + data_sec)
-        + panel('s1', s1) + panel('s2', s2) + panel('s3', s3) + panel('s4', s4) + panel('s5', s5) + panel('s6', s6)
+        + panel('s1', s1) + panel('s2', s2) + panel('s3', s3) + panel('s4', s4) + panel('s5', s5) + panel('s6', s6) + panel('s7', s7) + panel('s8', s8)
         + panel('sheet1', sheet1_sec) + panel('sheet2', sheet2_sec) + panel('sheet3', sheet3_sec) + panel('sheet4', sheet4_sec) + panel('fre', fre_sec)
         + panel('tables', tables_sec + next_sec) + '</main></div>'
         + '<script>' + JS + FRAME_JS + '</script>\n')
