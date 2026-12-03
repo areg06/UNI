@@ -112,7 +112,7 @@ TEMPLATE = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Կուրսայինի բոլոր չորս գծագրերի հայերեն տեսադասը՝ քայլերի պատճառներով, չափերով և ստուգումներով։">
+<meta name="description" content="Կուրսայինի չորս գծագրերի հայերեն տեսադասը՝ մինչև էներգիա–զանգված դիագրամն ու թափանիվի հաշվարկը։">
 <meta name="theme-color" content="#142d3b">
 <title>@@TITLE@@ · Տարբերակ 1</title>
 <style>
@@ -220,7 +220,7 @@ footer{padding-top:30px;margin-top:36px;border-top:1px solid var(--line);color:v
   <header>
     <p class="eyebrow">ՄՄՏ · ԱՌԱՋԱԴՐԱՆՔ 2 · ՏԱՐԲԵՐԱԿ 1</p>
     <h1>@@TITLE@@</h1>
-    <p class="lead">Գծում ենք բոլոր չորս թերթերը՝ բացատրելով յուրաքանչյուր կառուցման հիմքը։ Որտեղի՞ց վերցնել չափը, ինչո՞ւ է գիծն այս ուղղությամբ և ինչպե՞ս ստուգել արդյունքը։</p>
+    <p class="lead">Գծում ենք բոլոր չորս թերթերը՝ մինչև էներգիա–զանգված դիագրամը, հենող ուղիղներն ու թափանիվի հաշվարկը։ Յուրաքանչյուր քայլում պարզում ենք՝ որտեղի՞ց է չափը, ինչո՞ւ է գիծն այս ուղղությամբ և ինչպե՞ս ստուգել արդյունքը։</p>
     <div class="meta"><span><i aria-hidden="true"></i>Հայերեն բացատրություն</span><span>@@DURATION@@ տևողություն</span><span>@@CHAPTER_COUNT@@ բաժին · @@SCENE_COUNT@@ քայլ</span></div>
   </header>
   <main>
@@ -265,7 +265,7 @@ footer{padding-top:30px;margin-top:36px;border-top:1px solid var(--line);color:v
           <a href="chertej_A3_1.pdf"><b>Թերթ 1 · A3</b><span>Դիրքեր և արագացումների պլան</span></a>
           <a href="chertej_A3_2.pdf"><b>Թերթ 2 · A3</b><span>Արագությունների ութ պլանները</span></a>
           <a href="chertej_A4_graf.pdf"><b>Թերթ 3 · A4</b><span>Մոմենտ, աշխատանք և էներգիա</span></a>
-          <a href="chertej_A3_4.pdf"><b>Թերթ 4 · A3</b><span>Իներցիայի մոմենտի գրաֆիկը</span></a>
+          <a href="chertej_A3_4.pdf"><b>Թերթ 4 · A3</b><span>Էներգիա–զանգված դիագրամ և թափանիվ</span></a>
           <a href="bacatrutyun.html"><b>Բացատրությունը՝ կարդալու համար</b><span>Նշանակումներ, բանաձևեր և ինքնաստուգում</span></a>
           <a href="tetr.html"><b>Տետրում գրելու</b><span>Մաքուր լուծումը՝ էջ 10–22</span></a>
         </div>

@@ -6,11 +6,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import model as M
 import calc as C
+import flywheel as FW
 
 W, H = 1920, 1080
 INK='#16233c'; MUTED='#5b6980'; GRID='#e8edf4'; BLUE='#1768c4'
 COL={'AB':'#de581d','BC':'#22934e','CD':'#7953cb','DE':'#7953cb','CE':'#7953cb','EF':'#1978ca','F':'#ce377c'}
-CHAPTERS={1:'Մեխանիզմի կառուցումը',2:'Արագությունների 8 պլանները',3:'Արագացումների պլանը',4:'Մոմենտ և աշխատանք',5:'Իներցիայի մոմենտ և ամփոփում'}
+CHAPTERS={1:'Մեխանիզմի կառուցումը',2:'Արագությունների 8 պլանները',3:'Արագացումների պլանը',4:'Մոմենտ և աշխատանք',5:'Իներցիայի մոմենտ և ամփոփում',6:'Էներգիա–զանգված դիագրամ',7:'Թափանիվի իներցիայի մոմենտ'}
 
 @lru_cache(None)
 def font(size=28,bold=False):
@@ -498,9 +499,128 @@ def inertia(scene,t):
         for k in range(count+1):
             x=30+20*k;p.ln((x,75),(x,75+C.DE[k]),COL['F'],4,t if st==6 and k==j else 1);p.pt((x,75+C.DE[k]),'',COL['F'])
         if st>=7:poly(d,[p.p((30+x,75+y)) for x,y in smooth_points([20*k for k in range(9)],C.DE)],COL['F'],5,t if st==7 else 1)
-    if st>=8:
-        a=p.p((210,67));b=p.p((370,10));d.rounded_rectangle((a[0],a[1],b[0],b[1]),radius=12,fill='#f3f6fb',outline='#c2cede',width=2)
-        block(d,(a[0]+18,a[1]+18),'Ազատ տեղ՝ հաջորդ փուլի\nէներգիա–զանգված դիագրամի համար',23,b[0]-a[0]-36,MUTED)
+    return p.im
+
+
+@lru_cache(None)
+def energy_mass_samples():
+    return FW.sample(C.FLYWHEEL,801)
+
+
+def energy_mass_zoom(t=1,labels=True):
+    p=Plot((1160,670),(-13,-37,100,18),padding=65,grid=True);d=p.d
+    p.ar((-2,0),(96,0),INK,3);p.ar((0,-35),(0,15),INK,3)
+    txt(d,p.p((93,3)),'Iₚ',27,INK,True);txt(d,p.p((1,17)),'ΔT',27,INK,True)
+    txt(d,(25,10),'ΔT(Iₚ) · նույն դիրքերի զույգերը',27,INK,True)
+    poly(d,[p.p(q) for q in energy_mass_samples()],BLUE,5,t)
+    offsets={0:(-30,12),1:(10,-32),2:(13,-25),3:(12,7),4:(-36,9),5:(-23,-32),6:(12,1),7:(12,-28)}
+    for row in C.EM_ROWS[:8]:
+        j=row['j'];p.pt((row['Imm'],row['DEmm']),('0/8' if j==0 else str(j)) if labels else '',BLUE,offsets[j],23)
+    return p
+
+
+def energy_mass(scene,t):
+    st=scene.get('stage',0);j=min(8,scene.get('j',0))
+    if st>=3 or scene.get('mode')=='loop':
+        p=energy_mass_zoom(t if st==3 else 1)
+        if t>.65:
+            for u in [1.6,3.6,6.2]:
+                p.ar(FW.evaluate(C.FLYWHEEL,u),FW.evaluate(C.FLYWHEEL,u+.12),COL['F'],3)
+        txt(p.d,(35,620),'Հերթականությունը՝ 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8',25,MUTED)
+        return p.im
+    p=Plot((1160,670),(0,0,380,270),padding=40,grid=True);d=p.d
+    txt(d,(26,9),'Նույն j դիրքը կապում է երկու գրաֆիկները',27,INK,True)
+    # The source ordinates and the new axes use identical physical drawing scales.
+    p.ar((250,255),(344,255),INK,3);p.ar((250,255),(250,91),INK,3)
+    txt(d,p.p((332,264)),'Iₚ',24,BLUE,True)
+    txt(d,p.p((239,89)),'φ',23,MUTED)
+    ip=smooth_points([20*k for k in range(9)],[r['Imm'] for r in C.EM_ROWS])
+    poly(d,[p.p((250+x,255-u)) for u,x in ip],BLUE,4)
+    p.ar((30,75),(197,75),INK,3);p.ar((30,36),(30,112),INK,3)
+    txt(d,p.p((30,125)),'ΔT(φ)',24,COL['F'],True)
+    txt(d,p.p((199,73)),'φ',23,MUTED)
+    en=smooth_points([20*k for k in range(9)],C.DE)
+    poly(d,[p.p((30+u,75+y)) for u,y in en],COL['F'],4)
+    p.ar((250,75),(345,75),INK,3);p.ar((250,38),(250,86),INK,3)
+    txt(d,p.p((337,83)),'Iₚ',23,INK,True);txt(d,p.p((256,88)),'ΔT',23,INK,True)
+    for k,row in enumerate(C.EM_ROWS):
+        q=(250+row['Imm'],255-20*k);r=(30+20*k,75+row['DEmm'])
+        p.pt(q,'',BLUE);p.pt(r,'',COL['F'])
+        q=p.p((250,255-20*k));txt(d,(q[0]-27,q[1]-10),str(k),18,MUTED)
+        q=p.p((30+20*k,75));txt(d,(q[0]-5,q[1]+9),str(k),18,MUTED)
+    if st>=1:
+        for k in range(j+1):
+            row=C.EM_ROWS[k];source_i=(250+row['Imm'],255-20*k);source_e=(30+20*k,75+row['DEmm']);target=(250+row['Imm'],75+row['DEmm'])
+            active=k==j
+            p.ln(source_i,target,BLUE if active else '#c3d2e6',4 if active else 1,min(1,t*1.7) if active else 1,True)
+            p.ln(source_e,target,COL['F'] if active else '#e0c4d4',4 if active else 1,max(0,min(1,(t-.22)/.78)) if active else 1,True)
+            if active:
+                p.pt(source_i,f'Iₚ{k}',BLUE,(9,-25),22);p.pt(source_e,f'ΔT{k}',COL['F'],(-22,-27),22)
+            if not active or t>.65:p.pt(target,('0/8' if k==8 else str(k)) if active else '',COL['BC'],(8,-28),24)
+        row=C.EM_ROWS[j]
+        block(d,(40,140),f'j = {j}\n\nx = {C.n(row["Imm"])} մմ\ny = {C.n(row["DEmm"])} մմ',28,410,BLUE,True,gap=13)
+    else:
+        block(d,(40,145),'Վերևից՝ Iₚ-ի ուղղաձիգը\n\nՁախից՝ ΔT-ի հորիզոնականը\n\nՀատումը՝ նույն j կետը',26,460,BLUE,True,gap=15)
+    return p.im
+
+
+def flywheel(scene,t):
+    st=scene.get('stage',0);mode=scene.get('mode')
+    if mode=='calculation':
+        im=Image.new('RGB',(1160,670),'white');d=ImageDraw.Draw(im)
+        txt(d,(35,24),'Iթ = ab · μΔT / (δ · ω₁²)',40,BLUE,True)
+        cards=[('Գծագրի չափը',f'ab = {C.n(C.AB_MM,5)} մմ'),('Էներգիայի մասշտաբը',f'μΔT = {C.n(C.MU_A,2)} Ջ/մմ'),('Էներգիայի մեծությունը',f'ab · μΔT ≈ {C.n(C.AB_MM*C.MU_A,3)} Ջ'),('Բաժանարարը',f'δ · ω₁² = {C.n(C.DELTA,2)} · {C.n(C.W1,2)}²')]
+        for k,(label,value) in enumerate(cards):
+            x=30+(k%2)*565;y=115+(k//2)*145
+            d.rounded_rectangle((x,y,x+535,y+120),radius=15,fill='#edf4ff',outline='#cedced',width=2)
+            txt(d,(x+20,y+13),label,24,MUTED);block(d,(x+20,y+53),value,30,490,INK,True)
+        d.rounded_rectangle((30,450,1130,610),radius=18,fill='#e8f6ed',outline='#a4d2b2',width=3)
+        txt(d,(60,475),f'Iթ ≈ {C.n(C.I_FLYWHEEL,5)} կգ·մ²',44,COL['BC'],True)
+        txt(d,(60,545),'Տետրում ընդունում ենք՝ Iթ ≈ '+C.n(C.I_FLYWHEEL,2)+' կգ·մ²',29,INK)
+        return im
+    if mode=='meaning':
+        im=Image.new('RGB',(1160,670),'white');d=ImageDraw.Draw(im)
+        cx,cy=340,320;r=180
+        d.ellipse((cx-r,cy-r,cx+r,cy+r),fill='#1768c4');d.ellipse((cx-r+34,cy-r+34,cx+r-34,cy+r-34),fill='white')
+        for a in range(0,360,60):
+            aa=math.radians(a+40*t);line(d,(cx,cy),(cx+(r-18)*math.cos(aa),cy+(r-18)*math.sin(aa)),BLUE,13)
+        d.ellipse((cx-34,cy-34,cx+34,cy+34),fill=INK)
+        arrow(d,(100,80),(515,80),COL['BC'],7,t);txt(d,(125,28),'Էներգիա է կուտակում',27,COL['BC'],True)
+        arrow(d,(530,570),(105,570),COL['F'],7,t);txt(d,(125,600),'Էներգիա է վերադարձնում',27,COL['F'],True)
+        block(d,(665,120),f'Iթ ≈ {C.n(C.I_FLYWHEEL,2)} կգ·մ²\n\nՍա իներցիայի մոմենտն է։\n\nԶանգվածը կախված է ձևից\nև շառավղից։',31,445,INK,True,gap=20)
+        return im
+    p=energy_mass_zoom(1,labels=st<3);d=p.d
+    upper=C.TANGENT_MAX;lower=C.TANGENT_MIN
+    def support(which,color,intercept,progress=1):
+        p.ln((0,intercept),(94,intercept+which['slope']*94),color,4,progress)
+    if st in [1,2]:
+        which=upper if st==1 else lower;color=COL['AB'] if st==1 else COL['BC']
+        support(which,color,0,t)
+        psi=C.PSI_MAX if st==1 else C.PSI_MIN
+        p.circle((0,0),18,color,1,start=0,end=psi)
+        txt(d,(680,82),('ψmax' if st==1 else 'ψmin')+' = '+C.n(psi,4)+'°',31,color,True)
+    if st>=3:
+        b=upper['intercept_mm']+(8*(1-t) if st==3 else 0);support(upper,COL['AB'],b)
+        if st>=4 or t>.96:p.pt((upper['contact_x_mm'],upper['contact_y_mm']),'Kmax',COL['AB'],(12,-34),25)
+        if st>=4 or t>.9:p.pt((0,b),'a',COL['AB'],(-31,-28),29)
+    if st>=5:
+        b=lower['intercept_mm']-(6*(1-t) if st==5 else 0);support(lower,COL['BC'],b)
+        if st>=6 or t>.96:
+            p.pt((lower['contact_x_mm'],lower['contact_y_mm']),'Kmin',COL['BC'],(12,9),25)
+            p.pt((0,b),'b',COL['BC'],(-32,-4),29)
+    if st in [4,6]:
+        which=upper if st==4 else lower;col=COL['AB'] if st==4 else COL['BC']
+        contact=(which['contact_x_mm'],which['contact_y_mm']);intercept=(0,which['intercept_mm'])
+        for q in [contact,intercept]:
+            x,y=p.p(q);d.ellipse((x-13,y-13,x+13,y+13),outline=col,width=3)
+        txt(d,(450,615),'K՝ կորի հետ հենում · a, b՝ առանցքի հետ հատումներ',23,MUTED)
+    if st>=7:
+        a=upper['intercept_mm'];b=lower['intercept_mm'];x=-7
+        p.ar((x,b),(x,a),BLUE,3,t);p.ar((x,a),(x,b),BLUE,3,t)
+        p.ln((x-2,a),(0,a),BLUE,2,dash=True);p.ln((x-2,b),(0,b),BLUE,2,dash=True)
+        q=p.p((x-5,(a+b)/2));txt(d,(q[0]-27,q[1]-10),'ab',26,BLUE,True)
+        txt(d,(435,615),'ab = '+C.n(C.AB_MM,5)+' մմ',30,BLUE,True)
+    if st==0:txt(d,(700,84),'δ = '+C.n(C.DELTA,2),35,COL['AB'],True)
     return p.im
 
 @lru_cache(None)
@@ -537,6 +657,8 @@ def frame(scene,progress=1,global_progress=0):
     elif view=='acceleration':drawing=vector_diagram(scene,t,True)
     elif view=='dynamics':drawing=dynamics(scene,t)
     elif view=='inertia':drawing=inertia(scene,t)
+    elif view=='energy_mass':drawing=energy_mass(scene,t)
+    elif view=='flywheel':drawing=flywheel(scene,t)
     elif view=='sheet':drawing=preview(scene.get('sheet',1))
     else:drawing=overview(scene,t)
     im.paste(drawing,(50,160))
@@ -553,7 +675,7 @@ def frame(scene,progress=1,global_progress=0):
         d.rounded_rectangle((x+22,y,right-22,y+fh),radius=15,fill='#eaf2ff')
         block(d,(x+40,y+20),formula,29,520,BLUE,gap=14)
         y+=fh
-    tip=scene.get('tip') or {1:'Նախ՝ բարակ օժանդակ գծեր։ Հետո՝ ստացված հոդերը և հիմնական օղակները։',2:'Գիծը տեղափոխում ենք նույն դիրքի մեխանիզմից։ Մյուս դիրքի ուղղությունը մի՛ պատճենիր։',3:'Նորմալ բաղադրիչը դեպի կենտրոն է, շոշափողը՝ շառավղին ուղղահայաց։',4:'Օրդինատները վերցնում ենք իրենց նշաններով։ Աշխատանքը կուտակվում է։',5:'Նույն դիրքի արժեքներն են կապում երկու գրաֆիկները։'}[chapter]
+    tip=scene.get('tip') or {1:'Նախ՝ բարակ օժանդակ գծեր։ Հետո՝ ստացված հոդերը և հիմնական օղակները։',2:'Գիծը տեղափոխում ենք նույն դիրքի մեխանիզմից։ Մյուս դիրքի ուղղությունը մի՛ պատճենիր։',3:'Նորմալ բաղադրիչը դեպի կենտրոն է, շոշափողը՝ շառավղին ուղղահայաց։',4:'Օրդինատները վերցնում ենք իրենց նշաններով։ Աշխատանքը կուտակվում է։',5:'Նույն դիրքի արժեքներն են կապում երկու գրաֆիկները։',6:'Երկու աղբյուրներում էլ ընտրիր նույն j-ն։ Կետերը միացրու ըստ շարժման հերթականության։',7:'Հենման կետերը կորի վրա են, իսկ a և b հատումները՝ էներգիայի առանցքի վրա։'}[chapter]
     if y<650:block(d,(x+28,690),tip,25,550,MUTED,gap=10)
     txt(d,(48,866),'ԳԾԻ ԱՂԲՅՈՒՐԸ → ԿԱՌՈՒՑՈՒՄԸ → ԱՐԴՅՈՒՆՔԻ ՍՏՈՒԳՈՒՄԸ',22,MUTED,True)
     d.rectangle((0,910,W,H),fill=INK)

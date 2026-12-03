@@ -15,10 +15,12 @@ from pathlib import Path
 import re
 import subprocess
 import wave
+import shutil
 
 from video_draw import frame, font, wrap, W, H, CHAPTERS
 from video_kinematic_lesson import SCENES as KINEMATIC
 from video_dynamic_lesson import SCENES as DYNAMIC
+from video_flywheel_lesson import SCENES as FLYWHEEL
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
@@ -26,19 +28,19 @@ FPS=12
 
 INTRO={
     'id':'intro','chapter':1,'view':'overview','stage':0,
-    'title':'Չորս թերթ․ գծում ենք՝ հասկանալով',
-    'speech':'Այս տեսանյութում միասին կկառուցենք քո տարբերակի բոլոր չորս գծագրական թերթերը։ Յուրաքանչյուր նոր գծի համար կգտնենք երեք պատասխան՝ ինչն արդեն գիտենք, ինչ սահմանափակումից է այն ստացվում, և ինչով ենք ստուգում արդյունքը։ Երբ պատրաստ լինես նույն քայլը թղթի վրա անել, դադարեցրու տեսանյութը, հետո շարունակենք հաջորդ կետից։',
+    'title':'Չորս թերթից՝ մինչև թափանիվի արդյունքը',
+    'speech':'Այս տեսանյութում միասին կկառուցենք քո տարբերակի բոլոր չորս գծագրական թերթերը՝ մինչև էներգիա զանգված դիագրամն ու թափանիվի հաշվարկը։ Յուրաքանչյուր նոր գծի համար կգտնենք երեք պատասխան՝ ինչն արդեն գիտենք, ինչ սահմանափակումից է այն ստացվում, և ինչով ենք ստուգում արդյունքը։ Երբ պատրաստ լինես նույն քայլը թղթի վրա անել, դադարեցրու տեսանյութը, հետո շարունակենք հաջորդ կետից։',
     'note':'Գծի աղբյուրը → կառուցումը → ստուգումը։',
     'formula':'3 × A3 + 1 × A4 · Տարբերակ 1',
     'tip':'Մասշտաբները կարդում ենք նշումներից։ Էկրանին երևացող նկարը քանոնով չենք չափում։',
 }
 FINISH={
-    'id':'finish','chapter':5,'view':'overview','stage':0,
+    'id':'finish','chapter':7,'view':'overview','stage':0,
     'title':'Վերջնական ստուգում՝ մինչև մաքուր գծագիրը',
-    'speech':'Հիմա բոլոր չորս թերթերը մի ամբողջություն են։ Ստուգիր, որ ամեն տեղ դիրքերի համարները նույնն են, արագությունների պլաններում հայտնի սլաքը հիսուն միլիմետր է, իսկ արագացումների պլանում՝ յոթանասուն։ Էներգիայի առաջին ու վերջին արժեքները զրո են, և գրաֆիկների մասշտաբները նշված են իրենց միավորներով։ Ճշգրիտ չափերով տպելու համար բացիր առանձին թերթերի ֆայլերը և ընտրիր իրական չափը։',
+    'speech':'Հիմա բոլոր չորս թերթերը մի ամբողջություն են՝ մինչև թափանիվի պահանջվող իներցիայի մոմենտը։ Ստուգիր դիրքերի համարները, էներգիա զանգված կորի փակվելը և երկու հենող ուղիղների թեքությունները։ Ա և բե հատումները պետք է լինեն էներգիայի առանցքի վրա, իսկ նրանց միջև հատվածը մոտ երեսուներեք ամբողջ իննսունմեկ միլիմետր է։ Մեր ընդունված դելտայի համար արդյունքը մոտ վեց ամբողջ տասը կիլոգրամ մետրի քառակուսի է։ Ճշգրիտ չափերով տպելու համար բացիր առանձին թերթերի ֆայլերը և ընտրիր իրական չափը։',
     'note':'Նույն դիրքը կապում է մեխանիզմը, պլաններն ու բոլոր գրաֆիկները։',
-    'formula':'pb = 50 մմ · πb = 70 մմ · ΔE₀ = ΔE₈ = 0',
-    'tip':'Մնացած ազատ հատվածը նախատեսված է հաջորդ՝ էներգիա–զանգված դիագրամի փուլի համար։',
+    'formula':'δ=0,05 · ab≈33,91 մմ · Iթ≈6,10 կգ·մ²',
+    'tip':'Հենման տեղերը կորի վրա են, a և b հատումները՝ էներգիայի առանցքի վրա։',
 }
 
 def scenes():
@@ -60,10 +62,10 @@ def scenes():
     for scene in KINEMATIC:
         if data[-1]['chapter']==2 and scene['chapter']==3:data.append(velocity_sheet)
         data.append(scene)
-    data.extend([first_sheet]+DYNAMIC+[FINISH])
+    data.extend([first_sheet]+DYNAMIC+FLYWHEEL+[FINISH])
     assert len({x['id'] for x in data})==len(data)
-    assert all(x['speech'] and x['note'] and 1<=x['chapter']<=5 for x in data)
-    return data
+    assert all(x['speech'] and x['note'] and 1<=x['chapter']<=7 for x in data)
+    return [dict(item) for item in data]
 
 def probe(path):
     return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(path)]))
@@ -108,7 +110,8 @@ def synthesize(data,model,cache,length_scale):
     voice=PiperVoice.load(str(model))
     config=SynthesisConfig(length_scale=length_scale,noise_scale=.55,noise_w_scale=.7,normalize_audio=True)
     out=[];audio_dir=cache/'audio';audio_dir.mkdir(parents=True,exist_ok=True)
-    model_hash=hashlib.sha256(model.read_bytes()).hexdigest()[:16]
+    voice_settings=json.dumps(dict(length_scale=length_scale,noise_scale=.55,noise_w_scale=.7,normalize_audio=True),sort_keys=True)
+    model_hash=hashlib.sha256(model.read_bytes()+model.with_suffix('.onnx.json').read_bytes()+voice_settings.encode()).hexdigest()[:16]
     for index,s in enumerate(data):
         digest=hashlib.sha256((model_hash+str(length_scale)+s['speech']).encode()).hexdigest()[:20]
         target=audio_dir/(digest+'.wav');metadata=target.with_suffix('.json')
@@ -166,9 +169,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         header+=f'Dialogue: 0,{timestamp(item["start"],True)},{timestamp(item["end"],True)},Main,,0,0,0,,{text}\n'
     path.write_text(header)
 
+def renderer_hash(scene):
+    """Invalidate frames when canonical calculations, rendering or previews change."""
+    digest=hashlib.sha256()
+    for name in ['video_build.py','video_draw.py','model.py','calc.py','flywheel.py']:
+        digest.update(name.encode());digest.update((HERE/name).read_bytes())
+    names={1:'chertej_A3_1.pdf',2:'chertej_A3_2.pdf',3:'chertej_A4_graf.pdf',4:'chertej_A3_4.pdf'}
+    preview_numbers=range(1,5) if scene['view']=='overview' else [scene.get('sheet',1)] if scene['view']=='sheet' else []
+    for number in preview_numbers:
+        path=ROOT/names[number];digest.update(path.name.encode());digest.update(path.read_bytes())
+    return digest.hexdigest()
+
 def encode_scene(task):
     index,total,s,cache,crf,renderer_hash=task;cache=Path(cache)
-    digest=hashlib.sha256((json.dumps(s,sort_keys=True,ensure_ascii=False)+str(crf)+renderer_hash).encode()).hexdigest()[:18]
+    digest=hashlib.sha256((json.dumps(s,sort_keys=True,ensure_ascii=False)+str((index,total,crf))+renderer_hash).encode()).hexdigest()[:18]
     target=cache/'clips'/f'{index:03}-{digest}.mp4';target.parent.mkdir(parents=True,exist_ok=True)
     if target.exists():return index,str(target),duration(target)
     ass=target.with_suffix('.ass');write_ass(s['captions'],ass)
@@ -206,8 +220,7 @@ def build(args):
     if args.audio_only:
         print(f'Խոսքի տևողությունը՝ {sum(x["duration"] for x in data)/60:.1f} րոպե',flush=True)
         return
-    renderer_hash=hashlib.sha256((HERE/'video_draw.py').read_bytes()).hexdigest()
-    tasks=[(i,len(data),s,str(cache),args.crf,renderer_hash) for i,s in enumerate(data)]
+    tasks=[(i,len(data),s,str(cache),args.crf,renderer_hash(s)) for i,s in enumerate(data)]
     clips={}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         futures=[pool.submit(encode_scene,t) for t in tasks]
@@ -220,7 +233,7 @@ def build(args):
         if not chapters or chapters[-1]['id']!=s['chapter']:
             if chapters:chapters[-1]['end']=cursor
             chapters.append({'id':s['chapter'],'title':CHAPTERS[s['chapter']],'start':cursor})
-        public.append({k:v for k,v in {**s,'start':cursor,'duration':seconds}.items() if k not in ['audio','captions']})
+        public.append({k:v for k,v in {**s,'start':cursor,'duration':seconds}.items() if k not in ['audio','captions','caption_version']})
         captions.extend({**c,'start':c['start']+cursor,'end':c['end']+cursor} for c in s['captions'])
         cursor+=seconds
     chapters[-1]['end']=cursor
@@ -228,13 +241,17 @@ def build(args):
     meta=cache/'chapters.ffmetadata';metadata=';FFMETADATA1\ntitle=ՄՄՏ․ գծագրերի քայլ առ քայլ կառուցում\nartist=Տարբերակ 1\n'
     for chapter in chapters:metadata+=f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(chapter["start"]*1000)}\nEND={round(chapter["end"]*1000)}\ntitle={chapter["title"]}\n'
     meta.write_text(metadata)
-    movie=output/'drawing-guide.mp4'
-    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(concat),'-i',str(meta),'-map','0','-map_metadata','1','-c','copy','-movflags','+faststart',str(movie)],check=True)
-    if movie.stat().st_size>99_000_000:raise RuntimeError('Video exceeds repository file-size limit. Rebuild with higher --crf.')
+    movie=output/'drawing-guide.mp4';working=cache/'drawing-guide.complete.mp4'
+    command=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(concat),'-i',str(meta),'-map','0','-map_metadata','1','-c','copy','-movflags','+faststart',str(working)]
+    subprocess.run(command,check=True)
+    if working.stat().st_size>99_000_000:raise RuntimeError('Video exceeds repository file-size limit. Rebuild with higher --crf.')
+    actual=duration(working)
+    if abs(actual-cursor)>.2:raise RuntimeError(f'Final timeline drift: {actual} / {cursor}')
+    shutil.copy2(working,movie.with_suffix('.pending.mp4'));movie.with_suffix('.pending.mp4').replace(movie)
     vtt='WEBVTT\n\n'
     for c in captions:vtt+=f'{timestamp(c["start"])} --> {timestamp(c["end"])}\n{c["text"]}\n\n'
     (output/'drawing-guide.hy.vtt').write_text(vtt)
-    manifest={'title':'Գծագրերի կառուցումը՝ քայլ առ քայլ','duration':cursor,'width':W,'height':H,'chapters':chapters,'scenes':public,
+    manifest={'title':'Գծագրերի կառուցումը՝ մինչև թափանիվի հաշվարկը','duration':cursor,'width':W,'height':H,'chapters':chapters,'scenes':public,
               'voice':{'type':'Հայերեն սինթեզված ձայն','model':'hy_AM-gor-medium','source':'https://huggingface.co/davit312/piper-TTS-Armenian'}}
     (output/'lesson.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     poster=frame(INTRO,1,0);poster.save(output/'poster.jpg',quality=92)
