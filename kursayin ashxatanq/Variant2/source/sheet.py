@@ -20,12 +20,26 @@ class SVG:
     def line(self, a, b, cls, marker=None, extra=''):
         m = f' marker-end="url(#{self.p}-ar-{marker})"' if marker else ''
         self.add(f'<line x1="{X(a)}" y1="{self._y(a)}" x2="{X(b)}" y2="{self._y(b)}" class="{cls}"{m}{extra}/>')
+    def vector(self, a, b, cls, marker):
+        """A directed vector at its true scale, including short component vectors."""
+        length = mag(sub(b, a))
+        if length < 1e-7: return
+        if length >= 6:
+            self.line(a, b, cls, marker=marker)
+            return
+        self.line(a, b, cls)
+        u = unit(sub(b, a)); normal = (-u[1], u[0])
+        head = min(2.8, length*.48); base = add(b, scl(u, -head))
+        self.poly([b, add(base, scl(normal, head*.36)), add(base, scl(normal, -head*.36))],
+                  f'arrowhead-{marker}', closed=True)
     def poly(self, pts, cls, closed=False):
         d = 'M' + ' L'.join(f'{X(p)} {self._y(p)}' for p in pts) + (' Z' if closed else '')
         self.add(f'<path d="{d}" class="{cls}"/>')
-    def arc(self, c, r, a0, a1, cls, n=48):
+    def arc(self, c, r, a0, a1, cls, n=48, marker=None):
         pts = [(c[0]+r*math.cos(math.radians(a0+(a1-a0)*k/n)), c[1]+r*math.sin(math.radians(a0+(a1-a0)*k/n))) for k in range(n+1)]
-        self.poly(pts, cls)
+        d = 'M' + ' L'.join(f'{X(p)} {self._y(p)}' for p in pts)
+        m = f' marker-end="url(#{self.p}-ar-{marker})"' if marker else ''
+        self.add(f'<path d="{d}" class="{cls}"{m}/>')
     def circle(self, c, r, cls):
         self.add(f'<circle cx="{X(c)}" cy="{self._y(c)}" r="{fx(r)}" class="{cls}"/>')
     def text(self, p, s, cls='lbl', anchor='middle', rotate=None, size=None):
@@ -75,32 +89,38 @@ def draw_grid(svg, gw=None, gh=None):
             d.append(f'M0 {GH-y}H{gw}')
         svg.add(f'<path d="{"".join(d)}" class="{cls}"/>')
     for x in range(0, gw+1, 10):
-        svg.add(f'<text x="{x}" y="{GH+3.6}" class="ax{" ax5" if x % 50 == 0 else ""}" text-anchor="middle">{x}</text>')
+        anchor = 'end' if gw == 200 and x == gw else 'middle'
+        svg.add(f'<text x="{x}" y="{GH+3.6}" class="ax{" ax5" if x % 50 == 0 else ""}" text-anchor="{anchor}">{x}</text>')
     for y in range(0, GH+1, 10):
         svg.add(f'<text x="-2.2" y="{GH-y}" class="ax{" ax5" if y % 50 == 0 else ""}" text-anchor="end" dominant-baseline="central">{y}</text>')
-    svg.add(f'<text x="-9.5" y="{GH+3.6}" class="ax ax5" text-anchor="middle">O</text>')
+    ox = -5.6 if gw == 200 else -9.5
+    svg.add(f'<text x="{ox}" y="{GH+3.6}" class="ax ax5" text-anchor="middle">O</text>')
+
+def position_index(svg, p, i):
+    svg.circle(p, 3.4, 'vindex')
+    svg.text(p, str(i), 'lbl vl cap')
 
 def draw_vplans(svg, poles, caps={}):
-    dir_lbl = dict(pb='⊥AB', bc='⊥BC', pc='⊥CD', pe='⊥DE', ef='⊥EF', pf='∥ուղղ.')
     for i, pole in poles.items():
         v = M.vplan(i); pt = {k: add(pole, vv) for k, vv in v.items()}
         svg.add(f'<g class="plan vp" data-plan="v{i}">')
         if i == 0:
-            svg.line(pt['p'], pt['b'], 'vec', marker='v')
+            svg.vector(pt['b'], pt['p'], 'vecr', 'v')
+            svg.vector(pt['p'], pt['b'], 'vec', 'v')
+            svg.vector(pt['p'], pt['s2'], 'vecs', 'v')
             svg.point(pt['b'], f'v{i}b', f'b (պլան {i})'); svg.point(pt['s2'], f'v{i}s2', f's₂ (պլան {i})')
             svg.point(pt['p'], f'v{i}p', f'p (պլան {i})', r=0.7)
             svg.text(add(pt['b'], (2.6, 1.2)), 'b', 'lbl vl', anchor='start')
             svg.text(add(pt['s2'], (2.4, 0)), 's₂', 'lbl vl', anchor='start')
             svg.text(add(pt['p'], (0, -3.2)), 'p (a, c, d, e, f)', 'lbl vl sm')
-            mid = scl(add(pt['p'], pt['b']), 0.5); svg.text(add(mid, (-3.4, 8)), '⊥AB', 'lbl dir', rotate=None)
-            svg.text(caps.get(i, add(pt['p'], (0, -9.5))), f'Դիրք {i}', 'lbl vl cap')
+            position_index(svg, caps.get(i, add(pt['p'], (0, -9.5))), i)
             svg.add('</g>'); continue
-        svg.line(pt['b'], pt['c'], 'vecr', marker='v')
+        svg.vector(pt['b'], pt['c'], 'vecr', 'v')
         svg.line(pt['c'], pt['e'], 'vtri')
-        svg.line(pt['e'], pt['f'], 'vecr', marker='v')
+        svg.vector(pt['e'], pt['f'], 'vecr', 'v')
         for k in ('b', 'c', 'e', 'f'):
-            svg.line(pt['p'], pt[k], 'vec', marker='v')
-        svg.line(pt['p'], pt['s2'], 'vecs', marker='v')
+            svg.vector(pt['p'], pt[k], 'vec', 'v')
+        svg.vector(pt['p'], pt['s2'], 'vecs', 'v')
         nb = dict(p=[pt['b'], pt['c'], pt['e'], pt['f']], b=[pt['p'], pt['c']], c=[pt['p'], pt['b'], pt['e']],
                   e=[pt['p'], pt['c'], pt['f']], f=[pt['p'], pt['e']], s2=[pt['p'], pt['b'], pt['c']])
         names = dict(p='p (a, d)', b='b', c='c', e='e', f='f', s2='s₂')
@@ -108,29 +128,15 @@ def draw_vplans(svg, poles, caps={}):
             svg.point(pt[k], f'v{i}{k}', f'{names[k]} (պլան {i})', r=0.7 if k == 'p' else 0.55)
             o = add(pt[k], M.VLBL[(i, k)]) if (i, k) in M.VLBL else auto_off(pt[k], nb[k], dist=3.4 if k != 'p' else 4.4)
             svg.text(o, names[k], 'lbl vl')
-        cen = scl((sum(p[0] for p in pt.values()), sum(p[1] for p in pt.values())), 1/len(pt))
-        placed = []
-        for seg, (a, b) in dict(pb=('p', 'b'), bc=('b', 'c'), pc=('p', 'c'), pe=('p', 'e'), ef=('e', 'f'), pf=('p', 'f')).items():
-            A_, B_ = pt[a], pt[b]
-            if mag(sub(B_, A_)) < 12: continue                      # too short to carry a label
-            u = unit(sub(B_, A_)); nrm = (-u[1], u[0])
-            mid = add(A_, scl(sub(B_, A_), 0.38 if seg in ('bc', 'pb') else 0.5))
-            side = 1 if (nrm[0]*(mid[0]-cen[0])+nrm[1]*(mid[1]-cen[1])) >= 0 else -1
-            if any(mag(sub(add(mid, scl(nrm, 1.9*side)), q)) < 3.5 for q in placed): side = -side
-            placed.append(add(mid, scl(nrm, 1.9*side)))
-            rot_ = -math.degrees(math.atan2(u[1], u[0]))
-            if rot_ > 90: rot_ -= 180
-            if rot_ < -90: rot_ += 180
-            svg.text(add(mid, scl(nrm, 1.9*side)), dir_lbl[seg], 'lbl dir', rotate=fx(rot_))
         bb = [min(p[1] for p in pt.values()), min(p[0] for p in pt.values()), max(p[0] for p in pt.values())]
-        svg.text(caps.get(i, ((bb[1]+bb[2])/2, bb[0]-6.0)), f'Դիրք {i}', 'lbl vl cap')
+        position_index(svg, caps.get(i, ((bb[1]+bb[2])/2, bb[0]-6.0)), i)
         svg.add('</g>')
 
 def draw_title(svg, sheet_no, what):
     svg.add(f'<rect x="277" y="{GH-19}" width="100" height="16" class="tbox"/>')
     svg.add(f'<line x1="337" y1="{GH-19}" x2="337" y2="{GH-3}" class="tbl"/><line x1="277" y1="{GH-11}" x2="377" y2="{GH-11}" class="tbl"/>')
     svg.text((307, 14.8), 'Առաջադրանք N2. Կինեմատիկա', 'lbl xs'); svg.text((307, 6.8), what, 'lbl xs')
-    svg.text((357, 14.8), f'Տարբերակ {M.VARIANT}', 'lbl sm'); svg.text((357, 6.8), f'Թերթ {sheet_no} / 2', 'lbl sm')
+    svg.text((357, 14.8), f'Տարբերակ {M.VARIANT}', 'lbl sm'); svg.text((357, 6.8), f'Թերթ {sheet_no} / 4', 'lbl sm')
 
 def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290', title_attr='A3 թերթի գծագիրը'):
     svg = SVG(prefix)
@@ -160,14 +166,20 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
     # psi
     svg.arc(Dp, 48, ang(M.E0), ang(M.E0p), 'mark')
     svg.text(polar(Dp, 54, ang(M.E0)-4), f'ψ={num(M.PSI,1)}°', 'lbl sm', anchor='end')
-    for key, p, lab in (('E0', E0, 'E₀'), ('E0p', E0p, 'E₀′'), ('F0', F0, 'F₀'), ('F0p', F0p, 'F₀′'),
+    for key, p, lab in (('E0', E0, 'E₀'), ('E0p', E0p, 'E₀′'),
                         ('C0', C0, 'C₀'), ('C0p', C0p, 'C₀′'), ('B0', B0, 'B₀'), ('B0p', B0p, 'B₀′')):
-        svg.point(p, key, lab, r=0.6, cls='jt ext')
+        # The ordinary position-0 joints below own B0/C0/E0 IDs.
+        svg.point(p, key+'ext' if key in ('B0', 'C0', 'E0') else key, lab, r=0.6, cls='jt ext')
 
     svg.circle(Ap, M.ABS, 'con')
     # ---------- base (supports, always visible) ----------
     svg.layer('base')
     ground(svg, Dp, up=True); ground(svg, Ap, up=False)
+    for key, f, label in (('F0', F0, 'F₀'), ('F0p', F0p, 'F₀′')):
+        svg.add(f'<rect x="{fx(f[0]-3.5)}" y="{fx(GH-f[1]-5.5)}" width="7" height="11" class="slider extreme-slider"/>')
+        svg.point(f, key, label, r=.7, cls='jt ext')
+    svg.arc(Ap, 12.5, 50, -140, 'rotation', marker='k')
+    svg.text(add(Ap, (3.5, -9.5)), 'ω₁', 'lbl sm')
     svg.point(Dp, 'D', 'D', r=1.2, cls='jt big'); svg.point(Ap, 'A', 'A', r=1.2, cls='jt big')
     # ---------- synthesis-figure-only marks ----------
     svg.layer('synonly')
@@ -181,6 +193,7 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
         svg.line(q['B'], q['C'], 'ln'); svg.line(Dp, q['C'], 'ln'); svg.line(Dp, q['E'], 'ln'); svg.line(q['E'], q['F'], 'ln')
         svg.line(Ap, q['B'], 'ln')
         for key in ('B', 'C', 'E', 'F'):
+            if i == 0 and key == 'F': continue  # the base owns the visible extreme slider joint
             svg.point(q[key], f'{key}{i}', f'{key}{i}', r=0.5)
         svg.add('</g>')
 
@@ -197,6 +210,17 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
     for key in ('B', 'C', 'E', 'F'):
         svg.point(q[key], f'{key}{W}', f'{key}{W}', r=1.0, cls='jt big')
     svg.point(q['S2'], 'S2', 'S₂ (դիրք 2)', r=0.7, cls='jt s2')
+    # Link numbers identify the one thick configuration, independently of the position indices.
+    for number, label, foot in (
+        (1, (282.0, 184.0), scl(add(Ap, q['B']), .5)),
+        (2, (234.7, 195.4), add(q['B'], scl(sub(q['C'], q['B']), .35))),
+        (3, (120.7, 218.7), scl(add(Dp, q['C']), .5)),
+        (4, (64.0, 106.5), scl(add(q['E'], q['F']), .5)),
+        (5, (81.2, 42.6), add(F2, (-3.5, -3.5))),
+    ):
+        svg.line(foot, label, 'linkleader')
+        svg.circle(label, 2.2, 'linkbadge')
+        svg.text(label, str(number), 'lbl linknum')
     svg.add('</g>')
     # alpha at working position
     svg.arc(Dp, 60, ang(sub(q['E'], Dp)), ang(sub(q['C'], Dp)), 'mark')
@@ -216,7 +240,7 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
     # crank numbers
     for i, qq in enumerate(P):
         a = ang(sub(qq['B'], Ap))
-        svg.text(polar(Ap, M.ABS+3.4, a), str(i), 'lbl num')
+        svg.text(polar(Ap, M.ABS+3.4+(1.2 if i == 0 else 0), a), '0≡8' if i == 0 else str(i), 'lbl num')
     svg.text(add(P[W]['B'], (-4.6, 2.8)), 'B', 'lbl')
     # C numbers (grouped)
     def grp(key, groups, r, dr=4.2, center=Dp, extra_ang=0.0):
@@ -287,7 +311,7 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
     a = M.aplan(M.PA_POS); pt = {k: add(M.PA, vv) for k, vv in a.items()}
     svg.add('<g class="plan ap" data-plan="a2">')
     def av(p1, p2, cls='acc'):
-        svg.line(pt[p1], pt[p2], cls, marker='a' if mag(sub(pt[p2], pt[p1])) > 4 else None)
+        svg.vector(pt[p1], pt[p2], cls, 'a')
     svg.line(pt['b'], pt['c'], 'atri')
     av('pi', 'b'); av('b', 'n2', 'accr'); av('n2', 'c', 'accr'); av('pi', 'n3', 'accr'); av('n3', 'c', 'accr')
     av('pi', 'c'); av('pi', 'e'); svg.line(pt['c'], pt['e'], 'atri'); av('e', 'n4', 'accr'); av('n4', 'f', 'accr')
@@ -295,11 +319,8 @@ def build(prefix='sh', only=None, exclude=('synonly',), viewbox='-14 -6 404 290'
     names = dict(pi='π (a, d)', b='b', n2='n₂', c='c', n3='n₃', e='e', n4='n₄', f='f', s2='s₂')
     offs = dict(pi=(4.4, -3.0), b=(3.0, -2.0), n2=(3.2, 1.4), c=(-3.0, -1.6), n3=(-3.3, 2.2), e=(3.4, -0.6), n4=(-4.2, 1.2), f=(3.0, 2.4), s2=(-3.4, -0.4))
     for k in ('b', 'n2', 'c', 'n3', 'e', 'n4', 'f', 's2', 'pi'):
-        svg.point(pt[k], f'a2{k}', f'{names[k]} (արագ. պլան 2)', r=0.7 if k == 'pi' else 0.55, cls='jt ajt')
+        svg.point(pt[k], f'a2{k}', f'{names[k]} (արագ. պլան 2)', r=0.7 if k == 'pi' else (0.35 if k in ('n2', 'n3', 'n4') else 0.55), cls='jt ajt')
         svg.text(add(pt[k], offs[k]), names[k], 'lbl al', anchor='start' if offs[k][0] > 0 else 'end')
-    q1 = add(pt['n2'], scl(sub(pt['c'], pt['n2']), 0.25)); q2 = add(pt['pi'], scl(sub(pt['b'], pt['pi']), 0.25))
-    svg.text(add(q1, (2.6, 0)), '⊥BC', 'lbl dir', rotate=fx(-ang(sub(pt['c'], pt['n2']))+180))
-    svg.text(add(q2, (-2.6, 0)), 'B→A', 'lbl dir', rotate=fx(-ang(sub(pt['b'], pt['pi']))-180))
     cx, cy = M.PA_CAP
     svg.text((cx, cy), 'Արագացումների պլան', 'lbl al ttl2', anchor='start')
     svg.text((cx, cy-5.0), f'դիրք {M.PA_POS} (հաստ դիրք)', 'lbl al sm', anchor='start')
@@ -367,6 +388,12 @@ SHEET_CSS = """
 .sheet .sup{fill:#FFFDF8;stroke:#1D2326;stroke-width:.4}
 .sheet .hatch{stroke:#1D2326;stroke-width:.2}
 .sheet .slider{fill:#FFFDF8;stroke:#111518;stroke-width:.6}
+.sheet .extreme-slider{stroke-width:.35}
+.sheet .rotation{stroke:#1D2326;stroke-width:.35}
+.sheet .linkleader{stroke:#111518;stroke-width:.2}
+.sheet .linkbadge{fill:#FFFDF8;stroke:#111518;stroke-width:.25}
+.sheet .lbl.linknum{font-size:2.9px;font-weight:700}
+.sheet .vindex{fill:#FFFDF8;stroke:#1F54A3;stroke-width:.3}
 .sheet .ext{stroke:#46505A;stroke-width:.16}
 .sheet .dim{stroke:#46505A;stroke-width:.18}
 .sheet .proj{stroke:#6E7A80;stroke-width:.16;stroke-dasharray:1.2 .8}
@@ -386,6 +413,7 @@ SHEET_CSS = """
 .sheet .atri{stroke:#1E6B52;stroke-width:.2;stroke-dasharray:.8 .8}
 .sheet .ajt{fill:#1E6B52}
 .sheet .mk-k{fill:#1D2326}.sheet .mk-v{fill:#1F54A3}.sheet .mk-a{fill:#1E6B52}
+.sheet .arrowhead-v{fill:#1F54A3;stroke:none}.sheet .arrowhead-a{fill:#1E6B52;stroke:none}
 .sheet .lbl{font-size:3.1px;fill:#15191B}
 .sheet .lbl.big{font-size:3.8px;font-style:italic}
 .sheet .lbl.num{font-size:2.5px;fill:#39434A;font-family:"JetBrains Mono",ui-monospace,monospace}

@@ -1,4 +1,4 @@
-"""The notebook (copybook) pages 10–22, filled in for this variant, laid out like the teacher's template."""
+"""The notebook (copybook) pages 10–26, filled in for this variant, laid out like the teacher's template."""
 import model as M
 import calc as C
 from calc import n, r
@@ -32,7 +32,7 @@ lAB, lBC, lCD, lEF, lED, lDE = (q('l', s) for s in ('AB', 'BC', 'CD', 'EF', 'ED'
 w = {k: q('ω', str(k)) for k in range(1, 5)}; e = {k: q('ε', str(k)) for k in range(1, 5)}
 MUL = n(M.MU, 5); MUV = n(M.MUV, 5); MUA = n(M.MUA, 4)
 s1m = lambda x: n(x, 3)
-LCD = n(M.lCD, 3); LEF = n(M.lEF, 1); LBC = n(C.LBC, 4); LAB = n(C.LAB, 4)
+LCD = n(M.lCD, 3); LEF = n(M.lEF, 2); LBC = n(C.LBC, 4); LAB = n(C.LAB, 4)
 DE_CD = f'{n(M.ED, 2)}/{n(M.CD, 2)}'
 INV1 = 'վ<sup>−1</sup>'; INV2 = 'վ<sup>−2</sup>'; MS = 'մ/վ'; MS2 = 'մ/վ<sup>2</sup>'
 CW = 'ժամ. սլաքի ուղղությամբ'
@@ -46,18 +46,19 @@ vals = [D_['HF'], D_['L1'], D_['L2'], D_['lEF'], D_['lED'], D_['n1'], D_['G2'], 
 p10 = page(10, f'''
 <div class="nbox">Առաջադրանք N 2 <span class="nvar">(տարբերակ {M.VARIANT})</span></div>
 <table class="ndata"><thead><tr>{"".join(f"<th><i>{c}</i></th>" for c in cols)}</tr></thead>
-<tbody><tr><td colspan="5">·10<sup>−3</sup> մ</td><td>պտ/ր</td><td>Ն</td><td>Ն</td><td>Ն</td><td>·10<sup>−3</sup></td></tr>
+<tbody><tr><td colspan="5">·10<sup>−3</sup> մ</td><td>պտ/ր</td><td>Ն</td><td>Ն</td><td>Ն</td><td>·10<sup>−3</sup> կգ·մ²</td></tr>
 <tr class="v">{"".join(f"<td>{x}</td>" for x in vals)}</tr></tbody></table>
 <ol class="ncond">
 <li>{lCD} = 0,9·{lED} = 0,9·{s1m(M.lED)} = {LCD} մ</li>
 <li>{q('l','BS<sub>2</sub>')} = 0,5·{lBC}</li>
 <li>{q('M','m')} = const</li>
-<li>{q('δ')} = 0,05</li>
+<li>{q('δ')} = {n(C.DELTA,2)}</li>
 <li>{q('β')} = 3°÷5°, ընդ. {q('β')} = {n(M.BETA,0)}°</li>
 <li>{q('α')} = {n(M.ALPHA,0)}°</li>
 </ol>
 <hr class="nrule">
 <h4 class="nsec">§1. Մեխանիզմի սինթեզ և դիրքերի պլանի կառուցում</h4>
+<p>AB կռունկի հավասարաչափ պտույտը BC շարժաթևի, CDE ճոճաթևի և EF շարժաթևի միջոցով վերածվում է F սողնակի վերուվար շարժման։ Իջնելիս սողնակը հաղթահարում է աշխատանքային դիմադրությունը, ապա վերադառնում է վերին դիրքին։</p>
 {L(f"{num(1)} {mul} = {fr(q('L','1'), q('L','1')+'*')} = {fr(n(M.L1,2), n(M.L1S,0))} = {big(MUL)} մ/մմ")}
 {L(f"{q('H','F')}* = {fr(q('H','F'), mul)} = {fr(n(M.HF,2), MUL)} = {big(n(M.H, 2))} մմ", 'ind')}
 {L(f"{q('L','2')}* = {fr(q('L','2'), mul)} = {fr(n(M.L2,2), MUL)} = {big(n(M.L2S,2))} մմ", 'ind')}
@@ -76,7 +77,7 @@ p11 = page(11, f'''
 {L(f"{lBC} = BC·{mul} = {n(C.BC,2)}·{MUL} = {big(LBC)} մ", 'ind')}
 <hr class="nrule">
 <h4 class="nsec">§2. Արագությունների պլանների կառուցում</h4>
-{L(f"{num(1)} {q('V','B')} = {w[1]}·{lAB} = {fr('π·'+q('n','1'), '30')}·{lAB} = {fr('3,14·'+str(D_['n1']), '30')}·{LAB} = {n(C.W1,2)}·{LAB} = {big(n(C.VB,3))} {MS}")}
+{L(f"{num(1)} {q('V','B')} = {w[1]}·{lAB} = {fr('π·'+q('n','1'), '30')}·{lAB} = {fr('π·'+str(D_['n1']), '30')}·{LAB} = {n(C.W1,2)}·{LAB} = {big(n(C.VB,3))} {MS}")}
 {L(f"{q('V','B',vec=True)} ⊥ AB ({w[1]}-ի ուղղությամբ, {CW})", 'ind')}
 {L(f"{num(2)} {q('V','C',vec=True)} = {q('V','B',vec=True)} + {q('V','CB',vec=True)} &nbsp;(1)"
    f"<span class='nside'>{q('V','CB',vec=True)} ⊥ BC<br>{q('V','C',vec=True)} ⊥ CD</span>")}
@@ -195,6 +196,7 @@ KMT = n(C.KM, 7); W1T = n(C.W1, 2)
 def sgn(x, nd=1): return ('+' if x > 0 else '') + n(x, nd)
 p17 = page(17, f"""
 <h4 class="nsec">§4. Բերված մոմենտի որոշումը և գրաֆիկի կառուցումը</h4>
+<p>Բերված մոմենտը մուտքային օղակի վրա գործող պայմանական մոմենտ է։ Դրա ակնթարթային հզորությունը հավասար է արտաքին ուժերի հզորությունների գումարին։</p>
 {L(f"{num(1)} {q('M','P')}·{w[1]} = Σ {q('F','i')}·{q('V','i')}·cos {q('α','i')}")}
 {L(f"{q('M','P')}<sub>j</sub> = {q('G','2')}·{fr(q('V','S<sub>2</sub>')+'·cos '+q('α','2'), w[1])} + {q('G','5')}·{fr(q('V','F')+'·cos '+q('α','5'), w[1])} − {q('F','r')}·{fr(q('V','F'), w[1])}", 'ind')}
 {L(f"{q('G','2')} = {C.G2} Ն; &nbsp;{q('G','5')} = {C.G5} Ն; &nbsp;{w[1]} = {W1T} {INV1}", 'ind')}
@@ -219,6 +221,19 @@ p18 = page(18, f"""
 {L(f"{num(6)} ({q('M','P')})<sub>j</sub><sup>գծ</sup> = {fr(q('M','P')+'<sub>j</sub>', q('μ','M'))}")}
 """)
 
+moment_steps = []
+for j, row in enumerate(C.MP[:8]):
+    weight_sign = '−' if row['a5'] == 180 else '+'
+    operands = (f"{C.G2}·({n(row['ys2'])}) {weight_sign} {C.G5}·{n(row['pf'])}"
+                f" − {n(row['Fr'],0)}·{n(row['pf'])}")
+    moment_steps.append(f"<tr><th>{j}</th><td>{KMT}·[{operands}]</td><td>{n(row['M'])}</td></tr>")
+p18a = page('18ա', f"""
+<h4 class="nsec">§4. Բերված մոմենտի թվային հաշվարկն ամեն դիրքում</h4>
+<p>Յուրաքանչյուր տողում գումարում ենք BC շարժաթևի և F սողնակի կշիռների անդամներն ու հանում դիմադրության ուժի անդամը։ Սողնակի կշռի նշանը կախված է շարժման ուղղությունից։</p>
+<table class="ntbl"><thead><tr><th>Դիրք</th><th>Հատվածների (մմ) և ուժերի (Ն) տեղադրում</th><th>M<sub>P</sub>, Ն·մ</th></tr></thead><tbody>{''.join(moment_steps)}</tbody></table>
+{L(f"8-րդ դիրքում մեխանիզմը վերադարձել է սկզբնական դիրքին․ M<sub>P8</sub> = M<sub>P0</sub> = {n(C.MP[8]['M'])} Ն·մ։")}
+""")
+
 # ---------------- §5 (methodology 1.8–1.9): work graphs and kinetic-energy increment (pages 19–20) ----------------
 OPT = str(C.OP); KOP = n(20/C.OP, 2)
 ar_lines = ''.join(
@@ -234,7 +249,7 @@ p19 = page(19, f"""
 """, 'r')
 
 drows = ''.join(
-    f'<tr{" class=wk" if j in (C.J_MAX, C.J_MIN) else ""}><th>{j}</th><td>{n(C.AM[j])}</td><td>{n(C.AR[j])}</td><td>{n(C.DE[j])}</td><td>{n(C.DE[j]*C.MU_A)}</td></tr>' for j in range(9))
+    f'<tr{" class=wk" if j in (C.J_MAX, C.J_MIN) else ""}><th>{j}</th><td>{n(C.AM[j])}</td><td>{n(C.AR[j])}</td><td>{n(C.AM[j])} + ({n(C.AR[j])}) = {n(C.DE[j])}</td><td>{n(C.DE[j])}·{n(C.MU_A,2)} ≈ {n(C.DE[j]*C.MU_A)}</td></tr>' for j in range(9))
 p20 = page(20, f"""
 {L(f"{num(4)} {q('y','j','Am')} = |{q('y','8′')}|·{fr('j', '8')}; &nbsp;|{q('y','8′')}| = {big(n(-C.AR[8]))} մմ")}
 {L(f"{num(5)} {q('y','j','ΔE')} = {q('y','j','Am')} + {q('y','j′')}; &nbsp;ΔE<sub>j</sub> = {q('y','j','ΔE')}·{q('μ','A')}")}
@@ -251,6 +266,7 @@ j2 = C.IP[2]
 ip_line = lambda x: f"{n(C.M2,2)}·{n(x['a'],5)} + {n(C.IS2,2)}·{n(x['b'],5)} + {n(C.M5,2)}·{n(x['f'],5)}"
 p21 = page(21, f"""
 <h4 class="nsec">§6. Բերված իներցիայի մոմենտի որոշումը և գրաֆիկի կառուցումը</h4>
+<p>Բերված իներցիայի մոմենտը որոշում ենք կինետիկ էներգիաների հավասարությունից։ BC շարժաթևի համար հաշվի ենք առնում S₂-ի համընթաց շարժումն ու պտույտը S₂-ի շուրջ, իսկ F սողնակի համար՝ նրա համընթաց շարժումը։</p>
 {L(f"{num(1)} {q('I','P')}·{fr(w[1]+'<sup>2</sup>', '2')} = {q('m','2')}·{fr(q('V','S<sub>2</sub>')+'<sup>2</sup>', '2')} + {q('I','S<sub>2</sub>')}·{fr(w[2]+'<sup>2</sup>', '2')} + {q('m','5')}·{fr(q('V','F')+'<sup>2</sup>', '2')}")}
 {L(f"{q('I','P')} = {q('m','2')}·({fr(q('V','S<sub>2</sub>'), w[1])})<sup>2</sup> + {q('I','S<sub>2</sub>')}·({fr(w[2], w[1])})<sup>2</sup> + {q('m','5')}·({fr(q('V','F'), w[1])})<sup>2</sup>", 'ind')}
 {L(f"{num(2)} {q('m','2')} = {fr(q('G','2'), 'g')} = {fr(str(C.G2), str(C.G_ACC))} = {big(n(C.M2,2))} կգ; &nbsp;{q('m','5')} = {fr(q('G','5'), 'g')} = {fr(str(C.G5), str(C.G_ACC))} = {big(n(C.M5,2))} կգ")}
@@ -271,16 +287,87 @@ p22 = page(22, f"""
 {L(f"{num(5)} ({q('I','P')})<sub>j</sub><sup>գծ</sup> = {fr(q('I','P')+'<sub>j</sub>', q('μ','I'))}")}
 """)
 
+inertia_steps = []
+for j, row in enumerate(C.IP[:8]):
+    values = (f"{n(C.M2,2)}·({n(row['VS2'],3)}/{W1T})² + "
+              f"{n(C.IS2,2)}·({n(row['w2'],2)}/{W1T})² + "
+              f"{n(C.M5,2)}·({n(row['VF'],3)}/{W1T})²")
+    inertia_steps.append(
+        f"<tr><th>{j}</th><td>{values}<br>{ip_line(row)}</td><td>{n(row['I'],5)}</td></tr>"
+    )
+p22a = page('22ա', f"""
+<h4 class="nsec">§6. Բերված իներցիայի մոմենտի թվային հաշվարկն ամեն դիրքում</h4>
+<p>Առաջին տողում տեղադրում ենք արագությունները։ Երկրորդում հարաբերությունների քառակուսիները կլորացված են մինչև հինգ տասնորդական նիշ՝ էջ 22-ի աղյուսակի համաձայն։</p>
+<table class="ntbl"><thead><tr><th>Դիրք</th><th>Երեք անդամների գումար</th><th>I<sub>P</sub>, կգ·մ²</th></tr></thead><tbody>{''.join(inertia_steps)}</tbody></table>
+{L(f"I<sub>P8</sub> = I<sub>P0</sub> = {n(C.IP[8]['I'],5)} կգ·մ²։")}
+""")
+
+# ---------------- §§7–8 (methodology 1.11–1.12), pages 23–26 ----------------
+em_rows = ''.join(
+    f'<tr><th>{x["j"]}</th><td>{n(x["I"],5)}</td><td>{n(x["DEjoule"],2)}</td>'
+    f'<td>{n(x["Imm"])}</td><td>{n(x["DEmm"])}</td></tr>' for x in C.EM_ROWS)
+p23 = page(23, f"""
+<h4 class="nsec">§7. Էներգիա–զանգված դիագրամի կառուցումը</h4>
+{L(f"{num(1)} {q('ΔT')} = {q('ΔE')}; &nbsp;{q('μ','ΔT')} = {q('μ','A')} = {big(n(C.MU_A,2))} Ջ/մմ")}
+{L(f"{q('μ','I')} = {big(n(C.MU_I,7))} կգ·մ<sup>2</sup>/մմ", 'ind')}
+{L(f"{num(2)} ({q('I','P')}({q('φ')}), {q('ΔT')}({q('φ')})) → {q('ΔT')}({q('I','P')})")}
+<table class="ntbl"><thead><tr><th>j</th><th>I<sub>P</sub>, կգ·մ²</th><th>ΔT, Ջ</th><th>x = I<sub>P</sub>/μ<sub>I</sub>, մմ</th><th>y = ΔT/μ<sub>ΔT</sub>, մմ</th></tr></thead><tbody>{em_rows}</tbody></table>
+{L('Յուրաքանչյուր տողը նույն դիրքի մեկ զույգ է. x-ը՝ իներցիայից, y-ը՝ էներգիայից։')}
+{L('Կետերի միացման կարգը՝ 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 ≡ 0։')}
+""", 'r')
+
+em2 = C.EM_ROWS[2]
+p24 = page(24, f"""
+<h4 class="nsec">§7-ի շարունակություն. φ-ի գրաֆիկական արտաքսումը</h4>
+{L(f"{num(3)} Դիագրամի {q('I','P')} առանցքը շարունակում է ΔT(φ)-ի φ առանցքը, իսկ ΔT առանցքը՝ I<sub>P</sub>(φ)-ի φ առանցքը։")}
+{L('Նույն j-ի I<sub>P</sub>(φ) կետից տանում ենք ուղղաձիգ, իսկ ΔT(φ) կետից՝ հորիզոնական։ Դրանց հատումը էներգիա–զանգված դիագրամի j կետն է։')}
+{L(f"{num(4)} Դիրք 2-ի համար՝ {q('I','P2')} = {n(em2['I'],5)} կգ·մ², {q('ΔT','2')} = {n(em2['DEjoule'],2)} Ջ։")}
+{L(f"x<sub>2</sub> = {fr(n(em2['I'],5),n(C.MU_I,7))} ≈ {big(n(em2['Imm']))} մմ", 'ind')}
+{L(f"y<sub>2</sub> = {fr(n(em2['DEjoule'],2),n(C.MU_A,2))} = {big(n(em2['DEmm']))} մմ", 'ind')}
+{L(f"Ուստի 2 կետը դնում ենք դիագրամի սկզբից աջ՝ {n(em2['Imm'])} մմ, ներքև՝ {n(abs(em2['DEmm']))} մմ։ Նույնը կատարում ենք մյուս դիրքերում։")}
+{L(f"{num(5)} Կետերը միացնում ենք հարթ <b>փակ կորով</b>՝ պահելով դիրքերի հերթականությունը։")}
+{L('Ստուգում՝ I<sub>P0</sub> = I<sub>P8</sub>, ΔT<sub>0</sub> = ΔT<sub>8</sub> = 0, հետևաբար 0 և 8 կետերը համընկնում են։')}
+{L('Կետերը ըստ I<sub>P</sub>-ի աճի չենք դասավորում. կորը կարող է նույն իներցիայի համար ունենալ էներգիայի տարբեր արժեքներ։')}
+""")
+
+p25 = page(25, f"""
+<h4 class="nsec">§8. Թափանիվի իներցիայի մոմենտի որոշումը</h4>
+{L(f"{num(1)} Տրված է՝ {q('δ')} = {n(C.DELTA,2)}, &nbsp;{w[1]} = {W1T} {INV1}։")}
+{L(f"{num(2)} Մեթոդականի 1.12 գրառմամբ՝")}
+{L(f"tan {q('ψ','max')} = {fr(q('μ','I'),q('μ','ΔT'))}·{w[1]}<sup>2</sup>·(1+{q('δ')})", 'ind')}
+{L(f"= {fr(n(C.MU_I,7),n(C.MU_A,2))}·{W1T}<sup>2</sup>·(1+{n(C.DELTA,2)}) ≈ {big(n(C.TAN_PSI_MAX,6))}", 'ind')}
+{L(f"{q('ψ','max')} = arctan({n(C.TAN_PSI_MAX,6)}) ≈ {big(n(C.PSI_MAX,3))}°", 'ind')}
+{L(f"tan {q('ψ','min')} = {fr(q('μ','I'),q('μ','ΔT'))}·{w[1]}<sup>2</sup>·(1−{q('δ')})", 'ind')}
+{L(f"= {fr(n(C.MU_I,7),n(C.MU_A,2))}·{W1T}<sup>2</sup>·(1−{n(C.DELTA,2)}) ≈ {big(n(C.TAN_PSI_MIN,6))}", 'ind')}
+{L(f"{q('ψ','min')} = arctan({n(C.TAN_PSI_MIN,6)}) ≈ {big(n(C.PSI_MIN,3))}°", 'ind')}
+{L('Մեծ թեքությամբ ուղիղը կորին շոշափում է վերևից, փոքր թեքությամբը՝ ներքևից։ Երկուսն էլ չափվում են I<sub>P</sub> հորիզոնական առանցքից։')}
+{L(f"Օժանդակ 100 մմ հորիզոնականի համար բարձրացումները՝ {n(100*C.TAN_PSI_MAX,2)} մմ և {n(100*C.TAN_PSI_MIN,2)} մմ։ Ստացված ուղղություններին զուգահեռները երկու քանոնով տեղափոխում ենք մինչև առաջին հպումը։")}
+""", 'r')
+
+ta, tb = C.TANGENT_MAX, C.TANGENT_MIN
+p26 = page(26, f"""
+<h4 class="nsec">§8-ի շարունակություն. շոշափողներից մինչև արդյունք</h4>
+{L(f"{num(3)} Տանում ենք ψ<sub>max</sub> թեքությամբ վերին և ψ<sub>min</sub> թեքությամբ ստորին շոշափողները։ ΔT ուղղաձիգ առանցքի հետ հատումները՝ a և b։")}
+{L(f"y_a ≈ {n(ta['intercept_mm'],3)} մմ, &nbsp;y_b ≈ {n(tb['intercept_mm'],3)} մմ։")}
+{L(f"{num(4)} ab = y_a-y_b = {n(ta['intercept_mm'],3)}−({n(tb['intercept_mm'],3)}) ≈ {big(n(C.AB_MM,3))} մմ։")}
+{L(f"{num(5)} {q('I','թ')} = {fr('ab·'+q('μ','ΔT'),q('δ')+'·'+w[1]+'<sup>2</sup>')}")}
+{L(f"= {fr(n(C.AB_MM,3)+'·'+n(C.MU_A,2),n(C.DELTA,2)+'·'+W1T+'<sup>2</sup>')} ≈ {big(n(C.I_FLYWHEEL,2))} կգ·մ<sup>2</sup>", 'ind')}
+{L('ab-ն ուղղաձիգ հեռավորությունն է շոշափողների առանցքային հատումների միջև. այն կորի առավելագույն և նվազագույն օրդինատների պարզ տարբերությունը չէ։')}
+{L('Կառուցման ստուգում՝ ամբողջ փակ կորը գտնվում է երկու շոշափողների միջև, ψ<sub>max</sub> &gt; ψ<sub>min</sub>, ab &gt; 0։')}
+{L(f"<b>Արդյունք.</b> թափանիվի անհրաժեշտ իներցիայի մոմենտը՝ {big(n(C.I_FLYWHEEL,2))} կգ·մ<sup>2</sup>։")}
+{L('Թափանիվը տեղադրվում է մուտքային լիսեռի վրա։ Արագանալիս կուտակում է կինետիկ էներգիա, դանդաղելիս վերադարձնում այն՝ սահմանափակելով արագության տատանումները։ Այս իներցիայի որոշմամբ ավարտվում է կրճատված հաշվարկը։')}
+""")
+
 SECTION = f'''
 <section class="wide-sec sec" id="copybook">
   <div class="wrap">
-    <h2>Տետրը (էջ 10–22)</h2>
+    <h2>Տետրը (էջ 10–26)</h2>
     <div class="prose">
       <p>Ձեր տետրի էջերը՝ լրացված այս տարբերակի թվերով։ Կառուցվածքը, համարակալումը և նշանակումները նույնն են, ինչ լուսանկարներում. «…»-ի տեղում թվերն են։ Թավով գրվածը վերջնական արդյունքն է։ <b>13ա</b> ներդիրը ցույց է տալիս 7-րդ կետը բոլոր 8 դիրքերի համար. էջ 13-ի աղյուսակը լրացվում է դրանից։</p>
       <p class="note">Հատվածները (pc, bc, pf, …) չափված են A3 թերթի պլաններից. ձեր չափումները կարող են տարբերվել ±0,5 մմ-ով, դա նորմալ է. այդ դեպքում արագությունը վերահաշվեք նույն բանաձևով։ pe-ն և πe-ն չեն չափվում, հաշվվում են (3) և (4) բանաձևերով։</p>
     </div>
   </div>
-  <div class="nbook">{p10}{p11}{p12}{p13}{insert}{p14}{p15}{p16}</div>
+  <div class="nbook">{p10}{p11}{p12}{p13}{insert}{p14}{p15}{p16}{p17}{p18}{p18a}{p19}{p20}{p21}{p22}{p22a}{p23}{p24}{p25}{p26}</div>
 </section>'''
 
 SECTION = SECTION.replace('↻', '<span class="rot">↻</span>').replace('↺', '<span class="rot">↺</span>')

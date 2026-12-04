@@ -7,21 +7,12 @@ import model
 
 
 SOURCE = Path(__file__).resolve().parent
-# Reuse the renderer and the geometric solver. All input values come from
-# the model and calculation modules imported from this variant above.
+# Both variants use the same checklist renderer.
 sys.path.append(str(SOURCE.parents[1] / "Variant1" / "source"))
-from flywheel import build
 from handznum import write_checklist
 
 
 def main():
-    rows = [
-        dict(j=j, I=moment["I"], Imm=moment["Imm"], DEmm=calc.DE[j],
-             DEjoule=calc.DE[j] * calc.MU_A)
-        for j, moment in enumerate(calc.IP)
-    ]
-    delta = 0.05  # Assignment sheet, note 4; common to all rows.
-    result = build(rows, calc.MU_I, calc.MU_A, calc.W1, delta, model._pchip_slopes)
     notes = {
         "papers": (
             f"Առաջադրանք 2, աղյուսակի 2-րդ տող․ L₁ = {model.DATA['L1']} մմ, "
@@ -29,14 +20,13 @@ def main():
             f"կռունկի պտտման հաճախությունը՝ {model.DATA['n1']} պտ/րոպե։"
         ),
         "sheet-four": (
-            "Կայքի 4-րդ թերթում կան Iₚ(φ) և ΔT(φ) գրաֆիկները։ "
-            "Դրանցով քո օրինակի վրա կառուցիր փակ կորը, տար երկու շոշափողները և չափիր ab-ն։ "
-            "Ստորև բերված թվերը հաշվված են 2-րդ տարբերակի համար։"
+            "4-րդ թերթում ընտրիր որևէ դիրք և երկու ելակետային գրաֆիկներով գտիր այն փակ կորի վրա։ "
+            "Հետո ուղղաձիգ առանցքի վրա չափիր շոշափողների a և b հատումների հեռավորությունը։"
         ),
     }
-    write_checklist(SOURCE.parent / "handznum.html", model, calc, result, [
+    write_checklist(SOURCE.parent / "handznum.html", model, calc, calc.FLYWHEEL, [
         ("TMM_Variant2.html#tables", "Ստուգել արժեքներն աղյուսակներով"),
-        ("bacatrutyun.html", "Վերանայել կառուցումները"),
+        ("bacatrutyun.pdf", "Տպել հաշվեբացատրագիրը"),
     ], notes)
 
 

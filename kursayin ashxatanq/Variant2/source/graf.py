@@ -43,10 +43,10 @@ def _smooth_path(svg, pts, cls):
 
 
 def _axes(svg, y0, ytop, ybot, lab):
-    svg.line((XP-2 if y0 == YM else X0-3, y0), (GW+2.5, y0), 'thick', marker='k')
+    svg.line((XP-2 if y0 == YM else X0-3, y0), (GW+1.2, y0), 'thick', marker='k')
     svg.line((X0, ybot), (X0, ytop), 'thick', marker='k')
     svg.text((X0+1.6, ytop-1.2), lab, 'lbl', anchor='start')
-    svg.text((GW+1.2, y0-3.2), 'φ', 'lbl')
+    svg.text((GW-1.0, y0-4.3), 'φ', 'lbl', anchor='end')
 
 
 def _cluster_labels(vals):
@@ -122,7 +122,7 @@ def a4_sheet(prefix='sh3'):
         svg.text((pr[j][0]+(-1.4 if left else 1.2), pr[j][1]-2.4), f'{j}′', 'lbl sm', anchor='end' if left else 'start')
     svg.text((XS[5], pr[5][1]-6.5), f'A{SUB("r")}(φ)</tspan>', 'lbl')
     svg.line(pa[0], pa[8], 'curve')                                 # A_m: straight line 0 → 8″
-    svg.line((XS[8]+3, pr[8][1]), (XS[8]+3, pa[8][1]), 'proj')      # 8′ mirrored up → 8″
+    svg.line((XS[8]+1.2, pr[8][1]), (XS[8]+1.2, pa[8][1]), 'proj')  # 8′ mirrored up → 8″; inside A4
     svg.point(pa[8], 'a8', f'8″  (Aₘ, y = {n(C.AM[8])} մմ)')
     svg.text((XS[8]-1.4, pa[8][1]+2.4), '8″', 'lbl sm', anchor='end')
     svg.text((XS[6]-2, pa[6][1]+4.0), f'A{SUB("m")}(φ)</tspan>', 'lbl', anchor='end')

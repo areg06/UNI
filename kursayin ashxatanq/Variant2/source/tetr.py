@@ -1,4 +1,4 @@
-"""Builds ../tetr.html: what to write in the copybook, page by page (pages 10–22 from notebook.py + tips)."""
+"""Builds ../tetr.html: what to write in the copybook, page by page (pages 10–26 from notebook.py + tips)."""
 import os
 import model as M
 import calc as C
@@ -37,7 +37,7 @@ PAGES = [
     ('p13a', NB.insert, 'Էջ 13ա', 'Ներդիր. 7-րդ կետը բոլոր դիրքերի համար',
      ['Յուրաքանչյուր դիրքի համար՝ չափված հատվածները և արագությունները',
       'ω₂, ω₃, ω₄ և նրանց ուղղությունները'],
-     'Սա էջ 13-ի աղյուսակի հաշվարկն է։ Եթե դասախոսը չի պահանջում բոլոր դիրքերի մանրամասն հաշվարկը, կարող եք այն անել սևագրում և տետրում գրել միայն աղյուսակը։ Հատվածները չափեք թերթ 2-ի համապատասխան պլանից։'),
+     'Սա էջ 13-ի աղյուսակի հաշվարկն է։ Հատվածները չափեք թերթ 2-ի համապատասխան պլանից։'),
     ('p14', NB.p14, 'Էջ 14', '§3. արագացումների պլանի սկիզբը',
      ['§3 վերնագիրը, «դիրք 2-ի համար»',
       '1) a<sub>B</sub>, ինչու է a<sub>B</sub><sup>t</sup> = 0',
@@ -54,7 +54,7 @@ PAGES = [
      ['a<sub>C</sub>, a<sub>E</sub>, a<sub>F</sub>, a<sub>S₂</sub>',
       'Շոշափող արագացումները a<sup>t</sup>',
       'ε₂, ε₃, ε₄ և նրանց ուղղությունները'],
-     'πc, πf, πs₂, n₂c, n₃c, n₄f հատվածները <b>չափեք թերթ 1-ի</b> արագացումների պլանից։ n₃c-ն և n₄f-ը գրեթե զրո են, որովհետև 2-րդ դիրքում ω₃-ը մոտ է իր առավելագույնին. սա սխալ չէ։ a<sub>S₂</sub>-ի տողը օրինակում չկա, բայց պետք կգա ուժային հաշվարկում (իներցիայի ուժ)։'),
+     'πc, πf, πs₂, n₂c, n₃c, n₄f հատվածները <b>չափեք թերթ 1-ի</b> արագացումների պլանից։ 2-րդ դիրքի n₃c և n₄f հատվածներով որոշեք շոշափող բաղադրիչները և դրանցից՝ ε₃ և ε₄։ a<sub>S₂</sub>-ի տողը օրինակում չկա, բայց պետք կգա ուժային հաշվարկում (իներցիայի ուժ)։'),
     ('p17', NB.p17, 'Էջ 17', '§4. բերված մոմենտի բանաձևը',
      ['§4 վերնագիրը',
       '1) հզորությունների հավասարությունը և M<sub>P</sub>-ի բանաձևը, G₂, G₅, ω₁, α₅',
@@ -67,6 +67,9 @@ PAGES = [
       '5) μ<sub>M</sub> և μ<sub>φ</sub>',
       '6) գծագրական չափերը (M<sub>P</sub>)<sup>գծ</sup>'],
      'ps₂·cos α₂-ը և pf-ը <b>չափեք թերթ 2-ի պլաններից</b>, y<sub>j</sub>-ն՝ թերթ 1-ի F<sub>re</sub> գրաֆիկից։ (M<sub>P</sub>)<sup>գծ</sup>-ը գրեք իր նշանով։ Ընդգծված տողը |M<sub>P</sub>|<sub>max</sub>-ն է։ Գրաֆիկում φ առանցքը 8 × 20 = 160 մմ է, |M<sub>P</sub>|<sub>max</sub>-ը՝ 80 մմ։ Ստուգում. 2–4 դիրքերում M<sub>P</sub> &lt; 0, մեծագույնը՝ 2-րդ կամ 3-րդ դիրքում։'),
+    ('p18a', NB.p18a, 'Էջ 18ա', 'Ներդիր․ բերված մոմենտի բաց հաշվարկները',
+     ['0–7 դիրքերի թվային տեղադրումները', '8-րդ դիրքում ցիկլի փակումը'],
+     'Կշիռների և դիմադրության ուժի անդամները հաշվեք յուրաքանչյուր դիրքի չափումներով։ Վերջնական արժեքները տեղափոխեք էջ 18-ի աղյուսակ։'),
     ('p19', NB.p19, 'Էջ 19', '§5. μ<sub>A</sub> և գրաֆիկական ինտեգրում',
      ['§5 վերնագիրը (մեթոդականի 1.8–1.9)',
       '1) OP և μ<sub>A</sub> = μ<sub>M</sub>·μ<sub>φ</sub>·OP',
@@ -90,6 +93,30 @@ PAGES = [
       '4) μ<sub>I</sub> և μ<sub>φ</sub>',
       '5) գծագրական չափերը (I<sub>P</sub>)<sup>գծ</sup>'],
      f'Սյունակները հաշվվում են 1) բանաձևով։ Ընդգծված տողը I<sub>P max</sub>-ն է (j = {C.J_IMAX}, պարապ ընթացք). I<sub>P</sub>-ն մեծ է այնտեղ, որտեղ արագությունները մեծ են։ Եթե ձեր արդյունքը փոքր-ինչ տարբերվի, գրեք այն, ինչ ստացել եք։ 8-րդ դիրքը նույնն է, ինչ 0-ն։ Գրաֆիկը գծվում է թերթ 4-ի վրա 90°-ով շրջված. I<sub>P</sub> առանցքը հորիզոնական, φ-ն ուղղաձիգ ներքև, 8 × 20 = 160 մմ, I<sub>P max</sub> = 80 մմ։'),
+    ('p22a', NB.p22a, 'Էջ 22ա', 'Ներդիր․ բերված իներցիայի բաց հաշվարկները',
+     ['Արագությունների տեղադրումը 0–7 դիրքերի համար', 'Երեք անդամների գումարը՝ կգ·մ²'],
+     'Տվյալները վերցրեք արագությունների աղյուսակից։ Հաշվարկում պահեք էջ 22-ում օգտագործված նույն կլորացումը և ստուգեք 0 ու 8 դիրքերի համընկնումը։'),
+    ('p23', NB.p23, 'Էջ 23', '§7. նույն դիրքերի իներցիա–էներգիա զույգերը',
+     ['§7 վերնագիրը (մեթոդականի 1.11, էջ 45)',
+      'μ<sub>I</sub> և μ<sub>ΔT</sub> մասշտաբները՝ նախորդ բաժիններից',
+      '0–8 դիրքերի I<sub>P</sub>, ΔT, x և y աղյուսակը'],
+     'I<sub>P</sub>-ն վերցրեք էջ 22-ից, իսկ ΔT = ΔE-ն՝ էջ 20-ից։ Նույն j-ի երկու արժեքները մի զույգ են։ Միլիմետրային x-ը I<sub>P</sub>/μ<sub>I</sub>-ն է, y-ը՝ ΔT/μ<sub>ΔT</sub>-ն. նոր մասշտաբ չենք ընտրում։'),
+    ('p24', NB.p24, 'Էջ 24', '§7. պրոյեկցիաները և փակ դիագրամը',
+     ['Ինչպես φ-ն արտաքսել երկու գրաֆիկներից',
+      'Դիրք 2-ի կառուցման օրինակը՝ երկու մասշտաբներով',
+      'Կետերի միացման հերթականությունը և փակման ստուգումը'],
+     'Նախ թերթ 4-ի I<sub>P</sub>(φ)-ի նույն դիրքից իջեցրեք ուղղաձիգ, հետո ΔT(φ)-ի նույն դիրքից տարեք հորիզոնական։ Հատումը նոր դիագրամի կետն է։ Միացրեք 0→1→…→8=0 կարգով. ըստ I<sub>P</sub>-ի մեծության դասավորելը սխալ կոր կտա։'),
+    ('p25', NB.p25, 'Էջ 25', '§8. երկու շոշափողների թեքությունները',
+     ['§8 վերնագիրը (մեթոդականի 1.12, էջ 46)',
+      'Տրված δ և արդեն հաշվված ω₁',
+      'tan ψ<sub>max</sub>, tan ψ<sub>min</sub> և երկու անկյունները՝ լրիվ տեղադրումներով'],
+     f'δ = {n(C.DELTA,2)}-ը առաջադրանքի լրացուցիչ պայմաններից է, ոչ մեթոդականի օրինակի δ-ն։ Օգտագործեք ձեր μ<sub>I</sub> = {n(C.MU_I,7)}, μ<sub>ΔT</sub> = {n(C.MU_A,2)}, ω₁ = {n(C.W1,2)} արժեքները։ Թեքությունը միշտ հաշվվում է I<sub>P</sub> հորիզոնական առանցքի նկատմամբ։'),
+    ('p26', NB.p26, 'Էջ 26', '§8. a, b, ab և թափանիվի արդյունքը',
+     ['Վերին և ստորին շոշափողների հատումները ΔT առանցքի հետ',
+      'ab-ի չափը՝ որպես ուղղաձիգ տարբերություն',
+      'I<sub>թ</sub>-ի բանաձևը, թվերի տեղադրումը և վերջնական միավորը',
+      'Շոշափողների և փակ կորի ինքնաստուգումները'],
+     f'Նույն փակ կորին վերևից տարեք ψ<sub>max</sub> թեքությամբ, ներքևից՝ ψ<sub>min</sub> թեքությամբ շոշափողներ։ a և b-ն դրանց հատումներն են դիագրամի ΔT ուղղաձիգ առանցքի հետ։ ab ≈ {n(C.AB_MM,3)} մմ, ուստի I<sub>թ</sub> ≈ {n(C.I_FLYWHEEL,2)} կգ·մ²։ ab-ն մի փոխարինեք կորի առավելագույն և նվազագույն y-երի տարբերությամբ։'),
 ]
 
 def page_sec(pid, body, title, sub, items, src):
@@ -116,14 +143,14 @@ body = ''.join(page_sec(*p) for p in PAGES)
 
 intro = f'''
 <section class="intro" id="top">
-  <p class="kicker">Տետր · էջ 10–22</p>
+  <p class="kicker">Տետր · էջ 10–26</p>
   <h1>Ինչ գրել տետրում</h1>
   <p class="lede">Ստորև յուրաքանչյուր տետրի էջն է՝ լրացված ձեր տարբերակի թվերով, ճիշտ այն հերթականությամբ և նշանակումներով, ինչ օրինակում։ Կողքին գրված է, թե ինչ կա էջում և որտեղից վերցնել չափվող թվերը։ Արտագրելուց հետո նշեք «Գրված է»։</p>
   <div class="rules">
     <div><b>Թավ և ընդգծված</b><span>վերջնական արդյունքն է. տետրում նույնպես ընդգծեք։</span></div>
     <div><b>Չափվող հատվածներ</b><span>(pc, bc, pf, πc…) վերցվում են A3 թերթերից. ձեր չափումը կարող է տարբերվել ±0,5 մմ-ով, այդ դեպքում վերահաշվեք նույն բանաձևով։</span></div>
     <div><b>Հաշվվող հատվածներ</b><span>pe, πe, bn₂, πn₃, en₄՝ բանաձևով, չեն չափվում։</span></div>
-    <div><b>Հերթականություն</b><span>§1-ի կետ 2-ից առաջ գծեք թերթ 1-ի դիրքերը, §2-ի կետ 7-ից առաջ՝ թերթ 2-ը, §4-ից առաջ՝ F<sub>re</sub> գրաֆիկը, էջ 19-ից առաջ՝ M<sub>P</sub>(φ)-ն A4 թերթի վրա, էջ 21–22-ից հետո՝ I<sub>P</sub>(φ)-ն թերթ 4-ի վրա։</span></div>
+    <div><b>Հերթականություն</b><span>§1-ի կետ 2-ից առաջ գծեք թերթ 1-ի դիրքերը, §2-ի կետ 7-ից առաջ՝ թերթ 2-ը, §4-ից առաջ՝ F<sub>re</sub> գրաֆիկը, էջ 19-ից առաջ՝ M<sub>P</sub>(φ)-ն A4 թերթի վրա։ Էջ 21–22-ից հետո թերթ 4-ում կառուցեք I<sub>P</sub>(φ), էջ 23–24-ով՝ փակ էներգիա–զանգված դիագրամը, էջ 25–26-ով՝ շոշափողներն ու թափանիվի իներցիան։</span></div>
   </div>
   <p class="prog" aria-live="polite"></p>
 </section>'''
@@ -202,7 +229,23 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   .tp{scroll-margin-top:calc(var(--toph) + 52px)}
 }
 @media (max-width:560px){.rules{grid-template-columns:1fr}.top{padding:0 12px;gap:10px}.top-work{padding:7px 10px;font-size:.82rem}.tp-head{flex-direction:column;align-items:flex-start}}
-@media print{.top,.side,.tp-tips,.done,.intro,.endnav{display:none}.shell{display:block}main{padding:0}.tp{border:0;margin:0;break-after:page}.tp-head{display:none}}
+@page{size:A4;margin:14mm}
+@media print{
+  .top,.side,.tp-tips,.done,.intro,.endnav,.tp-head{display:none}
+  .shell,.tp-grid{display:block}
+  main{padding:0}
+  .tp{border:0;margin:0;break-after:page}
+  .tp:last-of-type{break-after:auto}
+  .tp-page .npage{padding:10mm 3mm 2mm;box-shadow:none;border:0;color:#142435;overflow:visible;background:white}
+  .npage::before{display:none}
+  .npno,.npage.r .npno{top:0;left:0;right:auto}
+  #p13a .nposg{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 7mm}
+  .tp .npos,.tp .ntbl tr{break-inside:avoid}
+  .tp .ntbl td,.tp .ntbl th{padding:2px 4px}
+  #p22a .ntbl td{white-space:normal}
+  #p13a .npos{padding:1mm 0}
+  #p13a .npos p{font-size:9.5pt;line-height:1.35}
+}
 '''
 
 JS = r'''
@@ -254,7 +297,7 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Տետրում գրելու · տարբերակ {VAR}</title>
-<meta name="description" content="ՄՄՏ, առաջադրանք 2, տարբերակ {VAR}. ինչ գրել տետրում՝ էջ 10–22, տող առ տող">
+<meta name="description" content="ՄՄՏ, առաջադրանք 2, տարբերակ {VAR}. ինչ գրել տետրում՝ էջ 10–26, տող առ տող">
 {FONTS}
 <script>try{{var t=localStorage.getItem('tmm-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <style>{CSS}{NB.CSS}</style>
@@ -263,7 +306,7 @@ html = f'''<!doctype html>
 <header class="top">
   <a class="back" href="./" aria-label="Կուրսային աշխատանքի գլխավոր էջ">←</a>
   <div class="top-t"><b>Տետրում գրելու</b><span>ՄՄՏ · առաջադրանք 2 · տարբերակ <mark>{VAR}</mark></span></div>
-  <a class="top-work" href="TMM_Variant{VAR}.html">Աշխատանքը</a>
+  <a class="top-work" href="TMM_Variant2.html">Աշխատանքը</a>
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Փոխել լուսավոր/մութ ռեժիմը"></button>
 </header>
 <div class="shell">
@@ -271,7 +314,7 @@ html = f'''<!doctype html>
 <main>
 {intro}
 {body}
-<nav class="endnav" aria-label="Այլ էջեր"><a href="TMM_Variant{VAR}.html#sheet1">A3 թերթ 1</a><a href="TMM_Variant{VAR}.html#sheet2">A3 թերթ 2</a><a href="bacatrutyun.html">Բացատրություն</a><a href="#top">↑ Վերև</a></nav>
+<nav class="endnav" aria-label="Այլ էջեր"><a href="TMM_Variant2.html#sheet1">A3 թերթ 1</a><a href="TMM_Variant2.html#sheet2">A3 թերթ 2</a><a href="bacatrutyun.html">Բացատրություն</a><a href="#top">↑ Վերև</a></nav>
 </main>
 </div>
 <script>{JS}</script>

@@ -10,7 +10,7 @@
 :root{--bg:#fafafa;--card:#fff;--fg:#1d1d1f;--muted:#666;--line:#e3e3e3;--accent:#0b5fff}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--fg:#eee;--muted:#a0a0a8;--line:#333;--accent:#6b9bff}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);
+body{margin:0;min-height:100vh;display:flex;align-items:safe center;justify-content:center;background:var(--bg);color:var(--fg);
   font:16px/1.5 "Noto Sans Armenian",system-ui,sans-serif;padding:24px 16px}
 main{width:100%;max-width:860px}
 h1{font-size:1.6rem;margin:0 0 4px}
@@ -22,6 +22,7 @@ a.card{display:block;padding:22px 20px;border:1px solid var(--line);border-radiu
 a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
 .card b{display:block;font-size:1.15rem;margin-bottom:6px;color:var(--accent)}
 .card span{color:var(--muted);font-size:.95rem}
+h2{font-size:1.2rem;margin:26px 0 6px}.pdf-links{display:flex;flex-wrap:wrap;gap:8px 20px}.pdf-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -29,12 +30,21 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translate
 <h1>Կուրսային աշխատանք</h1>
 <p class="sub">ՄՄՏ, առաջադրանք 2, տարբերակ 2 (Արեն)</p>
 <div class="choices">
-  <a class="card" href="TMM_Variant2.html#overview"><b>Ինչ անել</b><span>Տետր + 4 թերթ. ինչ գրել և ինչ գծել, հերթականությամբ</span></a>
-  <a class="card" href="tetr.html"><b>Տետրում գրելու</b><span>Ինչ գրել տետրում՝ էջ 10–22, տող առ տող, լրացված ձեր թվերով</span></a>
+  <a class="card" href="TMM_Variant2.html#overview"><b>Աշխատանքի հաշվարկները</b><span>Մեխանիզմի սինթեզից մինչև թափանիվի իներցիայի մոմենտը</span></a>
+  <a class="card" href="tetr.html"><b>Տետրում գրելու</b><span>Էջեր 10–26 և բոլոր դիրքերի թվային տեղադրումները</span></a>
   <a class="card" href="TMM_Variant2.html#sheet1"><b>Թերթեր</b><span>Ինչ գծել միլիմետրական թղթի վրա. 3 × A3, 1 × A4</span></a>
   <a class="card" href="bacatrutyun.html"><b>Բացատրություն</b><span>Քայլ առ քայլ բացատրություն՝ ինչ և ինչու է արվում</span></a>
+  <a class="card" href="bacatrutyun.pdf"><b>Տպվող հաշվեբացատրագիր</b><span>A4 · հաշվարկներ, աղյուսակներ և գծագրերի բացատրություն</span></a>
   <a class="card" href="handznum.html"><b>Հանձնման ստուգաթերթ</b><span>Տիտղոսաթերթ, չորս գծագիր, հաշվեբացատրագիր և բանավոր պաշտպանություն</span></a>
 </div>
+<section aria-labelledby="print-drawings"><h2 id="print-drawings">Գծագրերը տպելու համար</h2>
+<p>Ընտրիր թերթի նշված չափը և տպիր 100% մասշտաբով։</p>
+<nav class="pdf-links" aria-labelledby="print-drawings">
+  <a href="chertej_A3_1.pdf">1․ Մեխանիզմ և արագացումներ (A3)</a>
+  <a href="chertej_A3_2.pdf">2․ Արագություններ (A3)</a>
+  <a href="chertej_A4_graf.pdf">3․ Մոմենտ և աշխատանք (A4)</a>
+  <a href="chertej_A3_4.pdf">4․ Էներգազանգվածի գրաֆիկ (A3)</a>
+</nav></section>
 </main>
 </body>
 </html>

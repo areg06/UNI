@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Տետրում գրելու · տարբերակ 2</title>
-<meta name="description" content="ՄՄՏ, առաջադրանք 2, տարբերակ 2. ինչ գրել տետրում՝ էջ 10–22, տող առ տող">
+<meta name="description" content="ՄՄՏ, առաջադրանք 2, տարբերակ 2. ինչ գրել տետրում՝ էջ 10–26, տող առ տող">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <script>try{var t=localStorage.getItem('tmm-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
@@ -81,7 +81,23 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   .tp{scroll-margin-top:calc(var(--toph) + 52px)}
 }
 @media (max-width:560px){.rules{grid-template-columns:1fr}.top{padding:0 12px;gap:10px}.top-work{padding:7px 10px;font-size:.82rem}.tp-head{flex-direction:column;align-items:flex-start}}
-@media print{.top,.side,.tp-tips,.done,.intro,.endnav{display:none}.shell{display:block}main{padding:0}.tp{border:0;margin:0;break-after:page}.tp-head{display:none}}
+@page{size:A4;margin:14mm}
+@media print{
+  .top,.side,.tp-tips,.done,.intro,.endnav,.tp-head{display:none}
+  .shell,.tp-grid{display:block}
+  main{padding:0}
+  .tp{border:0;margin:0;break-after:page}
+  .tp:last-of-type{break-after:auto}
+  .tp-page .npage{padding:10mm 3mm 2mm;box-shadow:none;border:0;color:#142435;overflow:visible;background:white}
+  .npage::before{display:none}
+  .npno,.npage.r .npno{top:0;left:0;right:auto}
+  #p13a .nposg{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 7mm}
+  .tp .npos,.tp .ntbl tr{break-inside:avoid}
+  .tp .ntbl td,.tp .ntbl th{padding:2px 4px}
+  #p22a .ntbl td{white-space:normal}
+  #p13a .npos{padding:1mm 0}
+  #p13a .npos p{font-size:9.5pt;line-height:1.35}
+}
 
 .nbook{max-width:1240px;margin:22px auto 0;padding-inline:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:22px;align-items:start}
 .npage{position:relative;background-color:#FBFAF3;background-image:linear-gradient(#C9CCE6 1px,transparent 1px),linear-gradient(90deg,#C9CCE6 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;
@@ -142,18 +158,18 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Փոխել լուսավոր/մութ ռեժիմը"></button>
 </header>
 <div class="shell">
-<nav class="side" aria-label="Տետրի էջեր"><h4>Տետրի էջեր</h4><a href="#p10" data-nav="p10"><span class="ck" aria-hidden="true"></span>Էջ 10<small>Առաջադրանքը և §1-ի սկիզբը</small></a><a href="#p11" data-nav="p11"><span class="ck" aria-hidden="true"></span>Էջ 11<small>§1-ի շարունակությունը և §2-ի սկիզբը</small></a><a href="#p12" data-nav="p12"><span class="ck" aria-hidden="true"></span>Էջ 12<small>§2. նմանություն, V<sub>F</sub>, մասշտաբ, դիրք 2</small></a><a href="#p13" data-nav="p13"><span class="ck" aria-hidden="true"></span>Էջ 13<small>§2. ω₃, ω₄ և 8 դիրքերի աղյուսակը</small></a><a href="#p13a" data-nav="p13a"><span class="ck" aria-hidden="true"></span>Էջ 13ա<small>Ներդիր. 7-րդ կետը բոլոր դիրքերի համար</small></a><a href="#p14" data-nav="p14"><span class="ck" aria-hidden="true"></span>Էջ 14<small>§3. արագացումների պլանի սկիզբը</small></a><a href="#p15" data-nav="p15"><span class="ck" aria-hidden="true"></span>Էջ 15<small>§3. մասշտաբը և պլանի կառուցումը</small></a><a href="#p16" data-nav="p16"><span class="ck" aria-hidden="true"></span>Էջ 16<small>§3. արագացումները և անկյունային արագացումները</small></a><a href="#p17" data-nav="p17"><span class="ck" aria-hidden="true"></span>Էջ 17<small>§4. բերված մոմենտի բանաձևը</small></a><a href="#p18" data-nav="p18"><span class="ck" aria-hidden="true"></span>Էջ 18<small>§4. աղյուսակը և մասշտաբները</small></a><a href="#p19" data-nav="p19"><span class="ck" aria-hidden="true"></span>Էջ 19<small>§5. μ<sub>A</sub> և գրաֆիկական ինտեգրում</small></a><a href="#p20" data-nav="p20"><span class="ck" aria-hidden="true"></span>Էջ 20<small>§5. A<sub>m</sub>, ΔE, A և M<sub>m</sub></small></a><a href="#p21" data-nav="p21"><span class="ck" aria-hidden="true"></span>Էջ 21<small>§6. բերված իներցիայի մոմենտի բանաձևը</small></a><a href="#p22" data-nav="p22"><span class="ck" aria-hidden="true"></span>Էջ 22<small>§6. աղյուսակը և մասշտաբները</small></a></nav>
+<nav class="side" aria-label="Տետրի էջեր"><h4>Տետրի էջեր</h4><a href="#p10" data-nav="p10"><span class="ck" aria-hidden="true"></span>Էջ 10<small>Առաջադրանքը և §1-ի սկիզբը</small></a><a href="#p11" data-nav="p11"><span class="ck" aria-hidden="true"></span>Էջ 11<small>§1-ի շարունակությունը և §2-ի սկիզբը</small></a><a href="#p12" data-nav="p12"><span class="ck" aria-hidden="true"></span>Էջ 12<small>§2. նմանություն, V<sub>F</sub>, մասշտաբ, դիրք 2</small></a><a href="#p13" data-nav="p13"><span class="ck" aria-hidden="true"></span>Էջ 13<small>§2. ω₃, ω₄ և 8 դիրքերի աղյուսակը</small></a><a href="#p13a" data-nav="p13a"><span class="ck" aria-hidden="true"></span>Էջ 13ա<small>Ներդիր. 7-րդ կետը բոլոր դիրքերի համար</small></a><a href="#p14" data-nav="p14"><span class="ck" aria-hidden="true"></span>Էջ 14<small>§3. արագացումների պլանի սկիզբը</small></a><a href="#p15" data-nav="p15"><span class="ck" aria-hidden="true"></span>Էջ 15<small>§3. մասշտաբը և պլանի կառուցումը</small></a><a href="#p16" data-nav="p16"><span class="ck" aria-hidden="true"></span>Էջ 16<small>§3. արագացումները և անկյունային արագացումները</small></a><a href="#p17" data-nav="p17"><span class="ck" aria-hidden="true"></span>Էջ 17<small>§4. բերված մոմենտի բանաձևը</small></a><a href="#p18" data-nav="p18"><span class="ck" aria-hidden="true"></span>Էջ 18<small>§4. աղյուսակը և մասշտաբները</small></a><a href="#p18a" data-nav="p18a"><span class="ck" aria-hidden="true"></span>Էջ 18ա<small>Ներդիր․ բերված մոմենտի բաց հաշվարկները</small></a><a href="#p19" data-nav="p19"><span class="ck" aria-hidden="true"></span>Էջ 19<small>§5. μ<sub>A</sub> և գրաֆիկական ինտեգրում</small></a><a href="#p20" data-nav="p20"><span class="ck" aria-hidden="true"></span>Էջ 20<small>§5. A<sub>m</sub>, ΔE, A և M<sub>m</sub></small></a><a href="#p21" data-nav="p21"><span class="ck" aria-hidden="true"></span>Էջ 21<small>§6. բերված իներցիայի մոմենտի բանաձևը</small></a><a href="#p22" data-nav="p22"><span class="ck" aria-hidden="true"></span>Էջ 22<small>§6. աղյուսակը և մասշտաբները</small></a><a href="#p22a" data-nav="p22a"><span class="ck" aria-hidden="true"></span>Էջ 22ա<small>Ներդիր․ բերված իներցիայի բաց հաշվարկները</small></a><a href="#p23" data-nav="p23"><span class="ck" aria-hidden="true"></span>Էջ 23<small>§7. նույն դիրքերի իներցիա–էներգիա զույգերը</small></a><a href="#p24" data-nav="p24"><span class="ck" aria-hidden="true"></span>Էջ 24<small>§7. պրոյեկցիաները և փակ դիագրամը</small></a><a href="#p25" data-nav="p25"><span class="ck" aria-hidden="true"></span>Էջ 25<small>§8. երկու շոշափողների թեքությունները</small></a><a href="#p26" data-nav="p26"><span class="ck" aria-hidden="true"></span>Էջ 26<small>§8. a, b, ab և թափանիվի արդյունքը</small></a></nav>
 <main>
 
 <section class="intro" id="top">
-  <p class="kicker">Տետր · էջ 10–22</p>
+  <p class="kicker">Տետր · էջ 10–26</p>
   <h1>Ինչ գրել տետրում</h1>
   <p class="lede">Ստորև յուրաքանչյուր տետրի էջն է՝ լրացված ձեր տարբերակի թվերով, ճիշտ այն հերթականությամբ և նշանակումներով, ինչ օրինակում։ Կողքին գրված է, թե ինչ կա էջում և որտեղից վերցնել չափվող թվերը։ Արտագրելուց հետո նշեք «Գրված է»։</p>
   <div class="rules">
     <div><b>Թավ և ընդգծված</b><span>վերջնական արդյունքն է. տետրում նույնպես ընդգծեք։</span></div>
     <div><b>Չափվող հատվածներ</b><span>(pc, bc, pf, πc…) վերցվում են A3 թերթերից. ձեր չափումը կարող է տարբերվել ±0,5 մմ-ով, այդ դեպքում վերահաշվեք նույն բանաձևով։</span></div>
     <div><b>Հաշվվող հատվածներ</b><span>pe, πe, bn₂, πn₃, en₄՝ բանաձևով, չեն չափվում։</span></div>
-    <div><b>Հերթականություն</b><span>§1-ի կետ 2-ից առաջ գծեք թերթ 1-ի դիրքերը, §2-ի կետ 7-ից առաջ՝ թերթ 2-ը, §4-ից առաջ՝ F<sub>re</sub> գրաֆիկը, էջ 19-ից առաջ՝ M<sub>P</sub>(φ)-ն A4 թերթի վրա, էջ 21–22-ից հետո՝ I<sub>P</sub>(φ)-ն թերթ 4-ի վրա։</span></div>
+    <div><b>Հերթականություն</b><span>§1-ի կետ 2-ից առաջ գծեք թերթ 1-ի դիրքերը, §2-ի կետ 7-ից առաջ՝ թերթ 2-ը, §4-ից առաջ՝ F<sub>re</sub> գրաֆիկը, էջ 19-ից առաջ՝ M<sub>P</sub>(φ)-ն A4 թերթի վրա։ Էջ 21–22-ից հետո թերթ 4-ում կառուցեք I<sub>P</sub>(φ), էջ 23–24-ով՝ փակ էներգիա–զանգված դիագրամը, էջ 25–26-ով՝ շոշափողներն ու թափանիվի իներցիան։</span></div>
   </div>
   <p class="prog" aria-live="polite"></p>
 </section>
@@ -167,7 +183,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
     <div class="tp-page"><article class="npage l" aria-label="Տետրի էջ 10"><span class="npno">10</span>
 <div class="nbox">Առաջադրանք N 2 <span class="nvar">(տարբերակ 2)</span></div>
 <table class="ndata"><thead><tr><th><i>H<sub>F</sub></i></th><th><i>L<sub>1</sub></i></th><th><i>L<sub>2</sub></i></th><th><i>l<sub>EF</sub></i></th><th><i>l<sub>ED</sub></i></th><th><i>n<sub>1</sub></i></th><th><i>G<sub>2</sub></i></th><th><i>G<sub>5</sub></i></th><th><i>F<sub>re</sub><sup>max</sup></i></th><th><i>I<sub>S2</sub></i></th></tr></thead>
-<tbody><tr><td colspan="5">·10<sup>−3</sup> մ</td><td>պտ/ր</td><td>Ն</td><td>Ն</td><td>Ն</td><td>·10<sup>−3</sup></td></tr>
+<tbody><tr><td colspan="5">·10<sup>−3</sup> մ</td><td>պտ/ր</td><td>Ն</td><td>Ն</td><td>Ն</td><td>·10<sup>−3</sup> կգ·մ²</td></tr>
 <tr class="v"><td>60</td><td>340</td><td>140</td><td>190</td><td>180</td><td>200</td><td>40</td><td>165</td><td>9000</td><td>320</td></tr></tbody></table>
 <ol class="ncond">
 <li><i>l</i><sub>CD</sub> = 0,9·<i>l</i><sub>ED</sub> = 0,9·0,180 = 0,162 մ</li>
@@ -179,6 +195,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
 </ol>
 <hr class="nrule">
 <h4 class="nsec">§1. Մեխանիզմի սինթեզ և դիրքերի պլանի կառուցում</h4>
+<p>AB կռունկի հավասարաչափ պտույտը BC շարժաթևի, CDE ճոճաթևի և EF շարժաթևի միջոցով վերածվում է F սողնակի վերուվար շարժման։ Իջնելիս սողնակը հաղթահարում է աշխատանքային դիմադրությունը, ապա վերադառնում է վերին դիրքին։</p>
 <div class="nl "><span class="nn">1)</span> <i>μ</i><sub>l</sub> = <span class="nf"><span><i>L</i><sub>1</sub></span><span><i>L</i><sub>1</sub>*</span></span> = <span class="nf"><span>0,34</span><span>200</span></span> = <b class="nr">0,00170</b> մ/մմ</div>
 <div class="nl ind"><i>H</i><sub>F</sub>* = <span class="nf"><span><i>H</i><sub>F</sub></span><span><i>μ</i><sub>l</sub></span></span> = <span class="nf"><span>0,06</span><span>0,00170</span></span> = <b class="nr">35,29</b> մմ</div>
 <div class="nl ind"><i>L</i><sub>2</sub>* = <span class="nf"><span><i>L</i><sub>2</sub></span><span><i>μ</i><sub>l</sub></span></span> = <span class="nf"><span>0,14</span><span>0,00170</span></span> = <b class="nr">82,35</b> մմ</div>
@@ -209,7 +226,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
 <div class="nl ind"><i>l</i><sub>BC</sub> = BC·<i>μ</i><sub>l</sub> = 152,95·0,00170 = <b class="nr">0,2600</b> մ</div>
 <hr class="nrule">
 <h4 class="nsec">§2. Արագությունների պլանների կառուցում</h4>
-<div class="nl "><span class="nn">1)</span> <i>V</i><sub>B</sub> = <i>ω</i><sub>1</sub>·<i>l</i><sub>AB</sub> = <span class="nf"><span>π·<i>n</i><sub>1</sub></span><span>30</span></span>·<i>l</i><sub>AB</sub> = <span class="nf"><span>3,14·200</span><span>30</span></span>·0,0365 = 20,94·0,0365 = <b class="nr">0,764</b> մ/վ</div>
+<div class="nl "><span class="nn">1)</span> <i>V</i><sub>B</sub> = <i>ω</i><sub>1</sub>·<i>l</i><sub>AB</sub> = <span class="nf"><span>π·<i>n</i><sub>1</sub></span><span>30</span></span>·<i>l</i><sub>AB</sub> = <span class="nf"><span>π·200</span><span>30</span></span>·0,0365 = 20,94·0,0365 = <b class="nr">0,764</b> մ/վ</div>
 <div class="nl ind"><span class="ov"><i>V</i></span><sub>B</sub> ⊥ AB (<i>ω</i><sub>1</sub>-ի ուղղությամբ, ժամ. սլաքի ուղղությամբ)</div>
 <div class="nl "><span class="nn">2)</span> <span class="ov"><i>V</i></span><sub>C</sub> = <span class="ov"><i>V</i></span><sub>B</sub> + <span class="ov"><i>V</i></span><sub>CB</sub> &nbsp;(1)<span class='nside'><span class="ov"><i>V</i></span><sub>CB</sub> ⊥ BC<br><span class="ov"><i>V</i></span><sub>C</sub> ⊥ CD</span></div>
 <table class="nsign"><thead><tr><th></th><th><span class="ov"><i>V</i></span><sub>C</sub></th><th><span class="ov"><i>V</i></span><sub>B</sub></th><th><span class="ov"><i>V</i></span><sub>CB</sub></th></tr></thead><tbody><tr><th>Մեծ.</th><td>−</td><td>+</td><td>−</td></tr><tr><th>ուղղ.</th><td>+ (⊥CD)</td><td>+ (⊥AB)</td><td>+ (⊥BC)</td></tr></tbody></table>
@@ -261,7 +278,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   <div class="tp-grid">
     <div class="tp-page"><article class="npage r" aria-label="Տետրի էջ 13"><span class="npno">13</span>
 <div class="nl ind"><i>ω</i><sub>3</sub> = <span class="nf"><span><i>V</i><sub>C</sub></span><span><i>l</i><sub>CD</sub></span></span> = <span class="nf"><span>0,819</span><span>0,162</span></span> = <b class="nr">5,06</b> վ<sup>−1</sup> <span class="rot">↺</span></div>
-<div class="nl ind"><i>ω</i><sub>4</sub> = <span class="nf"><span><i>V</i><sub>FE</sub></span><span><i>l</i><sub>EF</sub></span></span> = <span class="nf"><span>0,905</span><span>0,2</span></span> = <b class="nr">4,76</b> վ<sup>−1</sup> <span class="rot">↻</span></div>
+<div class="nl ind"><i>ω</i><sub>4</sub> = <span class="nf"><span><i>V</i><sub>FE</sub></span><span><i>l</i><sub>EF</sub></span></span> = <span class="nf"><span>0,905</span><span>0,19</span></span> = <b class="nr">4,76</b> վ<sup>−1</sup> <span class="rot">↻</span></div>
 <table class="ntbl"><thead>
 <tr><th rowspan="2"><i>i</i></th><th><i>V</i><sub>C</sub></th><th><i>V</i><sub>E</sub></th><th><i>V</i><sub>F</sub></th><th><i>V</i><sub>CB</sub></th><th><i>V</i><sub>FE</sub></th><th><i>V</i><sub>S<sub>2</sub></sub></th><th><i>ω</i><sub>2</sub></th><th><i>ω</i><sub>3</sub></th><th><i>ω</i><sub>4</sub></th></tr>
 <tr><th colspan="6">մ/վ</th><th colspan="3">վ<sup>−1</sup></th></tr></thead><tbody><tr><th>0 (8)</th><td>0,000</td><td>0,000</td><td>0,000</td><td>0,764</td><td>0,000</td><td>0,382</td><td>2,94 <span class="rot">↺</span></td><td>0,00 </td><td>0,00 </td></tr><tr><th>1</th><td>0,599</td><td>0,666</td><td>0,642</td><td>0,367</td><td>0,654</td><td>0,662</td><td>1,41 <span class="rot">↺</span></td><td>3,70 <span class="rot">↺</span></td><td>3,44 <span class="rot">↻</span></td></tr><tr class=wk><th>2</th><td>0,819</td><td>0,911</td><td>0,608</td><td>0,371</td><td>0,905</td><td>0,770</td><td>1,43 <span class="rot">↻</span></td><td>5,06 <span class="rot">↺</span></td><td>4,76 <span class="rot">↻</span></td></tr><tr><th>3</th><td>0,692</td><td>0,769</td><td>0,254</td><td>0,958</td><td>0,769</td><td>0,550</td><td>3,68 <span class="rot">↻</span></td><td>4,27 <span class="rot">↺</span></td><td>4,05 <span class="rot">↻</span></td></tr><tr><th>4</th><td>0,197</td><td>0,219</td><td>0,024</td><td>0,912</td><td>0,219</td><td>0,322</td><td>3,51 <span class="rot">↻</span></td><td>1,22 <span class="rot">↺</span></td><td>1,15 <span class="rot">↻</span></td></tr><tr><th>5</th><td>0,677</td><td>0,752</td><td>0,167</td><td>0,104</td><td>0,752</td><td>0,720</td><td>0,40 <span class="rot">↻</span></td><td>4,18 <span class="rot">↻</span></td><td>3,96 <span class="rot">↺</span></td></tr><tr><th>6</th><td>0,978</td><td>1,086</td><td>0,668</td><td>0,477</td><td>1,082</td><td>0,845</td><td>1,83 <span class="rot">↺</span></td><td>6,04 <span class="rot">↻</span></td><td>5,69 <span class="rot">↺</span></td></tr><tr><th>7</th><td>0,652</td><td>0,724</td><td>0,694</td><td>0,738</td><td>0,712</td><td>0,607</td><td>2,84 <span class="rot">↺</span></td><td>4,02 <span class="rot">↻</span></td><td>3,75 <span class="rot">↺</span></td></tr></tbody></table>
@@ -282,13 +299,13 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   <div class="tp-grid">
     <div class="tp-page"><article class="npage l wide" aria-label="Տետրի էջ 13ա"><span class="npno">13ա</span>
 <div class="nl "><span class="nn">7)</span> Բոլոր դիրքերի համար (<i>μ</i><sub>v</sub> = 0,01528)</div>
-<div class="nposg"><div class="npos"><h5>Դիրք 0 (8)</h5><p>A, B, C մեկ ուղղի վրա են ⇒ c ≡ p, e ≡ p, f ≡ p</p><p><i>V</i><sub>C</sub> = <i>V</i><sub>E</sub> = <i>V</i><sub>F</sub> = <i>V</i><sub>FE</sub> = 0</p><p>bc = pb = 50 մմ; <i>V</i><sub>CB</sub> = 50·0,01528 = <b class="nr">0,764</b></p><p>ps<sub>2</sub> = 25,0; <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,382</b></p><p><i>ω</i><sub>2</sub> = 0,764/0,2600 = <b class="nr">2,94</b> <span class="rot">↺</span>; <i>ω</i><sub>3</sub> = <i>ω</i><sub>4</sub> = 0</p></div><div class="npos"><h5>Դիրք 1</h5><p>pc = 39,2 → <i>V</i><sub>C</sub> = <b class="nr">0,599</b></p><p>pe = 39,2·1,111 = 43,6 → <i>V</i><sub>E</sub> = <b class="nr">0,666</b></p><p>pf = 42,0 → <i>V</i><sub>F</sub> = <b class="nr">0,642</b> ↓</p><p>ps<sub>2</sub> = 43,3 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,662</b></p><p>bc = 24,0 → <i>V</i><sub>CB</sub> = <b class="nr">0,367</b></p><p>ef = 42,8 → <i>V</i><sub>FE</sub> = <b class="nr">0,654</b></p><p><i>ω</i><sub>2</sub> = 0,367/0,2600 = <b class="nr">1,41</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,599/0,162 = <b class="nr">3,70</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,654/0,2 = <b class="nr">3,44</b> <span class="rot">↻</span></p></div><div class="npos wk"><h5>Դիրք 2</h5><p>pc = 53,6 → <i>V</i><sub>C</sub> = <b class="nr">0,819</b></p><p>pe = 53,6·1,111 = 59,6 → <i>V</i><sub>E</sub> = <b class="nr">0,911</b></p><p>pf = 39,8 → <i>V</i><sub>F</sub> = <b class="nr">0,608</b> ↓</p><p>ps<sub>2</sub> = 50,4 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,770</b></p><p>bc = 24,3 → <i>V</i><sub>CB</sub> = <b class="nr">0,371</b></p><p>ef = 59,2 → <i>V</i><sub>FE</sub> = <b class="nr">0,905</b></p><p><i>ω</i><sub>2</sub> = 0,371/0,2600 = <b class="nr">1,43</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,819/0,162 = <b class="nr">5,06</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,905/0,2 = <b class="nr">4,76</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 3</h5><p>pc = 45,3 → <i>V</i><sub>C</sub> = <b class="nr">0,692</b></p><p>pe = 45,3·1,111 = 50,3 → <i>V</i><sub>E</sub> = <b class="nr">0,769</b></p><p>pf = 16,6 → <i>V</i><sub>F</sub> = <b class="nr">0,254</b> ↓</p><p>ps<sub>2</sub> = 36,0 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,550</b></p><p>bc = 62,7 → <i>V</i><sub>CB</sub> = <b class="nr">0,958</b></p><p>ef = 50,3 → <i>V</i><sub>FE</sub> = <b class="nr">0,769</b></p><p><i>ω</i><sub>2</sub> = 0,958/0,2600 = <b class="nr">3,68</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,692/0,162 = <b class="nr">4,27</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,769/0,2 = <b class="nr">4,05</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 4</h5><p>pc = 12,9 → <i>V</i><sub>C</sub> = <b class="nr">0,197</b></p><p>pe = 12,9·1,111 = 14,3 → <i>V</i><sub>E</sub> = <b class="nr">0,219</b></p><p>pf = 1,6 → <i>V</i><sub>F</sub> = <b class="nr">0,024</b> ↓</p><p>ps<sub>2</sub> = 21,1 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,322</b></p><p>bc = 59,7 → <i>V</i><sub>CB</sub> = <b class="nr">0,912</b></p><p>ef = 14,3 → <i>V</i><sub>FE</sub> = <b class="nr">0,219</b></p><p><i>ω</i><sub>2</sub> = 0,912/0,2600 = <b class="nr">3,51</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,197/0,162 = <b class="nr">1,22</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,219/0,2 = <b class="nr">1,15</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 5</h5><p>pc = 44,3 → <i>V</i><sub>C</sub> = <b class="nr">0,677</b></p><p>pe = 44,3·1,111 = 49,2 → <i>V</i><sub>E</sub> = <b class="nr">0,752</b></p><p>pf = 10,9 → <i>V</i><sub>F</sub> = <b class="nr">0,167</b> ↑</p><p>ps<sub>2</sub> = 47,1 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,720</b></p><p>bc = 6,8 → <i>V</i><sub>CB</sub> = <b class="nr">0,104</b></p><p>ef = 49,2 → <i>V</i><sub>FE</sub> = <b class="nr">0,752</b></p><p><i>ω</i><sub>2</sub> = 0,104/0,2600 = <b class="nr">0,40</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,677/0,162 = <b class="nr">4,18</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 0,752/0,2 = <b class="nr">3,96</b> <span class="rot">↺</span></p></div><div class="npos"><h5>Դիրք 6</h5><p>pc = 64,0 → <i>V</i><sub>C</sub> = <b class="nr">0,978</b></p><p>pe = 64,0·1,111 = 71,1 → <i>V</i><sub>E</sub> = <b class="nr">1,086</b></p><p>pf = 43,7 → <i>V</i><sub>F</sub> = <b class="nr">0,668</b> ↑</p><p>ps<sub>2</sub> = 55,3 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,845</b></p><p>bc = 31,2 → <i>V</i><sub>CB</sub> = <b class="nr">0,477</b></p><p>ef = 70,8 → <i>V</i><sub>FE</sub> = <b class="nr">1,082</b></p><p><i>ω</i><sub>2</sub> = 0,477/0,2600 = <b class="nr">1,83</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,978/0,162 = <b class="nr">6,04</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 1,082/0,2 = <b class="nr">5,69</b> <span class="rot">↺</span></p></div><div class="npos"><h5>Դիրք 7</h5><p>pc = 42,7 → <i>V</i><sub>C</sub> = <b class="nr">0,652</b></p><p>pe = 42,7·1,111 = 47,4 → <i>V</i><sub>E</sub> = <b class="nr">0,724</b></p><p>pf = 45,4 → <i>V</i><sub>F</sub> = <b class="nr">0,694</b> ↑</p><p>ps<sub>2</sub> = 39,7 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,607</b></p><p>bc = 48,3 → <i>V</i><sub>CB</sub> = <b class="nr">0,738</b></p><p>ef = 46,6 → <i>V</i><sub>FE</sub> = <b class="nr">0,712</b></p><p><i>ω</i><sub>2</sub> = 0,738/0,2600 = <b class="nr">2,84</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,652/0,162 = <b class="nr">4,02</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 0,712/0,2 = <b class="nr">3,75</b> <span class="rot">↺</span></p></div></div>
+<div class="nposg"><div class="npos"><h5>Դիրք 0 (8)</h5><p>A, B, C մեկ ուղղի վրա են ⇒ c ≡ p, e ≡ p, f ≡ p</p><p><i>V</i><sub>C</sub> = <i>V</i><sub>E</sub> = <i>V</i><sub>F</sub> = <i>V</i><sub>FE</sub> = 0</p><p>bc = pb = 50 մմ; <i>V</i><sub>CB</sub> = 50·0,01528 = <b class="nr">0,764</b></p><p>ps<sub>2</sub> = 25,0; <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,382</b></p><p><i>ω</i><sub>2</sub> = 0,764/0,2600 = <b class="nr">2,94</b> <span class="rot">↺</span>; <i>ω</i><sub>3</sub> = <i>ω</i><sub>4</sub> = 0</p></div><div class="npos"><h5>Դիրք 1</h5><p>pc = 39,2 → <i>V</i><sub>C</sub> = <b class="nr">0,599</b></p><p>pe = 39,2·1,111 = 43,6 → <i>V</i><sub>E</sub> = <b class="nr">0,666</b></p><p>pf = 42,0 → <i>V</i><sub>F</sub> = <b class="nr">0,642</b> ↓</p><p>ps<sub>2</sub> = 43,3 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,662</b></p><p>bc = 24,0 → <i>V</i><sub>CB</sub> = <b class="nr">0,367</b></p><p>ef = 42,8 → <i>V</i><sub>FE</sub> = <b class="nr">0,654</b></p><p><i>ω</i><sub>2</sub> = 0,367/0,2600 = <b class="nr">1,41</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,599/0,162 = <b class="nr">3,70</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,654/0,19 = <b class="nr">3,44</b> <span class="rot">↻</span></p></div><div class="npos wk"><h5>Դիրք 2</h5><p>pc = 53,6 → <i>V</i><sub>C</sub> = <b class="nr">0,819</b></p><p>pe = 53,6·1,111 = 59,6 → <i>V</i><sub>E</sub> = <b class="nr">0,911</b></p><p>pf = 39,8 → <i>V</i><sub>F</sub> = <b class="nr">0,608</b> ↓</p><p>ps<sub>2</sub> = 50,4 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,770</b></p><p>bc = 24,3 → <i>V</i><sub>CB</sub> = <b class="nr">0,371</b></p><p>ef = 59,2 → <i>V</i><sub>FE</sub> = <b class="nr">0,905</b></p><p><i>ω</i><sub>2</sub> = 0,371/0,2600 = <b class="nr">1,43</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,819/0,162 = <b class="nr">5,06</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,905/0,19 = <b class="nr">4,76</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 3</h5><p>pc = 45,3 → <i>V</i><sub>C</sub> = <b class="nr">0,692</b></p><p>pe = 45,3·1,111 = 50,3 → <i>V</i><sub>E</sub> = <b class="nr">0,769</b></p><p>pf = 16,6 → <i>V</i><sub>F</sub> = <b class="nr">0,254</b> ↓</p><p>ps<sub>2</sub> = 36,0 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,550</b></p><p>bc = 62,7 → <i>V</i><sub>CB</sub> = <b class="nr">0,958</b></p><p>ef = 50,3 → <i>V</i><sub>FE</sub> = <b class="nr">0,769</b></p><p><i>ω</i><sub>2</sub> = 0,958/0,2600 = <b class="nr">3,68</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,692/0,162 = <b class="nr">4,27</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,769/0,19 = <b class="nr">4,05</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 4</h5><p>pc = 12,9 → <i>V</i><sub>C</sub> = <b class="nr">0,197</b></p><p>pe = 12,9·1,111 = 14,3 → <i>V</i><sub>E</sub> = <b class="nr">0,219</b></p><p>pf = 1,6 → <i>V</i><sub>F</sub> = <b class="nr">0,024</b> ↓</p><p>ps<sub>2</sub> = 21,1 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,322</b></p><p>bc = 59,7 → <i>V</i><sub>CB</sub> = <b class="nr">0,912</b></p><p>ef = 14,3 → <i>V</i><sub>FE</sub> = <b class="nr">0,219</b></p><p><i>ω</i><sub>2</sub> = 0,912/0,2600 = <b class="nr">3,51</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,197/0,162 = <b class="nr">1,22</b> <span class="rot">↺</span></p><p><i>ω</i><sub>4</sub> = 0,219/0,19 = <b class="nr">1,15</b> <span class="rot">↻</span></p></div><div class="npos"><h5>Դիրք 5</h5><p>pc = 44,3 → <i>V</i><sub>C</sub> = <b class="nr">0,677</b></p><p>pe = 44,3·1,111 = 49,2 → <i>V</i><sub>E</sub> = <b class="nr">0,752</b></p><p>pf = 10,9 → <i>V</i><sub>F</sub> = <b class="nr">0,167</b> ↑</p><p>ps<sub>2</sub> = 47,1 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,720</b></p><p>bc = 6,8 → <i>V</i><sub>CB</sub> = <b class="nr">0,104</b></p><p>ef = 49,2 → <i>V</i><sub>FE</sub> = <b class="nr">0,752</b></p><p><i>ω</i><sub>2</sub> = 0,104/0,2600 = <b class="nr">0,40</b> <span class="rot">↻</span></p><p><i>ω</i><sub>3</sub> = 0,677/0,162 = <b class="nr">4,18</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 0,752/0,19 = <b class="nr">3,96</b> <span class="rot">↺</span></p></div><div class="npos"><h5>Դիրք 6</h5><p>pc = 64,0 → <i>V</i><sub>C</sub> = <b class="nr">0,978</b></p><p>pe = 64,0·1,111 = 71,1 → <i>V</i><sub>E</sub> = <b class="nr">1,086</b></p><p>pf = 43,7 → <i>V</i><sub>F</sub> = <b class="nr">0,668</b> ↑</p><p>ps<sub>2</sub> = 55,3 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,845</b></p><p>bc = 31,2 → <i>V</i><sub>CB</sub> = <b class="nr">0,477</b></p><p>ef = 70,8 → <i>V</i><sub>FE</sub> = <b class="nr">1,082</b></p><p><i>ω</i><sub>2</sub> = 0,477/0,2600 = <b class="nr">1,83</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,978/0,162 = <b class="nr">6,04</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 1,082/0,19 = <b class="nr">5,69</b> <span class="rot">↺</span></p></div><div class="npos"><h5>Դիրք 7</h5><p>pc = 42,7 → <i>V</i><sub>C</sub> = <b class="nr">0,652</b></p><p>pe = 42,7·1,111 = 47,4 → <i>V</i><sub>E</sub> = <b class="nr">0,724</b></p><p>pf = 45,4 → <i>V</i><sub>F</sub> = <b class="nr">0,694</b> ↑</p><p>ps<sub>2</sub> = 39,7 → <i>V</i><sub>S<sub>2</sub></sub> = <b class="nr">0,607</b></p><p>bc = 48,3 → <i>V</i><sub>CB</sub> = <b class="nr">0,738</b></p><p>ef = 46,6 → <i>V</i><sub>FE</sub> = <b class="nr">0,712</b></p><p><i>ω</i><sub>2</sub> = 0,738/0,2600 = <b class="nr">2,84</b> <span class="rot">↺</span></p><p><i>ω</i><sub>3</sub> = 0,652/0,162 = <b class="nr">4,02</b> <span class="rot">↻</span></p><p><i>ω</i><sub>4</sub> = 0,712/0,19 = <b class="nr">3,75</b> <span class="rot">↺</span></p></div></div>
 </article></div>
     <aside class="tp-tips">
       <h3>Այս էջում</h3>
       <ol><li>Յուրաքանչյուր դիրքի համար՝ չափված հատվածները և արագությունները</li><li>ω₂, ω₃, ω₄ և նրանց ուղղությունները</li></ol>
       <h3>Որտեղից են թվերը</h3>
-      <p>Սա էջ 13-ի աղյուսակի հաշվարկն է։ Եթե դասախոսը չի պահանջում բոլոր դիրքերի մանրամասն հաշվարկը, կարող եք այն անել սևագրում և տետրում գրել միայն աղյուսակը։ Հատվածները չափեք թերթ 2-ի համապատասխան պլանից։</p>
+      <p>Սա էջ 13-ի աղյուսակի հաշվարկն է։ Հատվածները չափեք թերթ 2-ի համապատասխան պլանից։</p>
     </aside>
   </div>
 </section>
@@ -336,7 +353,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
 <div class="nl "><span class="nn">5)</span> ∠cπe = <i>α</i> = 50° &nbsp; (c → π → e, ժամ. սլաքի ուղղությամբ)</div>
 <div class="nl "><span class="nn">6)</span> <span class="ov"><i>a</i></span><sub>F</sub> = <span class="ov"><i>a</i></span><sub>E</sub> + <span class="ov"><i>a</i></span><sub>FE</sub><sup>n</sup> + <span class="ov"><i>a</i></span><sub>FE</sub><sup>t</sup></div>
 <table class="nsign"><thead><tr><th></th><th><span class="ov"><i>a</i></span><sub>F</sub></th><th><span class="ov"><i>a</i></span><sub>E</sub></th><th><span class="ov"><i>a</i></span><sub>FE</sub><sup>n</sup></th><th><span class="ov"><i>a</i></span><sub>FE</sub><sup>t</sup></th></tr></thead><tbody><tr><th>Մեծ.</th><td>−</td><td>+</td><td>+</td><td>−</td></tr><tr><th>ուղղ.</th><td>∥yy</td><td>+</td><td>F→E</td><td>⊥EF</td></tr></tbody></table>
-<div class="nl ind"><i>a</i><sub>FE</sub><sup>n</sup> = <i>ω</i><sub>4</sub><sup>2</sup>·<i>l</i><sub>EF</sub> = 4,76<sup>2</sup>·0,2 = <b class="nr">4,30</b> մ/վ<sup>2</sup></div>
+<div class="nl ind"><i>a</i><sub>FE</sub><sup>n</sup> = <i>ω</i><sub>4</sub><sup>2</sup>·<i>l</i><sub>EF</sub> = 4,76<sup>2</sup>·0,19 = <b class="nr">4,30</b> մ/վ<sup>2</sup></div>
 <div class="nl ind">en<sub>4</sub> = <span class="nf"><span><i>a</i><sub>FE</sub><sup>n</sup></span><span><i>μ</i><sub>a</sub></span></span> = <span class="nf"><span>4,30</span><span>0,2286</span></span> = <b class="nr">18,8</b> [մմ]</div>
 </article></div>
     <aside class="tp-tips">
@@ -362,13 +379,13 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
 <div class="nl "><i>a</i><sub>FE</sub><sup>t</sup> = (n<sub>4</sub>f)·<i>μ</i><sub>a</sub> = 4,2·0,2286 = <b class="nr">0,96</b> մ/վ<sup>2</sup></div>
 <div class="nl opt"><i>a</i><sub>S<sub>2</sub></sub> = (πs<sub>2</sub>)·<i>μ</i><sub>a</sub> = 26,4·0,2286 = <b class="nr">6,04</b> մ/վ<sup>2</sup></div>
 <div class="nl "><i>ε</i><sub>2</sub> = <span class="nf"><span><i>a</i><sub>CB</sub><sup>t</sup></span><span><i>l</i><sub>BC</sub></span></span> = <span class="nf"><span>20,05</span><span>0,2600</span></span> = <b class="nr">77,1</b> վ<sup>−2</sup> <span class="rot">↻</span>; &nbsp; <i>ε</i><sub>3</sub> = <span class="nf"><span><i>a</i><sub>CD</sub><sup>t</sup></span><span><i>l</i><sub>CD</sub></span></span> = <span class="nf"><span>0,69</span><span>0,162</span></span> = <b class="nr">4,3</b> վ<sup>−2</sup></div>
-<div class="nl "><i>ε</i><sub>4</sub> = <span class="nf"><span><i>a</i><sub>FE</sub><sup>t</sup></span><span><i>l</i><sub>EF</sub></span></span> = <span class="nf"><span>0,96</span><span>0,2</span></span> = <b class="nr">5,1</b> վ<sup>−2</sup> <span class="rot">↻</span></div>
+<div class="nl "><i>ε</i><sub>4</sub> = <span class="nf"><span><i>a</i><sub>FE</sub><sup>t</sup></span><span><i>l</i><sub>EF</sub></span></span> = <span class="nf"><span>0,96</span><span>0,19</span></span> = <b class="nr">5,1</b> վ<sup>−2</sup> <span class="rot">↻</span></div>
 </article></div>
     <aside class="tp-tips">
       <h3>Այս էջում</h3>
       <ol><li>a<sub>C</sub>, a<sub>E</sub>, a<sub>F</sub>, a<sub>S₂</sub></li><li>Շոշափող արագացումները a<sup>t</sup></li><li>ε₂, ε₃, ε₄ և նրանց ուղղությունները</li></ol>
       <h3>Որտեղից են թվերը</h3>
-      <p>πc, πf, πs₂, n₂c, n₃c, n₄f հատվածները <b>չափեք թերթ 1-ի</b> արագացումների պլանից։ n₃c-ն և n₄f-ը գրեթե զրո են, որովհետև 2-րդ դիրքում ω₃-ը մոտ է իր առավելագույնին. սա սխալ չէ։ a<sub>S₂</sub>-ի տողը օրինակում չկա, բայց պետք կգա ուժային հաշվարկում (իներցիայի ուժ)։</p>
+      <p>πc, πf, πs₂, n₂c, n₃c, n₄f հատվածները <b>չափեք թերթ 1-ի</b> արագացումների պլանից։ 2-րդ դիրքի n₃c և n₄f հատվածներով որոշեք շոշափող բաղադրիչները և դրանցից՝ ε₃ և ε₄։ a<sub>S₂</sub>-ի տողը օրինակում չկա, բայց պետք կգա ուժային հաշվարկում (իներցիայի ուժ)։</p>
     </aside>
   </div>
 </section>
@@ -380,6 +397,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   <div class="tp-grid">
     <div class="tp-page"><article class="npage r" aria-label="Տետրի էջ 17"><span class="npno">17</span>
 <h4 class="nsec">§4. Բերված մոմենտի որոշումը և գրաֆիկի կառուցումը</h4>
+<p>Բերված մոմենտը մուտքային օղակի վրա գործող պայմանական մոմենտ է։ Դրա ակնթարթային հզորությունը հավասար է արտաքին ուժերի հզորությունների գումարին։</p>
 <div class="nl "><span class="nn">1)</span> <i>M</i><sub>P</sub>·<i>ω</i><sub>1</sub> = Σ <i>F</i><sub>i</sub>·<i>V</i><sub>i</sub>·cos <i>α</i><sub>i</sub></div>
 <div class="nl ind"><i>M</i><sub>P</sub><sub>j</sub> = <i>G</i><sub>2</sub>·<span class="nf"><span><i>V</i><sub>S<sub>2</sub></sub>·cos <i>α</i><sub>2</sub></span><span><i>ω</i><sub>1</sub></span></span> + <i>G</i><sub>5</sub>·<span class="nf"><span><i>V</i><sub>F</sub>·cos <i>α</i><sub>5</sub></span><span><i>ω</i><sub>1</sub></span></span> − <i>F</i><sub>r</sub>·<span class="nf"><span><i>V</i><sub>F</sub></span><span><i>ω</i><sub>1</sub></span></span></div>
 <div class="nl ind"><i>G</i><sub>2</sub> = 40 Ն; &nbsp;<i>G</i><sub>5</sub> = 165 Ն; &nbsp;<i>ω</i><sub>1</sub> = 20,94 վ<sup>−1</sup></div>
@@ -420,6 +438,26 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
     </aside>
   </div>
 </section>
+<section class="tp" id="p18a" aria-labelledby="p18a-h">
+  <div class="tp-head">
+    <div><h2 id="p18a-h">Էջ 18ա</h2><p>Ներդիր․ բերված մոմենտի բաց հաշվարկները</p></div>
+    <label class="done"><input type="checkbox" data-page="p18a"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage l" aria-label="Տետրի էջ 18ա"><span class="npno">18ա</span>
+<h4 class="nsec">§4. Բերված մոմենտի թվային հաշվարկն ամեն դիրքում</h4>
+<p>Յուրաքանչյուր տողում գումարում ենք BC շարժաթևի և F սողնակի կշիռների անդամներն ու հանում դիմադրության ուժի անդամը։ Սողնակի կշռի նշանը կախված է շարժման ուղղությունից։</p>
+<table class="ntbl"><thead><tr><th>Դիրք</th><th>Հատվածների (մմ) և ուժերի (Ն) տեղադրում</th><th>M<sub>P</sub>, Ն·մ</th></tr></thead><tbody><tr><th>0</th><td>0,0007297·[40·(−25,0) + 165·0,0 − 0·0,0]</td><td>−0,7</td></tr><tr><th>1</th><td>0,0007297·[40·(−25,3) + 165·42,0 − 0·42,0]</td><td>4,3</td></tr><tr><th>2</th><td>0,0007297·[40·(−14,7) + 165·39,8 − 7760·39,8]</td><td>−221,0</td></tr><tr><th>3</th><td>0,0007297·[40·(2,1) + 165·16,6 − 8480·16,6]</td><td>−100,7</td></tr><tr><th>4</th><td>0,0007297·[40·(20,3) + 165·1,6 − 7580·1,6]</td><td>−8,1</td></tr><tr><th>5</th><td>0,0007297·[40·(33,9) − 165·10,9 − 0·10,9]</td><td>−0,3</td></tr><tr><th>6</th><td>0,0007297·[40·(18,1) − 165·43,7 − 0·43,7]</td><td>−4,7</td></tr><tr><th>7</th><td>0,0007297·[40·(−9,3) − 165·45,4 − 0·45,4]</td><td>−5,7</td></tr></tbody></table>
+<div class="nl ">8-րդ դիրքում մեխանիզմը վերադարձել է սկզբնական դիրքին․ M<sub>P8</sub> = M<sub>P0</sub> = −0,7 Ն·մ։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>0–7 դիրքերի թվային տեղադրումները</li><li>8-րդ դիրքում ցիկլի փակումը</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>Կշիռների և դիմադրության ուժի անդամները հաշվեք յուրաքանչյուր դիրքի չափումներով։ Վերջնական արժեքները տեղափոխեք էջ 18-ի աղյուսակ։</p>
+    </aside>
+  </div>
+</section>
 <section class="tp" id="p19" aria-labelledby="p19-h">
   <div class="tp-head">
     <div><h2 id="p19-h">Էջ 19</h2><p>§5. μ<sub>A</sub> և գրաֆիկական ինտեգրում</p></div>
@@ -452,7 +490,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
 <div class="nl "><span class="nn">5)</span> <i>y</i><sub>j</sub><sup>ΔE</sup> = <i>y</i><sub>j</sub><sup>Am</sup> + <i>y</i><sub>j′</sub>; &nbsp;ΔE<sub>j</sub> = <i>y</i><sub>j</sub><sup>ΔE</sup>·<i>μ</i><sub>A</sub></div>
 <table class="ntbl"><thead>
 <tr><th><i>j</i></th><th><i>y</i><sub>j</sub><sup>Am</sup></th><th><i>y</i><sub>j′</sub></th><th><i>y</i><sub>j</sub><sup>ΔE</sup></th><th>ΔE<sub>j</sub></th></tr>
-<tr><th></th><th>մմ</th><th>մմ</th><th>մմ</th><th>Ջ</th></tr></thead><tbody><tr><th>0</th><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr class=wk><th>1</th><td>7,6</td><td>0,5</td><td>8,1</td><td>34,9</td></tr><tr><th>2</th><td>15,3</td><td>−19,2</td><td>−3,9</td><td>−16,8</td></tr><tr><th>3</th><td>22,9</td><td>−50,7</td><td>−27,8</td><td>−119,8</td></tr><tr class=wk><th>4</th><td>30,6</td><td>−58,5</td><td>−27,9</td><td>−120,2</td></tr><tr><th>5</th><td>38,2</td><td>−59,0</td><td>−20,8</td><td>−89,6</td></tr><tr><th>6</th><td>45,8</td><td>−59,4</td><td>−13,6</td><td>−58,6</td></tr><tr><th>7</th><td>53,5</td><td>−60,4</td><td>−6,9</td><td>−29,7</td></tr><tr><th>8</th><td>61,1</td><td>−61,1</td><td>0,0</td><td>0,0</td></tr></tbody></table>
+<tr><th></th><th>մմ</th><th>մմ</th><th>մմ</th><th>Ջ</th></tr></thead><tbody><tr><th>0</th><td>0,0</td><td>0,0</td><td>0,0 + (0,0) = 0,0</td><td>0,0·4,31 ≈ 0,0</td></tr><tr class=wk><th>1</th><td>7,6</td><td>0,5</td><td>7,6 + (0,5) = 8,1</td><td>8,1·4,31 ≈ 34,9</td></tr><tr><th>2</th><td>15,3</td><td>−19,2</td><td>15,3 + (−19,2) = −3,9</td><td>−3,9·4,31 ≈ −16,8</td></tr><tr><th>3</th><td>22,9</td><td>−50,7</td><td>22,9 + (−50,7) = −27,8</td><td>−27,8·4,31 ≈ −119,8</td></tr><tr class=wk><th>4</th><td>30,6</td><td>−58,5</td><td>30,6 + (−58,5) = −27,9</td><td>−27,9·4,31 ≈ −120,2</td></tr><tr><th>5</th><td>38,2</td><td>−59,0</td><td>38,2 + (−59,0) = −20,8</td><td>−20,8·4,31 ≈ −89,6</td></tr><tr><th>6</th><td>45,8</td><td>−59,4</td><td>45,8 + (−59,4) = −13,6</td><td>−13,6·4,31 ≈ −58,6</td></tr><tr><th>7</th><td>53,5</td><td>−60,4</td><td>53,5 + (−60,4) = −6,9</td><td>−6,9·4,31 ≈ −29,7</td></tr><tr><th>8</th><td>61,1</td><td>−61,1</td><td>61,1 + (−61,1) = 0,0</td><td>0,0·4,31 ≈ 0,0</td></tr></tbody></table>
 <div class="nl "><span class="nn">6)</span> A = |<i>y</i><sub>8′</sub>|·<i>μ</i><sub>A</sub> = 61,1·4,31 = <b class="nr">263</b> Ջ</div>
 <div class="nl "><span class="nn">7)</span> <i>M</i><sub>m</sub> = <i>y</i><sub>Mm</sub>·<i>μ</i><sub>M</sub> = 15,3·2,76 = <b class="nr">42,2</b> Ն·մ</div>
 <div class="nl "><span class="nn">8)</span> ΔE<sub>max</sub> − ΔE<sub>min</sub> = 34,9 − (−120,2) = <b class="nr">155,2</b> Ջ</div>
@@ -473,6 +511,7 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
   <div class="tp-grid">
     <div class="tp-page"><article class="npage r" aria-label="Տետրի էջ 21"><span class="npno">21</span>
 <h4 class="nsec">§6. Բերված իներցիայի մոմենտի որոշումը և գրաֆիկի կառուցումը</h4>
+<p>Բերված իներցիայի մոմենտը որոշում ենք կինետիկ էներգիաների հավասարությունից։ BC շարժաթևի համար հաշվի ենք առնում S₂-ի համընթաց շարժումն ու պտույտը S₂-ի շուրջ, իսկ F սողնակի համար՝ նրա համընթաց շարժումը։</p>
 <div class="nl "><span class="nn">1)</span> <i>I</i><sub>P</sub>·<span class="nf"><span><i>ω</i><sub>1</sub><sup>2</sup></span><span>2</span></span> = <i>m</i><sub>2</sub>·<span class="nf"><span><i>V</i><sub>S<sub>2</sub></sub><sup>2</sup></span><span>2</span></span> + <i>I</i><sub>S<sub>2</sub></sub>·<span class="nf"><span><i>ω</i><sub>2</sub><sup>2</sup></span><span>2</span></span> + <i>m</i><sub>5</sub>·<span class="nf"><span><i>V</i><sub>F</sub><sup>2</sup></span><span>2</span></span></div>
 <div class="nl ind"><i>I</i><sub>P</sub> = <i>m</i><sub>2</sub>·(<span class="nf"><span><i>V</i><sub>S<sub>2</sub></sub></span><span><i>ω</i><sub>1</sub></span></span>)<sup>2</sup> + <i>I</i><sub>S<sub>2</sub></sub>·(<span class="nf"><span><i>ω</i><sub>2</sub></span><span><i>ω</i><sub>1</sub></span></span>)<sup>2</sup> + <i>m</i><sub>5</sub>·(<span class="nf"><span><i>V</i><sub>F</sub></span><span><i>ω</i><sub>1</sub></span></span>)<sup>2</sup></div>
 <div class="nl "><span class="nn">2)</span> <i>m</i><sub>2</sub> = <span class="nf"><span><i>G</i><sub>2</sub></span><span>g</span></span> = <span class="nf"><span>40</span><span>10</span></span> = <b class="nr">4,00</b> կգ; &nbsp;<i>m</i><sub>5</sub> = <span class="nf"><span><i>G</i><sub>5</sub></span><span>g</span></span> = <span class="nf"><span>165</span><span>10</span></span> = <b class="nr">16,50</b> կգ</div>
@@ -508,6 +547,128 @@ h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
       <ol><li>Աղյուսակը 0–8 դիրքերի համար (մեթոդականի աղյուսակ 4)</li><li>4) μ<sub>I</sub> և μ<sub>φ</sub></li><li>5) գծագրական չափերը (I<sub>P</sub>)<sup>գծ</sup></li></ol>
       <h3>Որտեղից են թվերը</h3>
       <p>Սյունակները հաշվվում են 1) բանաձևով։ Ընդգծված տողը I<sub>P max</sub>-ն է (j = 7, պարապ ընթացք). I<sub>P</sub>-ն մեծ է այնտեղ, որտեղ արագությունները մեծ են։ Եթե ձեր արդյունքը փոքր-ինչ տարբերվի, գրեք այն, ինչ ստացել եք։ 8-րդ դիրքը նույնն է, ինչ 0-ն։ Գրաֆիկը գծվում է թերթ 4-ի վրա 90°-ով շրջված. I<sub>P</sub> առանցքը հորիզոնական, φ-ն ուղղաձիգ ներքև, 8 × 20 = 160 մմ, I<sub>P max</sub> = 80 մմ։</p>
+    </aside>
+  </div>
+</section>
+<section class="tp" id="p22a" aria-labelledby="p22a-h">
+  <div class="tp-head">
+    <div><h2 id="p22a-h">Էջ 22ա</h2><p>Ներդիր․ բերված իներցիայի բաց հաշվարկները</p></div>
+    <label class="done"><input type="checkbox" data-page="p22a"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage l" aria-label="Տետրի էջ 22ա"><span class="npno">22ա</span>
+<h4 class="nsec">§6. Բերված իներցիայի մոմենտի թվային հաշվարկն ամեն դիրքում</h4>
+<p>Առաջին տողում տեղադրում ենք արագությունները։ Երկրորդում հարաբերությունների քառակուսիները կլորացված են մինչև հինգ տասնորդական նիշ՝ էջ 22-ի աղյուսակի համաձայն։</p>
+<table class="ntbl"><thead><tr><th>Դիրք</th><th>Երեք անդամների գումար</th><th>I<sub>P</sub>, կգ·մ²</th></tr></thead><tbody><tr><th>0</th><td>4,00·(0,382/20,94)² + 0,32·(2,94/20,94)² + 16,50·(0,000/20,94)²<br>4,00·0,00033 + 0,32·0,01971 + 16,50·0,00000</td><td>0,00763</td></tr><tr><th>1</th><td>4,00·(0,662/20,94)² + 0,32·(1,41/20,94)² + 16,50·(0,642/20,94)²<br>4,00·0,00100 + 0,32·0,00453 + 16,50·0,00094</td><td>0,02096</td></tr><tr><th>2</th><td>4,00·(0,770/20,94)² + 0,32·(1,43/20,94)² + 16,50·(0,608/20,94)²<br>4,00·0,00135 + 0,32·0,00466 + 16,50·0,00084</td><td>0,02075</td></tr><tr><th>3</th><td>4,00·(0,550/20,94)² + 0,32·(3,68/20,94)² + 16,50·(0,254/20,94)²<br>4,00·0,00069 + 0,32·0,03088 + 16,50·0,00015</td><td>0,01512</td></tr><tr><th>4</th><td>4,00·(0,322/20,94)² + 0,32·(3,51/20,94)² + 16,50·(0,024/20,94)²<br>4,00·0,00024 + 0,32·0,02810 + 16,50·0,00000</td><td>0,00995</td></tr><tr><th>5</th><td>4,00·(0,720/20,94)² + 0,32·(0,40/20,94)² + 16,50·(0,167/20,94)²<br>4,00·0,00118 + 0,32·0,00036 + 16,50·0,00006</td><td>0,00583</td></tr><tr><th>6</th><td>4,00·(0,845/20,94)² + 0,32·(1,83/20,94)² + 16,50·(0,668/20,94)²<br>4,00·0,00163 + 0,32·0,00764 + 16,50·0,00102</td><td>0,02580</td></tr><tr><th>7</th><td>4,00·(0,607/20,94)² + 0,32·(2,84/20,94)² + 16,50·(0,694/20,94)²<br>4,00·0,00084 + 0,32·0,01839 + 16,50·0,00110</td><td>0,02740</td></tr></tbody></table>
+<div class="nl ">I<sub>P8</sub> = I<sub>P0</sub> = 0,00763 կգ·մ²։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>Արագությունների տեղադրումը 0–7 դիրքերի համար</li><li>Երեք անդամների գումարը՝ կգ·մ²</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>Տվյալները վերցրեք արագությունների աղյուսակից։ Հաշվարկում պահեք էջ 22-ում օգտագործված նույն կլորացումը և ստուգեք 0 ու 8 դիրքերի համընկնումը։</p>
+    </aside>
+  </div>
+</section>
+<section class="tp" id="p23" aria-labelledby="p23-h">
+  <div class="tp-head">
+    <div><h2 id="p23-h">Էջ 23</h2><p>§7. նույն դիրքերի իներցիա–էներգիա զույգերը</p></div>
+    <label class="done"><input type="checkbox" data-page="p23"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage r" aria-label="Տետրի էջ 23"><span class="npno">23</span>
+<h4 class="nsec">§7. Էներգիա–զանգված դիագրամի կառուցումը</h4>
+<div class="nl "><span class="nn">1)</span> <i>ΔT</i> = <i>ΔE</i>; &nbsp;<i>μ</i><sub>ΔT</sub> = <i>μ</i><sub>A</sub> = <b class="nr">4,31</b> Ջ/մմ</div>
+<div class="nl ind"><i>μ</i><sub>I</sub> = <b class="nr">0,0003425</b> կգ·մ<sup>2</sup>/մմ</div>
+<div class="nl "><span class="nn">2)</span> (<i>I</i><sub>P</sub>(<i>φ</i>), <i>ΔT</i>(<i>φ</i>)) → <i>ΔT</i>(<i>I</i><sub>P</sub>)</div>
+<table class="ntbl"><thead><tr><th>j</th><th>I<sub>P</sub>, կգ·մ²</th><th>ΔT, Ջ</th><th>x = I<sub>P</sub>/μ<sub>I</sub>, մմ</th><th>y = ΔT/μ<sub>ΔT</sub>, մմ</th></tr></thead><tbody><tr><th>0</th><td>0,00763</td><td>0,00</td><td>22,3</td><td>0,0</td></tr><tr><th>1</th><td>0,02096</td><td>34,91</td><td>61,2</td><td>8,1</td></tr><tr><th>2</th><td>0,02075</td><td>−16,81</td><td>60,6</td><td>−3,9</td></tr><tr><th>3</th><td>0,01512</td><td>−119,82</td><td>44,1</td><td>−27,8</td></tr><tr><th>4</th><td>0,00995</td><td>−120,25</td><td>29,1</td><td>−27,9</td></tr><tr><th>5</th><td>0,00583</td><td>−89,65</td><td>17,0</td><td>−20,8</td></tr><tr><th>6</th><td>0,02580</td><td>−58,62</td><td>75,3</td><td>−13,6</td></tr><tr><th>7</th><td>0,02740</td><td>−29,74</td><td>80,0</td><td>−6,9</td></tr><tr><th>8</th><td>0,00763</td><td>0,00</td><td>22,3</td><td>0,0</td></tr></tbody></table>
+<div class="nl ">Յուրաքանչյուր տողը նույն դիրքի մեկ զույգ է. x-ը՝ իներցիայից, y-ը՝ էներգիայից։</div>
+<div class="nl ">Կետերի միացման կարգը՝ 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 ≡ 0։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>§7 վերնագիրը (մեթոդականի 1.11, էջ 45)</li><li>μ<sub>I</sub> և μ<sub>ΔT</sub> մասշտաբները՝ նախորդ բաժիններից</li><li>0–8 դիրքերի I<sub>P</sub>, ΔT, x և y աղյուսակը</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>I<sub>P</sub>-ն վերցրեք էջ 22-ից, իսկ ΔT = ΔE-ն՝ էջ 20-ից։ Նույն j-ի երկու արժեքները մի զույգ են։ Միլիմետրային x-ը I<sub>P</sub>/μ<sub>I</sub>-ն է, y-ը՝ ΔT/μ<sub>ΔT</sub>-ն. նոր մասշտաբ չենք ընտրում։</p>
+    </aside>
+  </div>
+</section>
+<section class="tp" id="p24" aria-labelledby="p24-h">
+  <div class="tp-head">
+    <div><h2 id="p24-h">Էջ 24</h2><p>§7. պրոյեկցիաները և փակ դիագրամը</p></div>
+    <label class="done"><input type="checkbox" data-page="p24"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage l" aria-label="Տետրի էջ 24"><span class="npno">24</span>
+<h4 class="nsec">§7-ի շարունակություն. φ-ի գրաֆիկական արտաքսումը</h4>
+<div class="nl "><span class="nn">3)</span> Դիագրամի <i>I</i><sub>P</sub> առանցքը շարունակում է ΔT(φ)-ի φ առանցքը, իսկ ΔT առանցքը՝ I<sub>P</sub>(φ)-ի φ առանցքը։</div>
+<div class="nl ">Նույն j-ի I<sub>P</sub>(φ) կետից տանում ենք ուղղաձիգ, իսկ ΔT(φ) կետից՝ հորիզոնական։ Դրանց հատումը էներգիա–զանգված դիագրամի j կետն է։</div>
+<div class="nl "><span class="nn">4)</span> Դիրք 2-ի համար՝ <i>I</i><sub>P2</sub> = 0,02075 կգ·մ², <i>ΔT</i><sub>2</sub> = −16,81 Ջ։</div>
+<div class="nl ind">x<sub>2</sub> = <span class="nf"><span>0,02075</span><span>0,0003425</span></span> ≈ <b class="nr">60,6</b> մմ</div>
+<div class="nl ind">y<sub>2</sub> = <span class="nf"><span>−16,81</span><span>4,31</span></span> = <b class="nr">−3,9</b> մմ</div>
+<div class="nl ">Ուստի 2 կետը դնում ենք դիագրամի սկզբից աջ՝ 60,6 մմ, ներքև՝ 3,9 մմ։ Նույնը կատարում ենք մյուս դիրքերում։</div>
+<div class="nl "><span class="nn">5)</span> Կետերը միացնում ենք հարթ <b>փակ կորով</b>՝ պահելով դիրքերի հերթականությունը։</div>
+<div class="nl ">Ստուգում՝ I<sub>P0</sub> = I<sub>P8</sub>, ΔT<sub>0</sub> = ΔT<sub>8</sub> = 0, հետևաբար 0 և 8 կետերը համընկնում են։</div>
+<div class="nl ">Կետերը ըստ I<sub>P</sub>-ի աճի չենք դասավորում. կորը կարող է նույն իներցիայի համար ունենալ էներգիայի տարբեր արժեքներ։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>Ինչպես φ-ն արտաքսել երկու գրաֆիկներից</li><li>Դիրք 2-ի կառուցման օրինակը՝ երկու մասշտաբներով</li><li>Կետերի միացման հերթականությունը և փակման ստուգումը</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>Նախ թերթ 4-ի I<sub>P</sub>(φ)-ի նույն դիրքից իջեցրեք ուղղաձիգ, հետո ΔT(φ)-ի նույն դիրքից տարեք հորիզոնական։ Հատումը նոր դիագրամի կետն է։ Միացրեք 0→1→…→8=0 կարգով. ըստ I<sub>P</sub>-ի մեծության դասավորելը սխալ կոր կտա։</p>
+    </aside>
+  </div>
+</section>
+<section class="tp" id="p25" aria-labelledby="p25-h">
+  <div class="tp-head">
+    <div><h2 id="p25-h">Էջ 25</h2><p>§8. երկու շոշափողների թեքությունները</p></div>
+    <label class="done"><input type="checkbox" data-page="p25"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage r" aria-label="Տետրի էջ 25"><span class="npno">25</span>
+<h4 class="nsec">§8. Թափանիվի իներցիայի մոմենտի որոշումը</h4>
+<div class="nl "><span class="nn">1)</span> Տրված է՝ <i>δ</i> = 0,05, &nbsp;<i>ω</i><sub>1</sub> = 20,94 վ<sup>−1</sup>։</div>
+<div class="nl "><span class="nn">2)</span> Մեթոդականի 1.12 գրառմամբ՝</div>
+<div class="nl ind">tan <i>ψ</i><sub>max</sub> = <span class="nf"><span><i>μ</i><sub>I</sub></span><span><i>μ</i><sub>ΔT</sub></span></span>·<i>ω</i><sub>1</sub><sup>2</sup>·(1+<i>δ</i>)</div>
+<div class="nl ind">= <span class="nf"><span>0,0003425</span><span>4,31</span></span>·20,94<sup>2</sup>·(1+0,05) ≈ <b class="nr">0,036587</b></div>
+<div class="nl ind"><i>ψ</i><sub>max</sub> = arctan(0,036587) ≈ <b class="nr">2,095</b>°</div>
+<div class="nl ind">tan <i>ψ</i><sub>min</sub> = <span class="nf"><span><i>μ</i><sub>I</sub></span><span><i>μ</i><sub>ΔT</sub></span></span>·<i>ω</i><sub>1</sub><sup>2</sup>·(1−<i>δ</i>)</div>
+<div class="nl ind">= <span class="nf"><span>0,0003425</span><span>4,31</span></span>·20,94<sup>2</sup>·(1−0,05) ≈ <b class="nr">0,033102</b></div>
+<div class="nl ind"><i>ψ</i><sub>min</sub> = arctan(0,033102) ≈ <b class="nr">1,896</b>°</div>
+<div class="nl ">Մեծ թեքությամբ ուղիղը կորին շոշափում է վերևից, փոքր թեքությամբը՝ ներքևից։ Երկուսն էլ չափվում են I<sub>P</sub> հորիզոնական առանցքից։</div>
+<div class="nl ">Օժանդակ 100 մմ հորիզոնականի համար բարձրացումները՝ 3,66 մմ և 3,31 մմ։ Ստացված ուղղություններին զուգահեռները երկու քանոնով տեղափոխում ենք մինչև առաջին հպումը։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>§8 վերնագիրը (մեթոդականի 1.12, էջ 46)</li><li>Տրված δ և արդեն հաշվված ω₁</li><li>tan ψ<sub>max</sub>, tan ψ<sub>min</sub> և երկու անկյունները՝ լրիվ տեղադրումներով</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>δ = 0,05-ը առաջադրանքի լրացուցիչ պայմաններից է, ոչ մեթոդականի օրինակի δ-ն։ Օգտագործեք ձեր μ<sub>I</sub> = 0,0003425, μ<sub>ΔT</sub> = 4,31, ω₁ = 20,94 արժեքները։ Թեքությունը միշտ հաշվվում է I<sub>P</sub> հորիզոնական առանցքի նկատմամբ։</p>
+    </aside>
+  </div>
+</section>
+<section class="tp" id="p26" aria-labelledby="p26-h">
+  <div class="tp-head">
+    <div><h2 id="p26-h">Էջ 26</h2><p>§8. a, b, ab և թափանիվի արդյունքը</p></div>
+    <label class="done"><input type="checkbox" data-page="p26"><span>Գրված է</span></label>
+  </div>
+  <div class="tp-grid">
+    <div class="tp-page"><article class="npage l" aria-label="Տետրի էջ 26"><span class="npno">26</span>
+<h4 class="nsec">§8-ի շարունակություն. շոշափողներից մինչև արդյունք</h4>
+<div class="nl "><span class="nn">3)</span> Տանում ենք ψ<sub>max</sub> թեքությամբ վերին և ψ<sub>min</sub> թեքությամբ ստորին շոշափողները։ ΔT ուղղաձիգ առանցքի հետ հատումները՝ a և b։</div>
+<div class="nl ">y_a ≈ 5,861 մմ, &nbsp;y_b ≈ −29,260 մմ։</div>
+<div class="nl "><span class="nn">4)</span> ab = y_a-y_b = 5,861−(−29,260) ≈ <b class="nr">35,121</b> մմ։</div>
+<div class="nl "><span class="nn">5)</span> <i>I</i><sub>թ</sub> = <span class="nf"><span>ab·<i>μ</i><sub>ΔT</sub></span><span><i>δ</i>·<i>ω</i><sub>1</sub><sup>2</sup></span></span></div>
+<div class="nl ind">= <span class="nf"><span>35,121·4,31</span><span>0,05·20,94<sup>2</sup></span></span> ≈ <b class="nr">6,90</b> կգ·մ<sup>2</sup></div>
+<div class="nl ">ab-ն ուղղաձիգ հեռավորությունն է շոշափողների առանցքային հատումների միջև. այն կորի առավելագույն և նվազագույն օրդինատների պարզ տարբերությունը չէ։</div>
+<div class="nl ">Կառուցման ստուգում՝ ամբողջ փակ կորը գտնվում է երկու շոշափողների միջև, ψ<sub>max</sub> &gt; ψ<sub>min</sub>, ab &gt; 0։</div>
+<div class="nl "><b>Արդյունք.</b> թափանիվի անհրաժեշտ իներցիայի մոմենտը՝ <b class="nr">6,90</b> կգ·մ<sup>2</sup>։</div>
+<div class="nl ">Թափանիվը տեղադրվում է մուտքային լիսեռի վրա։ Արագանալիս կուտակում է կինետիկ էներգիա, դանդաղելիս վերադարձնում այն՝ սահմանափակելով արագության տատանումները։ Այս իներցիայի որոշմամբ ավարտվում է կրճատված հաշվարկը։</div>
+</article></div>
+    <aside class="tp-tips">
+      <h3>Այս էջում</h3>
+      <ol><li>Վերին և ստորին շոշափողների հատումները ΔT առանցքի հետ</li><li>ab-ի չափը՝ որպես ուղղաձիգ տարբերություն</li><li>I<sub>թ</sub>-ի բանաձևը, թվերի տեղադրումը և վերջնական միավորը</li><li>Շոշափողների և փակ կորի ինքնաստուգումները</li></ol>
+      <h3>Որտեղից են թվերը</h3>
+      <p>Նույն փակ կորին վերևից տարեք ψ<sub>max</sub> թեքությամբ, ներքևից՝ ψ<sub>min</sub> թեքությամբ շոշափողներ։ a և b-ն դրանց հատումներն են դիագրամի ΔT ուղղաձիգ առանցքի հետ։ ab ≈ 35,121 մմ, ուստի I<sub>թ</sub> ≈ 6,90 կգ·մ²։ ab-ն մի փոխարինեք կորի առավելագույն և նվազագույն y-երի տարբերությամբ։</p>
     </aside>
   </div>
 </section>
