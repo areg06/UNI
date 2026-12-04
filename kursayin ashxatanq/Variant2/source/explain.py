@@ -292,7 +292,7 @@ R = dict(
     MUL=t(M.MU, 5), L1S=t(M.L1S, 0), H=t(M.H, 2), L2S=t(M.L2S, 2), EF=t(M.EF, 2), ED=t(M.ED, 2), CD=t(M.CD, 2), CE=t(C.CE_S, 2),
     AC0=t(C.AC0), AC0P=t(C.AC0P), SUM=t(C.AC0+C.AC0P), BC=t(C.BC, 2), AB=t(C.AB, 2), LAB=t(C.LAB, 4), LBC=t(C.LBC, 4),
     PSI=t(M.PSI), PHIW=t(M.PHI_W), PHII=t(M.PHI_I), K=t(M.PHI_W/M.PHI_I, 2), GMIN=t(M.GAMMA_MIN),
-    W1=t(C.W1, 2), VB=t(C.VB, 3), MUV=t(M.MUV, 5), MUA=t(M.MUA, 4), AB_ACC=t(C.AB_ACC, 2), W1SQ=t(C.W1**2, 1),
+    W1=t(C.W1, 2), VB=t(C.VB, 3), MUV=t(M.MUV, 5), MUACC=t(M.MUA, 4), AB_ACC=t(C.AB_ACC, 2), W1SQ=t(C.W1**2, 1),
     pc=t(v2['pc']), bc=t(v2['bc']), pe=t(v2['pe']), ef=t(v2['ef']), pf=t(v2['pf']), ps2=t(v2['ps2']),
     VC=t(v2['VC'], 3), VCB=t(v2['VCB'], 3), VE=t(v2['VE'], 3), VFE=t(v2['VFE'], 3), VF=t(v2['VF'], 3), VS2=t(v2['VS2'], 3),
     w2=t(v2['w2'], 2), w3=t(v2['w3'], 2), w4=t(v2['w4'], 2),
@@ -323,7 +323,7 @@ R.update(KM=t(C.KM, 7), ys2=t(_m2['ys2']), pf2=t(_m2['pf']), Fr2=t(_m2['Fr'], 0)
 TXT.update(hsF1=h(M.POS[1]['sF']/M.H, 2), hys2=h(_m2['ys2']), hpf2=h(_m2['pf']), hFr2=h(_m2['Fr'], 0), hM2=h(_m2['M']), hM4=h(_m4['M']), hpf4=h(_m4['pf']))
 from graf import a4_sheet, A4_CSS
 import sheet as SH
-R.update(A4CSS=SH.SHEET_CSS + A4_CSS, K20=t(20/C.OP, 2), OP=str(C.OP), MUA=t(C.MU_A, 2), AR8=t(C.AR[8]), AR8P=t(-C.AR[8]), ACYC=t(C.A_CYCLE, 0), AOV=t(C.A_CYCLE/(2*3.14)),
+R.update(A4CSS=SH.SHEET_CSS + A4_CSS, K20=t(20/C.OP, 2), OP=str(C.OP), MUWORK=t(C.MU_A, 2), AR8=t(C.AR[8]), AR8P=t(-C.AR[8]), ACYC=t(C.A_CYCLE, 0), AOV=t(C.A_CYCLE/(2*3.14)),
          YMM=t(C.YMM), MM=t(C.M_M), DEMAX=t(C.DE_MAX*C.MU_A), DEMIN=t(C.DE_MIN*C.MU_A), DERANGE=t(C.DE_RANGE))
 TXT.update(YMIDTXT=', '.join(f'{k}–{k+1}: {h(C.YMID[k])}' for k in range(8)), AM3=h(C.AM[3]), DE3=h(C.DE[3]), JMAX=str(C.J_MAX), JMIN=str(C.J_MIN),
            AR3S=('+ ' if C.AR[3] > 0 else '− ') + h(abs(C.AR[3])))
@@ -689,20 +689,20 @@ HTML = r'''<!doctype html>
     <h3>ա) B կետը</h3>
     $$a_B^t = \varepsilon_1\cdot l_{AB} = \frac{d\omega_1}{dt}\cdot l_{AB} = 0\ \ (\omega_1 = \text{const})$$
     $$a_B = a_B^n = \omega_1^2\cdot l_{AB} = @@W1@@^2\cdot@@LAB@@ = @@AB_ACC@@\ \text{մ/վ}^2,\ \ B\to A$$
-    $$\mu_a = \frac{a_B}{\pi b} = \frac{@@AB_ACC@@}{70} = @@MUA@@\ \frac{\text{մ/վ}^2}{\text{մմ}}\qquad (\text{ընդ. } \pi b = 70\ \text{մմ})$$
+    $$\mu_a = \frac{a_B}{\pi b} = \frac{@@AB_ACC@@}{70} = @@MUACC@@\ \frac{\text{մ/վ}^2}{\text{մմ}}\qquad (\text{ընդ. } \pi b = 70\ \text{մմ})$$
     <h3>բ) c կետը — հավասարումներ (1), (2), (3)</h3>
     <p>C-ն գրում ենք <b>երկու</b> կողմից. որպես BC-ի կետ և որպես CD-ի կետ, ու հավասարեցնում.</p>
     $$\vec a_B + \vec a_{CB}^n + \vec a_{CB}^t = \vec a_{CD}^n + \vec a_{CD}^t$$
-    $$a_{CB}^n = \omega_2^2\, l_{BC} = @@w2@@^2\cdot@@LBC@@ = @@aCBn@@\ \text{մ/վ}^2 \Rightarrow bn_2 = \frac{@@aCBn@@}{@@MUA@@} = @@bn2@@\ \text{մմ}\ \ (C\to B)$$
-    $$a_{CD}^n = \omega_3^2\, l_{CD} = @@w3@@^2\cdot@@tlCD@@ = @@aCDn@@\ \text{մ/վ}^2 \Rightarrow \pi n_3 = \frac{@@aCDn@@}{@@MUA@@} = @@pin3@@\ \text{մմ}\ \ (C\to D)$$
+    $$a_{CB}^n = \omega_2^2\, l_{BC} = @@w2@@^2\cdot@@LBC@@ = @@aCBn@@\ \text{մ/վ}^2 \Rightarrow bn_2 = \frac{@@aCBn@@}{@@MUACC@@} = @@bn2@@\ \text{մմ}\ \ (C\to B)$$
+    $$a_{CD}^n = \omega_3^2\, l_{CD} = @@w3@@^2\cdot@@tlCD@@ = @@aCDn@@\ \text{մ/վ}^2 \Rightarrow \pi n_3 = \frac{@@aCDn@@}{@@MUACC@@} = @@pin3@@\ \text{մմ}\ \ (C\to D)$$
     <p><b>Կառուցում.</b> b-ից bn₂ ∥ BC (C-ից B կողմ), n₂-ով՝ ուղիղ ⊥BC: π-ից πn₃ ∥ CD (C-ից D կողմ), n₃-ով՝ ուղիղ ⊥CD: <b>Հատումը c-ն է</b>: Նույն տրամաբանությունը, ինչ արագություններում, միայն յուրաքանչյուր կողմում մի սլաք ավել:</p>
     <h3>գ) e, f, s₂</h3>
     <p>e-ն՝ նմանությամբ. \(\pi e = \pi c\cdot1{,}111 = @@pic@@\cdot1{,}111 = @@pie@@\) մմ, \(\angle c\pi e = 50°\): f-ը՝ \(\vec a_F = \vec a_E + \vec a_{FE}^n + \vec a_{FE}^t\), որտեղ \(a_{FE}^n = \omega_4^2 l_{EF} = @@w4@@^2\cdot@@tlEF@@ = @@aFEn@@\), \(en_4 = @@en4@@\) մմ (F→E), n₄-ով ⊥EF, π-ով ուղղաձիգ: s₂-ը՝ bc-ի մեջտեղում:</p>
     <h3>դ) Թվերը</h3>
-    $$a_C = \pi c\cdot\mu_a = @@pic@@\cdot@@MUA@@ = @@aC@@,\qquad a_E = \pi e\cdot\mu_a = @@pie@@\cdot@@MUA@@ = @@aE@@\ \text{մ/վ}^2$$
-    $$a_F = \pi f\cdot\mu_a = @@pif@@\cdot@@MUA@@ = @@aF@@,\qquad a_{S_2} = \pi s_2\cdot\mu_a = @@pis2@@\cdot@@MUA@@ = @@aS2@@\ \text{մ/վ}^2$$
-    $$a_{CB}^t = n_2c\cdot\mu_a = @@n2c@@\cdot@@MUA@@ = @@aCBt@@\ \text{մ/վ}^2$$
-    $$a_{CD}^t = n_3c\cdot\mu_a = @@n3c@@\cdot@@MUA@@ = @@aCDt@@,\qquad a_{FE}^t = n_4f\cdot\mu_a = @@n4f@@\cdot@@MUA@@ = @@aFEt@@\ \text{մ/վ}^2$$
+    $$a_C = \pi c\cdot\mu_a = @@pic@@\cdot@@MUACC@@ = @@aC@@,\qquad a_E = \pi e\cdot\mu_a = @@pie@@\cdot@@MUACC@@ = @@aE@@\ \text{մ/վ}^2$$
+    $$a_F = \pi f\cdot\mu_a = @@pif@@\cdot@@MUACC@@ = @@aF@@,\qquad a_{S_2} = \pi s_2\cdot\mu_a = @@pis2@@\cdot@@MUACC@@ = @@aS2@@\ \text{մ/վ}^2$$
+    $$a_{CB}^t = n_2c\cdot\mu_a = @@n2c@@\cdot@@MUACC@@ = @@aCBt@@\ \text{մ/վ}^2$$
+    $$a_{CD}^t = n_3c\cdot\mu_a = @@n3c@@\cdot@@MUACC@@ = @@aCDt@@,\qquad a_{FE}^t = n_4f\cdot\mu_a = @@n4f@@\cdot@@MUACC@@ = @@aFEt@@\ \text{մ/վ}^2$$
     $$\varepsilon_2 = \frac{a_{CB}^t}{l_{BC}} = @@e2@@,\qquad \varepsilon_3 = \frac{a_{CD}^t}{l_{CD}} = @@e3@@,\qquad \varepsilon_4 = \frac{a_{FE}^t}{l_{EF}} = @@e4@@\ \text{վ}^{-2}$$
     <div class="tip"><b>Ինչու՞ են n₃c-ն և n₄f-ը գրեթե զրո (@@hn3c@@ մմ).</b> 2-րդ դիրքում լծակի ω<sub>3</sub>-ը մոտ է իր առավելագույնին (1-ում @@hw31@@, 2-ում @@hw3@@, 3-ում @@hw33@@ վ⁻¹): Առավելագույնի մոտ արագությունը գրեթե չի փոխվում, ուստի ε<sub>3</sub> ≈ 0, և c-ն ընկնում է գրեթե n₃-ի վրա: Սա կառուցման սխալ չէ:</div>
     <div class="tip"><b>Ֆիզիկական ստուգում.</b> 2-րդ դիրքում սողնակը իջնում է (\(V_F\) ↓), իսկ \(a_F\)-ն = @@haF@@ մ/վ² ուղղված է <b>վեր</b>. սողնակը արգելակվում է, քանի որ մոտենում է ներքևի եզրին: Տրամաբանական է ✔:</div>
@@ -766,10 +766,10 @@ HTML = r'''<!doctype html>
     <p>Աշխատանքը մոմենտի գրաֆիկի տակ մնացած մակերեսն է. \(A=\int M_P\,d\varphi\): Մեկ միջակայքում (20 մմ) կորը փոխարինում ենք նրա <b>միջնակետի</b> օրդինատով \(y_m\): Բևեռից P մինչև \((0,\,y_m)\) կետը տարված ճառագայթի թեքությունը \(y_m/OP\) է. եթե նրան զուգահեռ անցնենք 20 մմ դեպի աջ, կբարձրանանք \(y_m\cdot 20/OP\)-ով: Հենց դա էլ \(y_m\)-ին համապատասխանող մակերեսն է՝ արտահայտված նոր մասշտաբով: Քանի որ ինտեգրալը <b>գումարում</b> է մակերեսները, յուրաքանչյուր հաջորդ զուգահեռը սկսվում է նախորդի վերջից.</p>
     $$y_{j'} = y_{(j-1)'} + y_{m}\cdot\frac{20}{OP} = y_{(j-1)'} + y_m\cdot @@K20@@$$
     <p>Մասշտաբը ստանում ենք «միավորների հաշվարկով». մեկ մմ օրդինատը A գրաֆիկում հավասար է \(\mu_M\)-ին (մոմենտ) × \(\mu_\varphi\)-ին (անկյուն) × \(OP\)-ին (բևեռային հեռավորություն).</p>
-    $$\mu_A = \mu_M\cdot\mu_\varphi\cdot OP = @@MUM@@\cdot@@MUPHI@@\cdot@@OP@@ = @@MUA@@\ \frac{\text{Ջ}}{\text{մմ}}$$
+    $$\mu_A = \mu_M\cdot\mu_\varphi\cdot OP = @@MUM@@\cdot@@MUPHI@@\cdot@@OP@@ = @@MUWORK@@\ \frac{\text{Ջ}}{\text{մմ}}$$
     <h3>Մեր թվերը</h3>
     <p>Միջնակետերի օրդինատները (մմ, վեր՝ +) 0–1, … 7–8 միջակայքերի համար. @@YMIDTXT@@: Շղթան \(0 \to 1' \to \dots \to 8'\) տալիս է \(y_{8'} = @@AR8@@\) մմ (A<sub>r</sub> բացասական է. դիմադրության ուժերը աշխատանք են «խլում»): Աշխատանքը ցիկլում՝</p>
-    $$A_r = |y_{8'}|\cdot\mu_A = @@AR8P@@\cdot@@MUA@@ = @@ACYC@@\ \text{Ջ}$$
+    $$A_r = |y_{8'}|\cdot\mu_A = @@AR8P@@\cdot@@MUWORK@@ = @@ACYC@@\ \text{Ջ}$$
     <h3>Ինչու է A<sub>m</sub> ուղիղ և վերջանում 8″-ում</h3>
     <p>Շարժիչի մոմենտը \(M_m\) հաստատուն է, ուստի \(A_m = M_m\cdot\varphi\) աճում է <b>գծայնորեն</b>: Մեքենան աշխատում է կայուն՝ մեկ ցիկլից հետո նրա արագությունը կրկնվում է, ուստի կինետիկ էներգիան չի փոխվում, այսինքն՝ ցիկլում \(A_m + A_r = 0\): Դրա համար 8-ից <b>վեր</b> դնում ենք \(|y_{8'}|\)՝ ստանում ենք 8″, իսկ 0-ն 8″-ի հետ միացնող ուղիղը A<sub>m</sub>-ն է:</p>
     <h3>Ինչ է ΔE-ն</h3>

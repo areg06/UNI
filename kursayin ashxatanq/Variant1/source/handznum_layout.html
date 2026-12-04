@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173c43">
-<title>Հանձնման ստուգաթերթ · Կուրսային աշխատանք · Տարբերակ 1</title>
+<title>Հանձնման ստուգաթերթ · Կուրսային աշխատանք · Տարբերակ {{VARIANT}}</title>
 <style>
 :root{color-scheme:light;--bg:#f3f5f0;--paper:#fff;--ink:#18353d;--muted:#596d71;--line:#d5dfd8;--green:#176e58;--soft:#e9f4ec;--blue:#245c8e}
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ progress::-moz-progress-bar{background:var(--green);border-radius:10px}
 @media(max-width:540px){.page{padding:16px 12px 35px}.back-link{margin-bottom:15px}.summary{padding:16px;gap:14px}.summary-copy{flex-basis:100%}.print-button{width:100%}.summary-line strong{font-size:.92rem}.lead{font-size:.94rem}.sidebar{padding:13px 10px}.sidebar h2{margin-left:8px}.section-nav{grid-template-columns:1fr}.section-nav a{padding:9px 8px}.check-section{padding:18px 14px 5px;border-radius:11px}.check-section h2{font-size:1.08rem}.check-list label{gap:11px;grid-template-columns:25px minmax(0,1fr);padding:14px 0}.check-list strong{font-size:.92rem}.check-list small{font-size:.83rem}.section-links{font-size:.8rem;gap:4px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @page{size:A4;margin:14mm 14mm 16mm;
-  @bottom-left{content:"ՄՄՏ · Տարբերակ 1 · Հանձնման ստուգաթերթ";font:8pt "Noto Sans Armenian",sans-serif;color:#555}
+  @bottom-left{content:"ՄՄՏ · Տարբերակ {{VARIANT}} · Հանձնման ստուգաթերթ";font:8pt "Noto Sans Armenian",sans-serif;color:#555}
   @bottom-right{content:counter(page);font:9pt sans-serif;color:#555}
 }
 @media print{
@@ -106,7 +106,7 @@ progress::-moz-progress-bar{background:var(--green);border-radius:10px}
 <div class="page">
   <a class="back-link" href="index.html">← Կուրսային աշխատանք</a>
   <header>
-    <p class="eyebrow">ՄՄՏ · ԱՌԱՋԱԴՐԱՆՔ 2 · ՏԱՐԲԵՐԱԿ 1</p>
+    <p class="eyebrow">ՄՄՏ · ԱՌԱՋԱԴՐԱՆՔ 2 · ՏԱՐԲԵՐԱԿ {{VARIANT}}</p>
     <h1>Հանձնման ստուգաթերթ</h1>
     <p class="lead">Յուրաքանչյուր կետ նշիր, երբ այն ստուգես քո հանձնվող օրինակում։ Կարող ես սկսել ցանկացած բաժնից և տպել ստուգաթերթը քո նշումներով։</p>
     <div class="summary" aria-label="Ստուգաթերթի առաջընթացը">
@@ -130,12 +130,12 @@ progress::-moz-progress-bar{background:var(--green);border-radius:10px}
       <!-- CHECKLIST_SECTIONS -->
     </main>
   </div>
-  <footer class="site-footer">Մեխանիզմների և մեքենաների տեսություն · Կուրսային աշխատանք · Տարբերակ 1</footer>
+  <footer class="site-footer">Մեխանիզմների և մեքենաների տեսություն · Կուրսային աշխատանք · Տարբերակ {{VARIANT}}</footer>
 </div>
 <script>
 (() => {
   'use strict';
-  const STORAGE_KEY = 'uni-tmm-variant1-handznum-v1';
+  const STORAGE_KEY = 'uni-tmm-variant{{VARIANT}}-handznum-v1';
   const checks = [...document.querySelectorAll('.check-list input[type="checkbox"][id]')];
   const sections = [...document.querySelectorAll('.check-section')];
   const progress = document.getElementById('hc-progress');
