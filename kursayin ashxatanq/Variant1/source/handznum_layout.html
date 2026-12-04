@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c43">
+<title>Հանձնման ստուգաթերթ · Կուրսային աշխատանք · Տարբերակ 1</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f0;--paper:#fff;--ink:#18353d;--muted:#596d71;--line:#d5dfd8;--green:#176e58;--soft:#e9f4ec;--blue:#245c8e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans Armenian","Segoe UI","Arial Unicode MS",system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #af7413;outline-offset:4px}
+.skip-link{position:absolute;left:18px;top:-100px;z-index:10;padding:10px 14px;background:white;border:2px solid var(--green);border-radius:8px}
+.skip-link:focus{top:10px}
+.page{max-width:1240px;margin:0 auto;padding:28px 28px 54px}
+.back-link{display:inline-flex;align-items:center;min-height:36px;margin-bottom:20px;font-size:.9rem;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.eyebrow{font-size:.76rem;letter-spacing:.04em;color:var(--green);font-weight:750;margin:0 0 7px}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.3;letter-spacing:-.025em;margin:0 0 12px}
+.lead{max-width:850px;color:var(--muted);font-size:1.02rem;margin:0 0 22px}
+.summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:20px 23px;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:27px}
+.summary-copy{flex:1 1 420px;min-width:0}
+.summary-line{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:8px}
+.summary-line strong{font-size:1rem}
+#hc-percentage{font-size:1.1rem;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:9px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#e2e9e3;color:var(--green)}
+progress::-webkit-progress-bar{background:#e2e9e3;border-radius:10px}
+progress::-webkit-progress-value{background:var(--green);border-radius:10px}
+progress::-moz-progress-bar{background:var(--green);border-radius:10px}
+.progress-detail{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font-size:.83rem;color:var(--muted)}
+#hc-count{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.print-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 17px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;font-weight:650;font-size:.9rem;flex:0 0 auto}
+.print-button:hover{background:#115b48}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:25px;align-items:start}
+.sidebar{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 14px;max-height:calc(100vh - 40px);overflow:auto}
+.sidebar h2{font-size:.96rem;margin:0 8px 12px}
+.section-nav{display:grid;gap:5px}
+.section-nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:9px 10px;text-decoration:none;color:var(--muted);font-size:.85rem;line-height:1.55;border:1px solid transparent;border-radius:8px;overflow-wrap:anywhere}
+.section-nav a:hover{background:#f0f5ee;color:var(--ink)}
+.section-nav a.is-complete{color:var(--green);background:var(--soft);border-color:#d0e4d5}
+.nav-count{flex:0 0 auto;min-width:32px;font-size:.72rem;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;color:var(--green)}
+.check-content{min-width:0}
+.check-section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:23px 24px 8px;margin:0 0 20px;scroll-margin-top:22px}
+.check-section:target{border-color:#82b49b;box-shadow:0 0 0 3px #176e5811}
+.check-section h2{font-size:1.22rem;line-height:1.5;letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:anywhere}
+.section-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 9px;font-size:.83rem;line-height:1.7;color:var(--muted)}
+.section-links:empty{display:none}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{margin:0;border-top:1px solid #e4eae3}
+.check-list label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px;align-items:start;padding:15px 2px;cursor:pointer;min-height:52px}
+.check-list label:focus-within{background:#f6f9f2;border-radius:5px}
+.check-list input[type=checkbox]{width:23px;height:23px;margin:3px 0 0;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.check-list label>span{display:block;min-width:0;overflow-wrap:anywhere}
+.check-list strong{display:block;font-size:.96rem;font-weight:650;line-height:1.65}
+.check-list small{display:block;margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.8;overflow-wrap:anywhere}
+.check-list input:checked+span strong{color:var(--green)}
+.check-list a{position:relative}
+.check-list code{font-size:.92em;overflow-wrap:anywhere;white-space:normal}
+.site-footer{margin:29px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.no-script{padding:12px 16px;border:1px solid #ddc18d;background:#fff6e5;border-radius:8px;font-size:.9rem;margin-bottom:20px}
+@media(max-width:900px){.page{padding:23px 20px 44px}.layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static;max-height:none;padding:15px}.section-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 9px}.summary{margin-bottom:20px}.summary-copy{flex-basis:380px}}
+@media(max-width:540px){.page{padding:16px 12px 35px}.back-link{margin-bottom:15px}.summary{padding:16px;gap:14px}.summary-copy{flex-basis:100%}.print-button{width:100%}.summary-line strong{font-size:.92rem}.lead{font-size:.94rem}.sidebar{padding:13px 10px}.sidebar h2{margin-left:8px}.section-nav{grid-template-columns:1fr}.section-nav a{padding:9px 8px}.check-section{padding:18px 14px 5px;border-radius:11px}.check-section h2{font-size:1.08rem}.check-list label{gap:11px;grid-template-columns:25px minmax(0,1fr);padding:14px 0}.check-list strong{font-size:.92rem}.check-list small{font-size:.83rem}.section-links{font-size:.8rem;gap:4px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:14mm 14mm 16mm;
+  @bottom-left{content:"ՄՄՏ · Տարբերակ 1 · Հանձնման ստուգաթերթ";font:8pt "Noto Sans Armenian",sans-serif;color:#555}
+  @bottom-right{content:counter(page);font:9pt sans-serif;color:#555}
+}
+@media print{
+  html{font-size:10pt;scroll-behavior:auto}
+  body{background:white;color:#111;font-size:10pt;line-height:1.45;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .page{max-width:none;margin:0;padding:0}
+  .skip-link,.back-link,.sidebar,.print-button,.no-script,.site-footer,#hc-saved{display:none!important}
+  .eyebrow{font-size:8pt;letter-spacing:0;margin:0 0 6pt;color:#333}
+  h1{font-size:20pt;line-height:1.25;margin:0 0 7pt;letter-spacing:0}
+  .lead{font-size:9pt;line-height:1.5;margin:0 0 9pt;max-width:none;color:#333}
+  .summary{display:block;border:0;border-radius:0;border-bottom:1pt solid #333;margin:0 0 12pt;padding:0 0 8pt}
+  .summary-line{margin:0;display:block}
+  .summary-line strong{font-size:10pt}
+  #hc-percentage,progress{display:none}
+  .progress-detail{font-size:9pt;margin:3pt 0 0;line-height:1.4}
+  .layout,.check-content{display:block}
+  .check-section,.check-section:target{display:block;border:0;border-radius:0;box-shadow:none;margin:0 0 13pt;padding:0;break-inside:auto}
+  .check-section h2{font-size:12pt;line-height:1.4;margin:0 0 5pt;color:#111;break-after:avoid;page-break-after:avoid}
+  .section-links{display:none}
+  a{color:inherit;text-decoration:none}
+  .check-list{display:block;margin:0;padding:0;list-style:none}
+  .check-list li{display:block;border-top:.4pt solid #ccc;break-inside:avoid;page-break-inside:avoid;orphans:3;widows:3}
+  .check-list label{display:block;position:relative;min-height:0;padding:7pt 0;cursor:default}
+  .check-list input[type=checkbox]{position:absolute;width:1pt;height:1pt;opacity:0;margin:0;pointer-events:none}
+  .check-list label>span{position:relative;display:block;padding-left:19pt;overflow:visible}
+  .check-list input+span::before{content:"";position:absolute;left:0;top:1.2pt;width:10pt;height:10pt;border:1pt solid #111;background:white}
+  .check-list input:checked+span::after{content:"";position:absolute;left:2pt;top:3pt;width:6.8pt;height:3.7pt;border-left:1.4pt solid #111;border-bottom:1.4pt solid #111;transform:rotate(-45deg)}
+  .check-list strong,.check-list input:checked+span strong{font-size:10pt;line-height:1.5;color:#111;font-weight:700;orphans:3;widows:3}
+  .check-list small{font-size:9pt;line-height:1.55;margin:3pt 0 0;color:#333;orphans:3;widows:3}
+  .check-list code{font-size:8.5pt}
+}
+</style>
+<noscript><style>.summary{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#hc-checks">Անցնել ստուգման կետերին</a>
+<div class="page">
+  <a class="back-link" href="index.html">← Կուրսային աշխատանք</a>
+  <header>
+    <p class="eyebrow">ՄՄՏ · ԱՌԱՋԱԴՐԱՆՔ 2 · ՏԱՐԲԵՐԱԿ 1</p>
+    <h1>Հանձնման ստուգաթերթ</h1>
+    <p class="lead">Յուրաքանչյուր կետ նշիր, երբ այն ստուգես քո հանձնվող օրինակում։ Կարող ես սկսել ցանկացած բաժնից և տպել ստուգաթերթը քո նշումներով։</p>
+    <div class="summary" aria-label="Ստուգաթերթի առաջընթացը">
+      <div class="summary-copy">
+        <div class="summary-line"><strong id="hc-progress-label">Ստուգված կետեր</strong><span id="hc-percentage" aria-hidden="true">0%</span></div>
+        <progress id="hc-progress" max="100" value="0" aria-labelledby="hc-progress-label"></progress>
+        <div class="progress-detail"><span id="hc-count" role="status">Նշված է 0 կետ։</span><span id="hc-saved">Նշումները պահվում են այս դիտարկիչում։</span></div>
+      </div>
+      <button class="print-button" id="hc-print" type="button"><span aria-hidden="true">↓</span> Տպել ստուգաթերթը</button>
+    </div>
+  </header>
+  <noscript><p class="no-script">Նշումները պահելու և առաջընթացը տեսնելու համար միացրու JavaScript-ը։ Ստուգաթերթը կարող ես նաև տպել և լրացնել թղթի վրա։</p></noscript>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Բաժիններ</h2>
+      <nav class="section-nav" aria-label="Ստուգաթերթի բաժիններ">
+        <!-- CHECKLIST_NAV -->
+      </nav>
+    </aside>
+    <main class="check-content" id="hc-checks">
+      <!-- CHECKLIST_SECTIONS -->
+    </main>
+  </div>
+  <footer class="site-footer">Մեխանիզմների և մեքենաների տեսություն · Կուրսային աշխատանք · Տարբերակ 1</footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'uni-tmm-variant1-handznum-v1';
+  const checks = [...document.querySelectorAll('.check-list input[type="checkbox"][id]')];
+  const sections = [...document.querySelectorAll('.check-section')];
+  const progress = document.getElementById('hc-progress');
+  const count = document.getElementById('hc-count');
+  const percentage = document.getElementById('hc-percentage');
+  const savedStatus = document.getElementById('hc-saved');
+  let checkedIds = new Set();
+  let canStore = true;
+  function readState(raw) {
+    if (!raw) return new Set();
+    const state = JSON.parse(raw);
+    if (state.version !== 1 || !Array.isArray(state.checked)) return new Set();
+    return new Set(state.checked.filter(id => typeof id === 'string' && id.length <= 200));
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    try { checkedIds = readState(raw); }
+    catch (_) { checkedIds = new Set(); }
+  }
+  catch (_) {
+    canStore = false;
+    savedStatus.textContent = 'Այս դիտարկիչում նշումները չեն պահպանվում։ Կարող ես տպել ընթացիկ վիճակը։';
+  }
+  checks.forEach(input => { input.checked = checkedIds.has(input.id); });
+  const sectionGroups = sections.map(section => {
+    const items = [...section.querySelectorAll('input[type="checkbox"][id]')];
+    const links = [...document.querySelectorAll('.section-nav a')].filter(a => a.getAttribute('href') === '#' + section.id);
+    const badges = links.map(link => {
+      const badge = document.createElement('span');
+      badge.className = 'nav-count';
+      badge.setAttribute('aria-hidden', 'true');
+      link.append(badge);
+      return {link, badge};
+    });
+    return {items, badges};
+  });
+  function updateProgress() {
+    const completed = checks.filter(input => input.checked).length;
+    const total = checks.length;
+    const percent = total ? Math.round(completed / total * 100) : 0;
+    progress.max = Math.max(1, total);
+    progress.value = completed;
+    progress.setAttribute('aria-valuetext', 'Նշված է ' + completed + ' կետ՝ ' + total + '-ից։');
+    percentage.textContent = percent + '%';
+    count.textContent = 'Նշված է ' + completed + ' կետ՝ ' + total + '-ից։';
+    sectionGroups.forEach(({items, badges}) => {
+      const done = items.filter(input => input.checked).length;
+      badges.forEach(({link, badge}) => {
+        badge.textContent = done + '/' + items.length;
+        link.classList.toggle('is-complete', items.length > 0 && done === items.length);
+      });
+    });
+  }
+  function save() {
+    if (!canStore) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({version:1, checked:[...checkedIds].sort()}));
+      savedStatus.textContent = 'Նշումները պահպանված են այս դիտարկիչում։';
+    } catch (_) {
+      canStore = false;
+      savedStatus.textContent = 'Նշումները հիմա չեն պահպանվում։ Կարող ես տպել ընթացիկ վիճակը։';
+    }
+  }
+  checks.forEach(input => input.addEventListener('change', () => {
+    if (input.checked) checkedIds.add(input.id); else checkedIds.delete(input.id);
+    updateProgress();
+    save();
+  }));
+  // Keep two open tabs of this same checklist in agreement.
+  window.addEventListener('storage', event => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    try {
+      checkedIds = readState(event.key === null ? null : event.newValue);
+      checks.forEach(input => { input.checked = checkedIds.has(input.id); });
+      updateProgress();
+    } catch (_) { /* An incomplete or foreign value must not erase visible work. */ }
+  });
+  document.getElementById('hc-print').addEventListener('click', () => {
+    save();
+    window.print();
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
