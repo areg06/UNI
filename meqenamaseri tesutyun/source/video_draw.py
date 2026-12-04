@@ -124,48 +124,8 @@ def gear(d, cx, cy, r, teeth, angle, color, fill):
     d.ellipse((cx-hole,cy-hole,cx+hole,cy+hole),fill=PAPER,outline=color,width=3)
 
 
-@lru_cache(None)
-def sketch_crop():
-    with Image.open(ROOT/'eskiz_review.png') as source:
-        w,h=source.size
-        result=source.crop((int(.024*w),int(.108*h),int(.69*w),int(.799*h))).convert('RGB')
-    result.thumbnail((514,390),Image.Resampling.LANCZOS)
-    return result
-
-
-def drive(im, d, focus, t):
-    if focus == 'task':
-        heading(d, 'Երկաստիճան համառանցք ռեդուկտոր')
-        sketch=sketch_crop()
-        im.paste(sketch, (28,90))
-        for i,(name,value) in enumerate([('Մուտքի պտուտաթիվ','7950 պտ/ր'),
-                                         ('Ելքի պտուտաթիվ','490 պտ/ր'),('Ելքի հզորություն','12 կՎտ')]):
-            y=112+124*i
-            label(d,(562,y),name,22,MUTED)
-            label(d,(562,y+43),value,38,TEAL if i else BLUE,True,width=304)
-            d.line((562,y+78,864,y+78),fill=RULE,width=2)
-        strip(d,'Տարբերակ 1-ի էսքիզը')
-    elif focus == 'route':
-        heading(d, 'Պտույտի անցումը լիսեռներով')
-        # Same orientation as the A3: input/output on right, intermediate on left.
-        for x,yt,yb in [(325,120,397),(580,86,200),(580,313,434)]:
-            d.line((x,yt,x,yb),fill=INK,width=10)
-        label(d,(608,91),'III · ելք',24,TEAL,True)
-        label(d,(608,436),'I · մուտք',24,BLUE,True)
-        label(d,(175,264),'II · միջանկյալ',23,MUTED,True,anchor='mm')
-        for x,y,w,h,col,fill in [(580,347,101,49,BLUE,BLUE_PALE),(325,347,409,48,TEAL,TEAL_PALE),
-                                  (325,160,105,36,TEAL,TEAL_PALE),(580,160,405,34,GOLD,GOLD_PALE)]:
-            d.rectangle((x-w/2,y-h/2,x+w/2,y+h/2),fill=fill,outline=col,width=3)
-        points=[(580,430),(580,347),(325,347),(325,160),(580,160),(580,86)]
-        for i,(a,b) in enumerate(zip(points,points[1:])):
-            portion = progress(t, i/6, (i+1)/6)
-            if portion > 0:
-                end=(a[0]+(b[0]-a[0])*portion,a[1]+(b[1]-a[1])*portion)
-                arrow(d,a,end,TEAL,5,13)
-        label(d,(780,203),'II աստիճան',21,GOLD,True,anchor='mm')
-        label(d,(727,349),'I աստիճան',21,BLUE,True)
-        strip(d,'Մուտքը և ելքը նույն երկրաչափական առանցքի վրա են։')
-    elif focus == 'efficiency':
+def drive(d, focus, t):
+    if focus == 'efficiency':
         heading(d,'Հզորության կորուստների շղթան')
         items=[('Առանցքակալ', '0,99'),('Ատամնազույգ','0,98'),('Առանցքակալ','0,99'),
                ('Ատամնազույգ','0,98'),('Առանցքակալ','0,99')]
@@ -496,21 +456,58 @@ def layout(im,d,focus,t):
     strip(d,foot)
 
 
+def locate_parts(d, view):
+    """Keep the component being calculated identifiable in the complete drive."""
+    parts = ('Շարժիչ', 'I լիսեռ', 'Շեղատամ զույգ', 'II լիսեռ',
+             'Ուղղատամ զույգ', 'III լիսեռ', 'Կցորդիչ', 'Թիակ')
+    selected = {'helical': (2,), 'spur': (4,), 'strength': (2, 4), 'shafts': (1, 3, 5)}
+    if view not in selected:
+        return
+    widths = [round(font(20, True).getlength(part)) + 22 for part in parts]
+    gap = 32
+    x = (W - sum(widths) - (len(parts) - 1) * gap) // 2
+    for index, (part, width) in enumerate(zip(parts, widths)):
+        active = index in selected[view]
+        if active:
+            d.rounded_rectangle((x, 731, x + width, 763), radius=7, fill=TEAL)
+        label(d, (x + width / 2, 746), part, 20, '#ffffff' if active else MUTED, active, 'mm')
+        if index < len(parts) - 1:
+            arrow(d, (x + width + 4, 747), (x + width + gap - 4, 747), MUTED, 2, 6)
+        x += width + gap
+
+
+@lru_cache(maxsize=2)
+def backdrop(chapter, title, note, formula, view):
+    im = Image.new('RGB', (W, H), BG)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 128), fill=NAVY)
+    label(d, (44, 36), f'ՏԱՐԲԵՐԱԿ 1   /   {CHAPTERS[chapter]}', 22, '#a3d6c9', True, width=1425)
+    label(d, (44, 87), title, 40, '#ffffff', True, width=1500)
+    d.rounded_rectangle((968, 157, 1567, 724), radius=5, fill=PAPER, outline=RULE, width=2)
+    d.rectangle((969, 158, 976, 723), fill=TEAL)
+    label(d, (1003, 207), 'ԻՆՉՊԵ՞Ս Է ԱՇԽԱՏՈՒՄ' if view == 'scheme' else 'ԻՆՉՈ՞Ւ ԱՅՍ ՔԱՅԼԸ', 22, TEAL, True)
+    text_box(d, note, (1003, 253, 1540, 468), 34, INK, True)
+    d.rounded_rectangle((997, 489, 1542, 687), radius=10, fill=TEAL_PALE)
+    text_box(d, formula.replace('    ', '\n'), (1018, 511, 1524, 673), 31, INK)
+    locate_parts(d, view)
+    d.rectangle((0, 770, W, H), fill=NAVY)
+    return im
+
+
 def frame(scene, phase, scene_index):
-    """Render a single RGB frame. phase is the local reveal fraction in [0, 1]."""
-    t=progress(phase)
-    im=Image.new('RGB',(W,H),BG)
-    d=ImageDraw.Draw(im)
-    d.rectangle((0,0,W,128),fill=NAVY)
-    chapter=int(scene['chapter'])
-    label(d,(44,36),f'ՏԱՐԲԵՐԱԿ 1   /   {CHAPTERS[chapter]}',22,'#a3d6c9',True,width=1425)
-    label(d,(44,87),scene['title'],40,'#ffffff',True,width=1500)
+    """Render a single RGB frame. phase is the local animation fraction in [0, 1]."""
+    t = progress(phase)
+    view = scene['view']
+    im = backdrop(scene['chapter'], scene['title'], scene['note'], scene['formula'], view).copy()
+    d = ImageDraw.Draw(im)
     bx,by=33,157
     box=Image.new('RGB',(907,567),PAPER)
     fig=ImageDraw.Draw(box)
     focus=scene.get('focus',scene['id'])
-    view=scene['view']
-    if view=='drive':drive(box,fig,focus,t)
+    if view == 'scheme':
+        from video_scheme import draw_scheme
+        draw_scheme(box, fig, focus, t)
+    elif view=='drive':drive(fig,focus,t)
     elif view=='shafts':shafts(fig,focus,t)
     elif view in ('spur','helical'):gear_pair(fig,view=='helical',focus,t)
     elif view=='strength':strength(fig,focus,t)
@@ -519,14 +516,4 @@ def frame(scene, phase, scene_index):
     im.paste(box,(bx,by))
     d.rounded_rectangle((bx,by,bx+907,by+567),radius=4,outline=RULE,width=2)
 
-    x=968; right=1567
-    d.rounded_rectangle((x,by,right,by+567),radius=5,fill=PAPER,outline=RULE,width=2)
-    d.rectangle((x+1,by+1,x+8,by+566),fill=TEAL)
-    label(d,(x+35,207),'ԻՆՉՈ՞Ւ ԱՅՍ ՔԱՅԼԸ',22,TEAL,True)
-    text_box(d,scene['note'],(x+35,253,right-27,468),34,INK,True)
-    d.rounded_rectangle((x+29,489,right-25,687),radius=10,fill=TEAL_PALE)
-    formula=scene['formula'].replace('    ','\n')
-    text_box(d,formula,(x+50,511,right-43,673),31,INK)
-    # Subtitles are mixed by the encoder in this dedicated, empty caption band.
-    d.rectangle((0,770,W,H),fill=NAVY)
     return im

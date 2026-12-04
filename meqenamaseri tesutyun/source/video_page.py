@@ -4,6 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 from string import Template
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 MOVIE = "video/reducer-guide.mp4"
@@ -14,31 +15,35 @@ def timestamp(seconds):
     return f"{minutes:02}:{seconds:02}"
 
 
-def seek_link(start, title, chapter=False):
+def seek_link(start, title, movie, chapter=False):
     seconds = f"{start:.3f}".rstrip("0").rstrip(".")
     kind = "chapter" if chapter else "scene"
-    return (f'<a class="seek {kind}-link" href="{MOVIE}#t={seconds}" data-start="{seconds}">'
+    return (f'<a class="seek {kind}-link" href="{movie}#t={seconds}" data-start="{seconds}">'
             f'<time datetime="PT{seconds}S">{timestamp(start)}</time> {escape(title)}</a>')
 
 
-def render_scene(scene):
+def render_scene(scene, movie):
     extra = "".join(f'<p class="{key}">{escape(scene[key])}</p>'
                     for key in ("note", "formula") if scene.get(key))
-    return (f'<article class="scene"><h3>{seek_link(scene["start"], scene["title"])}</h3>'
+    return (f'<article class="scene"><h3>{seek_link(scene["start"], scene["title"], movie)}</h3>'
             f'<p>{escape(scene["speech"])}</p>{extra}</article>')
 
 
 def render_page(lesson):
+    # Keep returning viewers' media and captions in step with this page's timestamps.
+    revision = lesson.get('media_revision')
+    suffix = '?v=' + quote(revision, safe='') if revision else ''
+    movie = MOVIE + suffix
     chapters = []
     transcript = []
     for chapter in lesson["chapters"]:
-        chapters.append(f'<li>{seek_link(chapter["start"], chapter["title"], chapter=True)}</li>')
-        scenes = [render_scene(scene) for scene in lesson["scenes"] if scene["chapter"] == chapter["id"]]
+        chapters.append(f'<li>{seek_link(chapter["start"], chapter["title"], movie, chapter=True)}</li>')
+        scenes = [render_scene(scene, movie) for scene in lesson["scenes"] if scene["chapter"] == chapter["id"]]
         transcript.append(f'<details><summary>{escape(chapter["title"])}</summary>{"".join(scenes)}</details>')
     return PAGE.substitute(
         title=escape(lesson["title"]), duration=timestamp(lesson["duration"]),
         count=len(chapters), first_scene=escape(lesson["scenes"][0]["title"]),
-        chapters="\n".join(chapters), transcript="\n".join(transcript), movie=MOVIE,
+        chapters="\n".join(chapters), transcript="\n".join(transcript), movie=movie, suffix=suffix,
     )
 
 
@@ -48,7 +53,7 @@ PAGE = Template(r"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5ee">
-  <meta name="description" content="Տարբերակ 1-ի երկաստիճան ռեդուկտորի հաշվարկն ու A3 հարմարադասումը՝ հայերեն տեսադասով։">
+  <meta name="description" content="Տարբերակ 1-ի շարժաբերի աշխատանքը՝ շարժիչից մինչև թիակ։ Հայերեն տեսադաս՝ լիսեռների պտույտի, ատամնազույգերի, փոխանցման հաշվարկի և A3 գծագրի մասին։">
   <title>$title · Մեքենամասերի տեսություն</title>
   <link rel="icon" href="../assets/home/favicon.svg" type="image/svg+xml">
   <style>
@@ -89,15 +94,15 @@ PAGE = Template(r"""<!doctype html>
   <header><h1>$title</h1><p>Տարբերակ 1 · $duration · $count գլուխ · Հայերեն ձայն և ենթագրեր</p></header>
   <div class="columns">
     <section class="player" aria-label="Տեսանյութ">
-      <video id="lesson-video" controls playsinline preload="metadata" poster="video/poster.jpg" aria-label="$title">
+      <video id="lesson-video" controls playsinline preload="metadata" poster="video/poster.jpg$suffix" aria-label="$title">
         <source src="$movie" type="video/mp4">
-        <track kind="captions" src="video/reducer-guide.hy.vtt" srclang="hy" label="Հայերեն">
+        <track kind="captions" src="video/reducer-guide.hy.vtt$suffix" srclang="hy" label="Հայերեն">
         <a href="$movie">Բացել տեսանյութը</a>
       </video>
       <div class="toolbar"><p class="now" id="now" hidden aria-live="polite">$first_scene</p>
         <div class="controls">
           <label id="rate-control" hidden>Արագություն <select id="rate"><option value="0.75">0,75×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
-          <a href="$movie" download>Ներբեռնել տեսանյութը (MP4)</a><a href="video/reducer-guide.hy.vtt" download>Ներբեռնել ենթագրերը (VTT)</a>
+          <a href="$movie" download>Ներբեռնել տեսանյութը (MP4)</a><a href="video/reducer-guide.hy.vtt$suffix" download>Ներբեռնել ենթագրերը (VTT)</a>
         </div><p id="message" role="status"></p>
       </div>
     </section>
@@ -105,11 +110,12 @@ PAGE = Template(r"""<!doctype html>
   </div>
   <div class="columns below">
     <section aria-labelledby="transcript-title"><h2 id="transcript-title">Տեսադասի սղագրությունը</h2>
-      <label id="search-control" class="search" hidden>Որոնել սղագրության մեջ<input type="search" id="query" autocomplete="off" placeholder="Օրինակ՝ միջառանցքային հեռավորություն" aria-controls="transcript"></label>
+      <label id="search-control" class="search" hidden>Որոնել սղագրության մեջ<input type="search" id="query" autocomplete="off" placeholder="Օրինակ՝ կցորդիչ" aria-controls="transcript"></label>
       <p class="result" id="result" role="status"></p>
       <div id="transcript">$transcript</div>
     </section>
-    <aside class="panel resources"><h2>Հաշվարկն ու գծագիրը</h2><ul>
+    <aside class="panel resources"><h2>Սխեման, հաշվարկն ու գծագիրը</h2><ul>
+      <li><a href="bacatrutyun.html#scheme">Շարժաբերի սխեման՝ մասերի անուններով</a></li>
       <li><a href="kinematik_hashvark.html">Ռեդուկտորի ամբողջ հաշվարկը</a></li>
       <li><a href="bacatrutyun.html">Քայլ առ քայլ բացատրություն</a></li>
       <li><a href="harmanadasum_A3.html">Ռեդուկտորի հարմարադասումը</a></li>

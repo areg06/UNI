@@ -24,7 +24,7 @@ import wave
 from video_lesson import CHAPTERS, SCENES
 
 ROOT = Path(__file__).resolve().parent.parent
-TITLE = 'Երկաստիճան ռեդուկտոր․ հաշվարկից մինչև հարմարադասման գծագիր'
+TITLE = 'Շարժիչից մինչև թիակ․ ինչպես է աշխատում երկաստիճան ռեդուկտորը'
 DRAW_FPS = 4
 FPS = 12
 FFMPEG = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y']
@@ -145,23 +145,27 @@ def render_clip(job):
     from video_draw import W, H, frame
 
     index, scene, duration, captions, work = job
-    ticks = round(duration * DRAW_FPS)
+    in_motion = scene['view'] == 'scheme'
+    input_fps = FPS if in_motion else DRAW_FPS
+    ticks = round(duration * input_fps)
     ass_name = f'scene-{index}.ass'
     write_ass(captions, work / ass_name)
     # A simple local name also works when the temporary directory contains FFmpeg filter punctuation.
-    cmd = FFMPEG + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(DRAW_FPS),
-                    '-i', 'pipe:0', '-vf', f'fps={FPS},ass={ass_name}', '-frames:v', str(ticks * FPS // DRAW_FPS),
+    cmd = FFMPEG + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(input_fps),
+                    '-i', 'pipe:0', '-vf', f'fps={FPS},ass={ass_name}', '-frames:v', str(round(duration * FPS)),
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-threads', '2',
                     '-pix_fmt', 'yuv420p', f'scene-{index}.mp4']
     with subprocess.Popen(cmd, cwd=work, stdin=subprocess.PIPE) as encoder:
         try:
-            old_step = None
+            previous = None
             for tick in range(ticks):
                 fraction = tick / max(1, ticks - 1)
-                step = round(max(0, min(1, (fraction - .05) / .63)) * 40)
-                if step != old_step:
-                    pixels = frame(scene, step / 40, index).tobytes()
-                    old_step = step
+                # Keep the operating mechanism moving while its behavior is explained.
+                # Construction diagrams hold their completed state for inspection.
+                phase = fraction if in_motion else round(max(0, min(1, (fraction - .05) / .63)) * 40) / 40
+                if phase != previous:
+                    pixels = frame(scene, phase, index).tobytes()
+                    previous = phase
                 encoder.stdin.write(pixels)
         finally:
             encoder.stdin.close()
@@ -213,7 +217,8 @@ def build(args):
                 or any(abs(float(s['duration']) - cursor) > .12 for s in av)
                 or movie.stat().st_size > 99_000_000):
             raise ValueError('Տեսանյութի տևողությունը, բաժինները, ձևաչափը կամ չափը չեն համապատասխանում։')
-        manifest = {'title': TITLE, 'duration': cursor, 'width': W, 'height': H, 'chapters': chapters,
+        revision = sha256(movie.read_bytes()).hexdigest()[:12]
+        manifest = {'title': TITLE, 'duration': cursor, 'width': W, 'height': H, 'media_revision': revision, 'chapters': chapters,
                     'scenes': scenes, 'voice': {'type': 'Հայերեն սինթեզված ձայն', 'model': 'hy_AM-gor-medium',
                                                 'source': 'https://huggingface.co/davit312/piper-TTS-Armenian'}}
         (work / 'lesson.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
