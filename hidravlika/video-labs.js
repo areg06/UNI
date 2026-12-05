@@ -2,7 +2,7 @@
   'use strict';
   const choices = [...document.querySelectorAll('[data-lab]')];
   const panels = [...document.querySelectorAll('[data-panel]')];
-  const videos = [...document.querySelectorAll('video')];
+  const players = [...document.querySelectorAll('video, audio')];
   let active;
   const normalize = value => value.normalize('NFKC').toLocaleLowerCase('hy').replace(/և/g, 'եւ').replace(/\s+/g, ' ').trim();
 
@@ -12,7 +12,7 @@
     active = String(number);
     panels.forEach(item => {
       item.hidden = item !== panel;
-      if (item !== panel) item.querySelector('video').pause();
+      if (item !== panel) item.querySelectorAll('video, audio').forEach(player => player.pause());
     });
     choices.forEach(choice => {
       const selected = choice.dataset.lab === active;
@@ -41,34 +41,38 @@
   document.querySelectorAll('[data-seek]').forEach(button => button.addEventListener('click', () => {
     const number = button.dataset.player;
     selectLab(number);
-    const video = document.getElementById(`video-${number}`);
-    const message = document.getElementById(`message-${number}`);
-    const seek = () => {
-      const requested = Number(button.dataset.seek);
-      video.currentTime = Number.isFinite(video.duration) ? Math.min(requested, Math.max(0, video.duration - 0.1)) : requested;
-      video.play().then(() => { message.textContent = ''; }).catch(() => {
-        message.textContent = 'Հատվածն ընտրված է։ Սեղմիր տեսանյութի նվագարկման կոճակը։';
-      });
-    };
-    if (video.readyState >= 1) seek();
-    else {
-      video.addEventListener('loadedmetadata', seek, {once: true});
-      video.load();
-    }
-    video.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    const audio = button.hasAttribute('data-audio');
+    const player = document.getElementById(`${audio ? 'audio' : 'video'}-${number}`);
+    const message = document.getElementById(`${audio ? 'audio-message' : 'message'}-${number}`);
+    message.textContent = '';
+    player.currentTime = Number(button.dataset.seek);
+    player.play().catch(error => {
+      if (error.name === 'NotAllowedError') message.textContent = 'Հատվածն ընտրված է։ Սեղմիր նվագարկման կոճակը։';
+    });
+    player.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    player.focus({preventScroll: true});
   }));
   document.querySelectorAll('.playback-rate').forEach(select => select.addEventListener('change', () => {
     document.getElementById(`video-${select.dataset.player}`).playbackRate = Number(select.value);
   }));
-  videos.forEach(video => {
-    video.addEventListener('play', () => videos.filter(other => other !== video).forEach(other => other.pause()));
-    video.addEventListener('ratechange', () => {
-      const select = document.querySelector(`.playback-rate[data-player="${video.id.replace('video-', '')}"]`);
-      if ([...select.options].some(option => Number(option.value) === video.playbackRate)) select.value = String(video.playbackRate);
+  players.forEach(player => {
+    const number = player.closest('[data-panel]').dataset.panel;
+    const isVideo = player.tagName === 'VIDEO';
+    player.addEventListener('play', () => {
+      players.filter(other => other !== player).forEach(other => other.pause());
     });
-    video.addEventListener('error', () => {
-      document.getElementById(`message-${video.id.replace('video-', '')}`).textContent = 'Տեսանյութը չբեռնվեց։ Փորձիր ներբեռնման հղումը կամ թարմացրու էջը։';
+    if (isVideo) player.addEventListener('ratechange', () => {
+      const select = document.querySelector(`.playback-rate[data-player="${number}"]`);
+      if ([...select.options].some(option => Number(option.value) === player.playbackRate)) select.value = String(player.playbackRate);
     });
+    const showError = () => {
+      const message = document.getElementById(`${isVideo ? 'message' : 'audio-message'}-${number}`);
+      message.textContent = isVideo
+        ? 'Տեսանյութը չբեռնվեց։ Փորձիր ներբեռնել ֆայլը։'
+        : 'Ձայնագրությունը չբեռնվեց։ Փորձիր ներբեռնել ֆայլը։';
+    };
+    player.addEventListener('error', showError);
+    player.querySelector('source')?.addEventListener('error', showError);
   });
   document.querySelectorAll('[data-questions]').forEach(section => {
     const number = section.dataset.questions;

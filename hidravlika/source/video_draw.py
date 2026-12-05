@@ -1,183 +1,165 @@
-"""Code-native animated teaching diagrams for hydraulics labs 6–10."""
-from __future__ import annotations
+"""Draw a step of the walkthrough over a crop from the actual lab manual."""
 from functools import lru_cache
 from pathlib import Path
-import math
-from PIL import Image, ImageDraw, ImageFont
 
-W,H=1280,720
-PAPER='#f7f7ef';INK='#263e32';MUTED='#65745a';LINE='#dce2d2';GREEN='#346448';BLUE='#438b92';GOLD='#b99b54';RED='#b96745'
+import matplotlib
+import pymupdf
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-@lru_cache(None)
-def font(size=24,bold=False):
-    import matplotlib
-    path=Path(matplotlib.get_data_path())/'fonts/ttf'/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')
-    return ImageFont.truetype(str(path),size)
+W, H = 1600, 900
+NAVY, INK, MUTED = '#17273f', '#192a41', '#495e75'
+BLUE, LIGHT, GRID = '#165fab', '#ebf4fc', '#e9eef4'
+COLORS = ['#1266b3', '#b14c13', '#167054', '#7c499e']
+MANUAL = Path(__file__).resolve().parents[1] / 'daser' / 'laborator_ydhanur.pdf'
 
-def wrap(text,size,width,bold=False):
-    lines=[]
-    for paragraph in str(text).split('\n'):
-        current=''
+
+@lru_cache(maxsize=80)
+def font(size, bold=False):
+    face = 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'
+    return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / 'fonts/ttf' / face), size)
+
+
+def wrap(value, size, width, bold=False):
+    face = font(size, bold)
+    lines = []
+    for paragraph in value.splitlines():
+        line = ''
         for word in paragraph.split():
-            new=(current+' '+word).strip()
-            if current and font(size,bold).getlength(new)>width:
-                lines.append(current);current=word
-            else:current=new
-        lines.append(current)
+            trial = f'{line} {word}'.strip()
+            if line and face.getlength(trial) > width:
+                lines.append(line)
+                line = word
+            else:
+                line = trial
+        if line:
+            lines.append(line)
     return lines
 
-def text(d,xy,value,size=24,color=INK,bold=False):
-    d.text(xy,str(value),font=font(size,bold),fill=color)
 
-def block(d,xy,value,size,width,color=INK,bold=False,gap=7):
-    x,y=xy
-    for row in wrap(value,size,width,bold):
-        text(d,(x,y),row,size,color,bold);y+=size+gap
-    return y
+def label(draw, xy, value, size, color=INK, bold=False, anchor='lt'):
+    draw.text(xy, value, fill=color, font=font(size, bold), anchor=anchor)
 
-def arrow(d,a,b,color=GREEN,width=3):
-    d.line((*a,*b),fill=color,width=width)
-    angle=math.atan2(b[1]-a[1],b[0]-a[0]);r=11
-    d.polygon([b,(b[0]-r*math.cos(angle-.45),b[1]-r*math.sin(angle-.45)),(b[0]-r*math.cos(angle+.45),b[1]-r*math.sin(angle+.45))],fill=color)
 
-def dashed(d,a,b,color=LINE,width=1):
-    length=math.dist(a,b)
-    for i in range(0,int(length),13):
-        t=i/length;u=min(1,(i+6)/length)
-        d.line((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])),fill=color,width=width)
+def fit(draw, xy, value, size, width, height, color=INK, bold=False):
+    while size >= 15:
+        lines = wrap(value, size, width, bold)
+        leading = round(size * 1.34)
+        if leading * len(lines) <= height and all(font(size, bold).getlength(x) <= width for x in lines):
+            for i, line in enumerate(lines):
+                label(draw, (xy[0], xy[1] + i * leading), line, size, color, bold)
+            return
+        size -= 1
+    raise ValueError(f'Text does not fit: {value}')
 
-def pipe(d,box,phase=0,narrow=False,rough=False):
-    x,y,w,h=box
-    d.rectangle((x,y,x+w,y+h),fill='#e5efdf',outline=GREEN,width=3)
-    if narrow:
-        d.polygon([(x+w*.42,y),(x+w*.5,y+h*.25),(x+w*.65,y+h*.25),(x+w*.74,y),(x+w,y),(x+w,y+h),(x+w*.74,y+h),(x+w*.65,y+h*.75),(x+w*.5,y+h*.75),(x+w*.42,y+h)],fill='#e0ebe0',outline=GREEN)
-    if rough:
-        for xx in range(int(x+5),int(x+w-3),19):
-            d.polygon([(xx,y),(xx+5,y+7),(xx+10,y)],fill='#8fa574')
-            d.polygon([(xx,y+h),(xx+5,y+h-7),(xx+10,y+h)],fill='#8fa574')
-    for j in range(5):
-        xx=x+((j/5+phase*.13)%1)*w
-        arrow(d,(xx,y+h/2),(min(xx+34,x+w),y+h/2),BLUE,3)
 
-def pipe_diagram(d,box,phase,lab,stage):
-    x,y,w,h=box;xx=x+40;ww=w-80;cy=y+h*.58
-    pipe(d,(xx,cy,ww,55),phase,rough=lab in (6,7))
-    levels=[(xx+80,y+80),(xx+ww-80,y+132)]
-    for tap,level in levels:
-        d.rectangle((tap-9,level,tap+9,cy),fill='#d9e9cf',outline='#719c6c',width=2)
-        d.line((tap-15,level,tap+15,level),fill=GREEN,width=3)
-        dashed(d,(tap-38,level),(xx+ww+12,level),'#9bab8b')
-    arrow(d,(xx+ww-5,y+84),(xx+ww-5,y+131),RED,2)
-    text(d,(xx+ww+4,y+95),'h',22,RED)
-    text(d,(xx+67,cy+70),'1',20,MUTED);text(d,(xx+ww-88,cy+70),'2',20,MUTED)
-    dashed(d,(xx+80,cy+100),(xx+ww-80,cy+100),'#91a180')
-    text(d,(xx+ww/2-22,cy+66),'ℓ',26,MUTED)
-    label='Խորդուբորդություն → շփում → կորուստ' if lab==6 else 'Երկայնական կորուստ՝ նույն d-ով հատվածում'
-    block(d,(x+25,y+12),label,20,w-50,MUTED)
-    text(d,(x+25,y+h-29),'Պարզեցված սխեմա · չափերը մասշտաբով չեն',15,MUTED)
+@lru_cache(maxsize=40)
+def source_image(page_number, crop, rotate):
+    with pymupdf.open(MANUAL) as doc:
+        page = doc[page_number - 1]
+        pw, ph = page.rect.width, page.rect.height
+        clip = pymupdf.Rect(crop[0]*pw, crop[1]*ph, crop[2]*pw, crop[3]*ph)
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=clip, colorspace=pymupdf.csGRAY, alpha=False)
+    image = Image.frombytes('L', (pix.width, pix.height), pix.samples)
+    image = ImageOps.autocontrast(image).convert('RGB')
+    return image.rotate(rotate, expand=True)
 
-def local_diagram(d,box,phase,stage):
-    x,y,w,h=box
-    block(d,(x+25,y+12),'Ձևի փոփոխություն → հորձանուտներ',20,w-50,MUTED)
-    xx=x+45;cy=y+145
-    # Sudden enlargement: the small-section velocity is explicitly identified.
-    d.polygon([(xx,cy),(xx+205,cy),(xx+205,cy-40),(xx+535,cy-40),(xx+535,cy+100),(xx+205,cy+100),(xx+205,cy+60),(xx,cy+60)],fill='#e5efdf',outline=GREEN,width=3)
-    for j in range(5):
-        p=(j/5+phase*.18)%1
-        arrow(d,(xx+15+p*160,cy+30),(xx+42+p*160,cy+30),BLUE,3)
-    for side in [-1,1]:
-        oy=cy+30+side*44
-        d.arc((xx+220,oy-17,xx+285,oy+17),20+phase*180,315+phase*180,fill=RED,width=2)
-    arrow(d,(xx+330,cy+30),(xx+400,cy+30),BLUE,3)
-    text(d,(xx+50,cy+80),'v₁',24,BLUE);text(d,(xx+420,cy+112),'v₂',24,BLUE)
-    text(d,(xx+55,cy-43),'d₁',23,MUTED);text(d,(xx+420,cy-78),'d₂',23,MUTED)
-    block(d,(x+25,y+h-63),'ξ-ն համեմատելիս նույն հղման արագությունն է պետք։',18,w-50,RED)
 
-def orifice_diagram(d,box,phase,stage):
-    x,y,w,h=box;tx=x+50;ty=y+55
-    block(d,(x+25,y+10),'Ճնշման էներգիայից՝ շիթի շարժում',20,w-50,MUTED)
-    d.rectangle((tx,ty,tx+150,ty+210),fill='#e1eee5')
-    d.line([(tx,ty-20),(tx,ty+210),(tx+150,ty+210),(tx+150,ty-20)],fill=GREEN,width=3)
-    d.line((tx,ty+30,tx+150,ty+30),fill=BLUE,width=3)
-    cy=ty+120;d.line((tx+150,cy-9,tx+150,cy+9),fill=PAPER,width=6)
-    origin=tx+163
-    if stage==8:
-        # Exterior cylindrical nozzle: internal contraction and full-section exit.
-        d.rectangle((tx+150,cy-16,tx+220,cy+16),fill='#e2ede2',outline=GREEN,width=2)
-        d.polygon([(tx+151,cy-10),(tx+170,cy-5),(tx+218,cy-13),(tx+218,cy+13),(tx+170,cy+5),(tx+151,cy+10)],fill='#a4c8b8')
-        origin=tx+220
-        text(d,(tx+169,cy-49),'p < pմթ',17,RED)
+def source_panel(canvas, scene, bounds):
+    crop = scene['crop']
+    rotate = scene.get('rotate', 0)
+    source = source_image(scene['page'], tuple(crop), rotate)
+    x1, y1, x2, y2 = bounds
+    scale = min((x2-x1) / source.width, (y2-y1) / source.height)
+    width, height = round(source.width*scale), round(source.height*scale)
+    left, top = x1+(x2-x1-width)//2, y1+(y2-y1-height)//2
+    canvas.paste(source.resize((width, height), Image.Resampling.LANCZOS), (left, top))
+
+    def point(x, y):
+        u, v = (x-crop[0])/(crop[2]-crop[0]), (y-crop[1])/(crop[3]-crop[1])
+        if rotate == 90:
+            u, v = v, 1-u
+        elif rotate == -90:
+            u, v = 1-v, u
+        return left + width*u, top + height*v
+    return point
+
+
+def trace(draw, box, amount, color):
+    x1, y1, x2, y2 = box
+    remaining = max(0, min(amount, 1)) * 2 * (x2-x1+y2-y1)
+    corners = [(x1,y1), (x2,y1), (x2,y2), (x1,y2), (x1,y1)]
+    for a, b in zip(corners, corners[1:]):
+        length = abs(b[0]-a[0])+abs(b[1]-a[1])
+        if length and remaining > 0:
+            fraction = min(remaining/length, 1)
+            end = a[0]+(b[0]-a[0])*fraction, a[1]+(b[1]-a[1])*fraction
+            draw.line((a,end), fill=color, width=4)
+        remaining -= length
+
+
+def poster_caption(canvas, sentence):
+    draw = ImageDraw.Draw(canvas)
+    lines = wrap(sentence,30,1460)
+    for i,line in enumerate(lines):
+        label(draw,(W//2,832+(i-(len(lines)-1)/2)*41),line,30,'white',anchor='mm')
+
+
+def frame(lab, scene, index, count, active, fraction=1):
+    canvas = Image.new('RGB', (W,H), '#f4f7fb')
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0,0,W,126), fill=NAVY)
+    label(draw,(42,20),f'ՀԻԴՐԱՎԼԻԿԱ   /   ԼԱԲՈՐԱՏՈՐ {lab["number"]}',20,'#aacbf1',True)
+    fit(draw,(40,61),scene['title'],42,1370,60,'white',True)
+    label(draw,(1556,39),f'{index+1:02d} / {count:02d}',23,'#d4e6f8',True,'rt')
+    draw.rectangle((35,152,1038,751), fill='white', outline='#d2dce7', width=2)
+    for x in range(56,1035,29):
+        draw.line((x,155,x,748), fill=GRID)
+    for y in range(177,751,29):
+        draw.line((38,y,1035,y), fill=GRID)
+    draw.rectangle((38,154,1035,204),fill='white')
+    fit(draw,(58,168),scene['source'],23,950,37,MUTED,True)
+    calculations = scene.get('calc', [])
+    marks = scene['marks']
+    image_bottom = 421 if calculations else (663 if marks else 728)
+    point = source_panel(canvas,scene,(62,214,1009,image_bottom))
+    draw = ImageDraw.Draw(canvas)
+    if calculations:
+        row_h = min(75, (726-447)//len(calculations))
+        for k, expression in enumerate(calculations[:active+1]):
+            y = 443+k*row_h
+            selected = k == active
+            draw.rounded_rectangle((61,y,1010,y+row_h-5),9,fill=LIGHT if selected else '#f6f8fb')
+            label(draw,(78,y+12),str(k+1),22,BLUE,True)
+            fit(draw,(122,y+10),expression,31,873,row_h-15,BLUE if selected else INK,True)
     else:
-        d.line((tx+151,cy,origin,cy),fill=BLUE,width=9)
-        dashed(d,(origin,cy-17),(origin,cy+17),RED,1)
-    text(d,(origin-3,cy+14),'O',16,MUTED)
-    # Ballistic jet, in an explanatory diagram rather than a measured trajectory.
-    points=[(origin+t*280,cy+100*t*t) for t in [i/60 for i in range(61)]]
-    d.line(points,fill=BLUE,width=7)
-    for j in range(5):
-        t=(j/5+phase*.2)%1
-        cx=origin+t*280;yy=cy+100*t*t
-        d.ellipse((cx-4,yy-4,cx+4,yy+4),fill='#a2cebe')
-    arrow(d,(tx+55,ty+33),(tx+55,cy),GOLD,2);text(d,(tx+17,ty+79),'H',25,GOLD)
-    dashed(d,(origin,cy),(origin+280,cy),'#acb99e')
-    arrow(d,(origin,cy-28),(origin+280,cy-28),MUTED,2);text(d,(origin+135,cy-58),'x',23,MUTED)
-    arrow(d,(origin+292,cy),(origin+292,cy+100),MUTED,2);text(d,(origin+303,cy+43),'y',23,MUTED)
-    text(d,(x+25,y+h-29),'Պարզեցված սխեմա · իրական չափումներ չեն',15,MUTED)
+        for k, mark in enumerate(marks[:active+1]):
+            a, b = point(*mark['box'][:2]), point(*mark['box'][2:])
+            left, top, right, bottom = min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1])
+            color = COLORS[k%len(COLORS)]
+            trace(draw,(left,top,right,bottom),fraction if k==active else 1,color)
+            # The number sits outside the outlined instrument whenever space permits.
+            bx, by = min(982,max(48,left-26)), min(637,max(213,top-20))
+            draw.rounded_rectangle((bx,by,bx+26,by+26),6,fill=color)
+            label(draw,(bx+13,by+13),str(k+1),17,'white',True,'mm')
+        if marks:
+            draw.rectangle((38,678,1035,748),fill='#f7faff')
+            cell = 958/len(marks)
+            for k, mark in enumerate(marks[:active+1]):
+                x = 59+round(k*cell)
+                color = COLORS[k%len(COLORS)]
+                draw.ellipse((x,696,x+29,725),fill=color)
+                label(draw,(x+14,710),str(k+1),18,'white',True,'mm')
+                fit(draw,(x+38,693),mark['label'],23,cell-47,52,INK,True)
 
-def hammer_diagram(d,box,phase,stage):
-    x,y,w,h=box;xx=x+40;cy=y+132;ww=w-100
-    block(d,(x+25,y+12),'Արագ փակումը ստեղծում է ճնշման ալիք',20,w-50,MUTED)
-    d.rectangle((xx,cy,xx+ww,cy+54),fill='#e5eee1',outline=GREEN,width=3)
-    d.line((xx+ww,cy-16,xx+ww,cy+71),fill=RED,width=7)
-    text(d,(xx+ww-75,cy-47),'Փական',16,RED)
-    wave=xx+ww*(1-((phase*.6)%1))
-    d.rectangle((wave-6,cy+2,wave+6,cy+52),fill='#c78556')
-    arrow(d,(wave-15,cy+27),(max(xx+10,wave-80),cy+27),RED,4)
-    text(d,(xx+ww/2-80,cy+72),'T = 2ℓ / C',25,GREEN)
-    gy=cy+155;d.line((xx,gy,xx+ww,gy),fill=LINE,width=2)
-    pts=[]
-    for i in range(150):
-        t=i/149;pts.append((xx+ww*t,gy-29*math.sin(t*math.pi*6+phase*math.pi*2)*math.exp(-t*.7)))
-    d.line(pts,fill=RED,width=3)
-    text(d,(xx,gy+33),'p(t) · իդեալական լրիվ պարբերություն՝ 4ℓ/C',15,MUTED)
-
-def frame(lab,scene,phase=1,progress=0):
-    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im)
-    q=scene.get('question_index')
-    text(d,(40,20),f'ՀԻԴՐԱՎԼԻԿԱ / ԼԱԲՈՐԱՏՈՐ {lab["number"]}',16,GREEN,True)
-    tag=f'ՊԱՇՏՊԱՆՈՒԹՅԱՆ ՀԱՐՑ {q+1}' if q is not None else 'ԲԱՑԱՏՐՈՒԹՅՈՒՆ ԵՎ ՓՈՐՁ'
-    text(d,(825,20),tag,15,MUTED)
-    size=31
-    while len(wrap(scene['title'],size,1200,True))>2 and size>22:size-=1
-    title_end=block(d,(40,54),scene['title'],size,1200,INK,True,gap=5)
-    if title_end>144:raise ValueError(f'Title overflow: {scene["id"]}')
-    d.line((40,143,1240,143),fill=LINE,width=1)
-    box=(40,162,710,340)
-    d.rounded_rectangle((40,162,750,502),radius=15,fill='#edf0e4',outline='#dce3d1',width=1)
-    diagram=scene.get('diagram','summary')
-    if diagram in ('roughness','friction','meter','summary'):
-        pipe_diagram(d,box,phase,lab['number'],scene.get('stage',0))
-    elif diagram=='local':local_diagram(d,box,phase,scene.get('stage',0))
-    elif diagram=='orifice':orifice_diagram(d,box,phase,scene.get('stage',0))
-    elif diagram=='hammer':hammer_diagram(d,box,phase,scene.get('stage',0))
-    else:raise ValueError(f'Unknown diagram: {diagram}')
-    text(d,(790,164),'ՀԻՇԵԼՈՒ ՀԱՄԱՐ',15,GREEN,True)
-    bullets=scene.get('bullets',[])[:3];size=23
-    while sum(len(wrap(b,size,408))*(size+7)+20 for b in bullets)>282 and size>17:size-=1
-    yy=202
-    for bullet in bullets:
-        d.ellipse((790,yy+9,796,yy+15),fill='#91a66f')
-        yy=block(d,(811,yy),bullet,size,420,INK,gap=7)+18
-    if yy>510:raise ValueError(f'Bullet overflow: {scene["id"]}')
-    formula=scene.get('formula') or 'Չափել → հաշվարկել → համեմատել → բացատրել'
-    fs=31
-    while len(wrap(formula,fs,1140))>2 and fs>18:fs-=1
-    rows=wrap(formula,fs,1140)
-    if len(rows)>2:raise ValueError(f'Formula overflow: {scene["id"]}')
-    d.rounded_rectangle((40,519,1240,602),radius=10,fill='#e6ecda')
-    start=529 if len(rows)>1 else 540
-    block(d,(64,start),formula,fs,1140,GREEN,gap=4)
-    # Last 106px reserved for readable burned-in Armenian captions.
-    d.rounded_rectangle((25,615,1255,704),radius=7,fill='#eef0e6')
-    d.rectangle((0,H-5,int(W*max(0,min(1,progress))),H),fill='#99aa7d')
-    return im
+    draw.rounded_rectangle((1062,152,1565,751),15,fill='white',outline='#d2dce7',width=2)
+    label(draw,(1091,185),'ԻՆՉՈ՞Ւ ԱՅՍ ՔԱՅԼԸ',21,BLUE,True)
+    fit(draw,(1090,242),scene['why'],32,442,200,INK)
+    draw.rounded_rectangle((1088,461,1540,580),10,fill=LIGHT)
+    fit(draw,(1110,483),scene['formula'],31,411,82,BLUE,True)
+    draw.line((1090,614,1538,614),fill='#d2dce7',width=2)
+    fit(draw,(1090,639),scene['hint'],24,443,99,MUTED)
+    draw.rectangle((0,778,W,H),fill=NAVY)
+    draw.rectangle((0,775,W,779),fill='#a6b6c9')
+    progress = (index + (active+fraction)/max(1,len(calculations or marks))) / count
+    draw.rectangle((0,775,round(W*min(1,progress)),779),fill='#3a91dd')
+    return canvas
