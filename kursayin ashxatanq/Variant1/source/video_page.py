@@ -98,8 +98,12 @@ def render_page(lesson: dict) -> str:
 
     payload = json.dumps(dict(duration=duration, chapters=data_chapters, scenes=data_scenes),
                          ensure_ascii=False).replace("<", "\\u003c")
+    credit = lesson.get("voice", {}).get("credit")
+    voice_credit = (escape(credit) if credit else
+                    'Հայերեն սինթեզված ձայն՝ <a href="https://huggingface.co/davit312/piper-TTS-Armenian">Gor · Piper</a>')
     return (TEMPLATE.replace("@@TITLE@@", escape(title))
             .replace("@@DURATION@@", stamp(duration))
+            .replace("@@VOICE_CREDIT@@", voice_credit)
             .replace("@@CHAPTER_COUNT@@", str(len(chapters)))
             .replace("@@SCENE_COUNT@@", str(len(scenes)))
             .replace("@@CHAPTERS@@", "".join(chapter_buttons))
@@ -273,7 +277,7 @@ footer{padding-top:30px;margin-top:36px;border-top:1px solid var(--line);color:v
       </aside>
     </div>
   </main>
-  <footer>Մեխանիզմների և մեքենաների տեսություն · Տարբերակ 1<br>Հայերեն սինթեզված ձայն՝ <a href="https://huggingface.co/davit312/piper-TTS-Armenian">Gor · Piper</a></footer>
+  <footer>Մեխանիզմների և մեքենաների տեսություն · Տարբերակ 1<br>@@VOICE_CREDIT@@</footer>
 </div>
 <script id="lesson-data" type="application/json">@@DATA@@</script>
 <script>
