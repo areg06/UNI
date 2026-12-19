@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 from latex2mathml.converter import convert
@@ -10,6 +11,12 @@ from topics import TOPICS
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "midterm1"))
 from content_questions import QUESTIONS
+
+LECTURE_PAGES = {
+    "7.1": 92, "7.2": 96, "8.1": 109, "8.2": 114, "8.3": 118, "9.1": 124,
+    "11.1": 138, "11.2": 142, "12.1": 147, "12.2": 153, "12.3": 159,
+    "12.4": 162, "12.5": 168,
+}
 
 # Քարտի հարց | ճիշտ պատասխան | ևս երկու ընտրություն | բացատրություն։
 PRACTICE = """Ո՞ր բանաձևով է որոշվում տեսակարար ծավալը։|v = V/m|v = m/V|v = pV|Տեսակարար ծավալը մեկ կիլոգրամ նյութի զբաղեցրած ծավալն է․ v = 1/ρ։
@@ -55,10 +62,11 @@ M < 1 հոսքն արագացնելու համար ինչպե՞ս պետք է փ
 Ո՞ր չափանիշից են գտնում պատի ջերմատվության α գործակիցը։|Նուսելտի՝ Nu|Պրանդտլի՝ Pr|Ֆրուդի՝ Fr|Nu = αL/λ, ուստի հայտնի Nu-ի, L-ի և λ-ի դեպքում α = Nu·λ/L։"""
 
 def math_html(latex, display=False):
-    result = convert(latex, display="block" if display else "inline")
+    result = convert(unescape(latex), display="block" if display else "inline")
     return re.sub(r'<mn>(\d+)</mn><mrow><mo>&#x0002C;</mo></mrow><mn>(\d+)</mn>', r'<mn>\1,\2</mn>', result)
 
 def typeset(html):
+    html = re.sub(r"\\\[(.*?)\\\]", lambda m: '<div class="formula">' + math_html(m[1], True) + '</div>', html, flags=re.S)
     return re.sub(r"\\\((.*?)\\\)", lambda m: math_html(m[1]), html, flags=re.S)
 
 def terminology(s):
@@ -71,19 +79,19 @@ def build():
     records = []
     for q in QUESTIONS:
         title = q["q"].replace("ծայրափողրակ", "ծայրափողակ")
-        records.append(dict(id=int(q["id"]), title=title, lead="", formula="", body=typeset(terminology(q["a"])),
-                            source="Միջանկյալ 1", figure=None))
-    for n, (title, source, lead, formula, body, figure) in TOPICS.items():
-        paragraphs = body.replace("<p>", "</p><p>").removesuffix("</p>")
-        records.append(dict(id=n, title=title, source="Թեմա " + source, lead=lead, formula=math_html(formula, True),
-                            body=typeset("<p>" + paragraphs + "</p>"), figure=figure))
+        records.append(dict(id=int(q["id"]), title=title, body=typeset(terminology(q["a"]))))
+    for n, (title, source, lead, body) in TOPICS.items():
+        sources = [(s, LECTURE_PAGES[s]) for s in source.split(", ")]
+        plan = re.findall(r"<h3>(.*?)</h3>", body)
+        assert plan and len(plan) == body.count("<h3>"), n
+        for path in re.findall(r'<img src="([^"]+)"', body):
+            assert (HERE / path).is_file(), path
+        records.append(dict(id=n, title=title, sources=sources, lead=lead, plan=plan, body=typeset(body.strip())))
     practice = PRACTICE.splitlines()
     assert len(practice) == len(records) and [r["id"] for r in records] == list(range(1, 42))
     for r, line in zip(records, practice):
         prompt, correct, other, third, explanation = line.split("|")
         r["practice"] = [prompt, [correct, other, third], explanation]
-        if r["figure"]:
-            assert (HERE.parent / "translation" / "figs" / (r["figure"][0] + ".png")).is_file()
     (HERE / "data.js").write_text("const questions = " + json.dumps(records, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
 if __name__ == "__main__":

@@ -17,3 +17,55 @@ figure{margin:21px 0 8px;padding:16px 16px 11px;border:1px solid var(--line);bor
 @media print{.top,.hero,.tools,#sidebar,.progress-row,.answer-footer,.bottom,.source,.skip{display:none}.wrap,.desk,.paper{display:block;max-width:none;padding:0;margin:0;border:0}.paper{padding:10mm}.answer{font-size:11pt}figure,.formula{break-inside:avoid}}
 
 @media(max-width:700px){.modes{flex-wrap:wrap}.modes a{padding:8px 7px;gap:4px}.plate canvas{height:87%;align-self:flex-start}.plate-caption{bottom:3px}}
+
+/* Գրավոր հարցերի պլանը, արտածումներն ու գծագրերը */
+.plan{margin:20px 0;border-block:1px solid var(--line);color:var(--green)}
+.plan summary,.sample .plan summary{padding:12px 0;font-weight:650;font-size:14px}
+.plan ol{margin:0 0 14px;padding-left:26px}
+.plan button,.print-answer{border:0;padding:4px 0;text-align:left;color:var(--green)}
+.plan button{font-size:14px}
+.print-answer{margin-left:auto;font-weight:600;font-size:12px}
+.plan button:hover,.print-answer:hover{text-decoration:underline;text-underline-offset:3px}
+.written{counter-reset:section}
+.written h3{counter-increment:section;display:flex;align-items:baseline;gap:10px;color:var(--green);font:700 18px/1.5 var(--sans);margin:26px 0 10px;break-after:avoid}
+.written h3::before{content:counter(section,decimal-leading-zero);flex:none;white-space:nowrap;font:600 14px/1 ui-monospace,monospace;color:#937041}
+.written h3:focus-visible{outline:2px solid #ad763c;outline-offset:4px}
+.written ol{padding-inline-start:24px;margin:12px 0}
+.written li::marker,.plan li::marker{color:var(--green);font-weight:bold}
+.written .formula{margin:12px 0;padding-block:12px;font-size:18px}
+.written .formula math{display:block math;width:max-content;max-width:none;overflow:visible;margin:auto}
+.written .example{border-left:3px solid #d7af63;background:#faf3e5;padding:12px 17px;margin:18px 0 0}
+.written figure{margin:16px 0}
+.written figure img{display:block;max-height:320px;margin:auto}
+.written figcaption{max-width:64ch;margin:10px auto 0;font-size:13px}
+.sample[open] > summary{margin-bottom:10px}
+.sources{display:flex;align-items:baseline;gap:5px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:15px}
+.sources .source{margin:0}
+@media(min-width:701px) and (min-height:480px){
+  #sidebar{position:sticky;top:12px}
+  #question-list{max-height:min(70vh,calc(100vh - 160px))}
+}
+@media(max-width:700px){
+  .written h3{font-size:16px;gap:7px}
+  .written .formula{font-size:16px;padding-inline:7px}
+  .written .example,.written figure{padding:10px}
+  .written figcaption{font-size:12px}
+  .print-answer{font-size:11px;margin-left:0}
+}
+@media(max-width:355px){
+  .written .formula{font-size:15px;padding-inline:4px}
+  .written .example{padding-inline:7px}
+  .sample[open]{padding-inline:6px}
+}
+@media print{
+  @page{size:A4;margin:13mm}
+  .paper{padding:0}
+  .plan,.print-answer,.sources,footer.bottom{display:none}
+  .paper h2{font-size:18pt}.written h3{font-size:13pt;margin-top:14px}
+  .lead,.written{font-size:11pt;line-height:1.55}
+  .written figure{margin:9px 0;padding:7px}
+  .written figure img{max-height:46mm}
+  .written figcaption{margin:4px auto 0;font-size:9pt}
+  .written .formula{font-size:12pt;padding:5px;margin:6px 0}
+  .written .example,.written li{break-inside:avoid}
+}

@@ -15,7 +15,6 @@ let mode = 'read';
 let deck = [], cardIndex = 0, flipped = false, test = null;
 let modeAnchor = false;
 const exams = saved.exams && typeof saved.exams === 'object' && !Array.isArray(saved.exams) ? saved.exams : {};
-const lecturePages = {25:92,26:92,27:92,28:92,29:96,30:109,31:114,32:114,33:118,34:124,35:124,36:138,37:138,38:142,39:147,40:142,41:153};
 const mobile = matchMedia('(max-width:700px)');
 const groupStarts = [
   [1, 'Վիճակի պարամետրեր և գազի օրենքներ'], [4, 'Առաջին օրենք և ջերմունակություն'],
@@ -95,17 +94,29 @@ function locateCurrent() {
   const item = active.getBoundingClientRect(), frame = nav.getBoundingClientRect();
   if (item.top < frame.top || item.bottom > frame.bottom) nav.scrollTop += item.top - frame.top - frame.height / 3;
 }
+function writtenAnswer(q) {
+  if (!q.plan) return '<div class="answer">'+q.body+'</div>';
+  const steps = q.plan.map((title,i) =>
+    '<li><button data-do="section" data-i="'+i+'">'+title+'</button></li>').join('');
+  return '<p class="lead">'+q.lead+'</p>'+
+    '<details class="plan"><summary>Պատասխանի կարճ պլան</summary><ol>'+steps+'</ol></details>'+
+    '<div class="answer written">'+q.body+'</div>';
+}
+function sources(q) {
+  if (!q.sources) return '<a class="source" href="../Գազադինամիկա_միջանկյալ_1.html#questions">Առաջին միջանկյալի գրավոր պատասխանները ↗</a>';
+  return '<div class="sources">Դասագիրք '+q.sources.map(([topic,page]) =>
+    '<a class="source" href="../Ջերմադինամիկա_և_ջերմափոխանցում_ՀԱՅ.pdf#page='+page+'">Թեմա '+topic+' ↗</a>'
+  ).join('')+'</div>';
+}
 function readQuestion() {
   const q = ids.get(selected), items = pool(), pos = items.findIndex(x => x.id === q.id);
-  const fig = q.figure ? '<figure><img src="../translation/figs/'+q.figure[0]+'.png" alt="'+q.figure[1]+'"><figcaption>'+q.figure[1]+'</figcaption></figure>' : '';
   $('reader').innerHTML =
-    '<div class="qmeta"><span class="qtag">Հարց '+q.id+'</span><span>'+groupName(q.id)+'</span></div><h2>'+q.title+'</h2>'+
-    (q.lead?'<p class="lead">'+q.lead+'</p>':'')+(q.formula?'<div class="formula">'+q.formula+'</div>':'')+
-    '<div class="answer">'+q.body+'</div>'+fig+
+    '<div class="qmeta"><span class="qtag">Հարց '+q.id+'</span><span>'+groupName(q.id)+'</span>'+
+    (q.plan?'<button class="print-answer" data-do="print">Տպել պատասխանը</button>':'')+'</div><h2>'+q.title+'</h2>'+
+    writtenAnswer(q)+
     '<div class="answer-footer">'+markButton(q)+'<div class="actions"><button class="btn square" data-do="prev" aria-label="Նախորդ հարցը" '+(pos===0?'disabled':'')+'>←</button>'+
     '<button class="btn" data-do="next" '+(pos===items.length-1?'disabled':'')+'>Հաջորդ հարցը →</button></div></div>'+
-    (q.id<25?'<a class="source" href="../Գազադինամիկա_միջանկյալ_1.html#questions">Առաջին միջանկյալի գրավոր պատասխանները ↗</a>':
-      '<a class="source" href="../Ջերմադինամիկա_և_ջերմափոխանցում_ՀԱՅ.pdf#page='+lecturePages[q.id]+'">Դասագիրք · '+q.source+' ↗</a>');
+    sources(q);
   renderList();
   locateCurrent();
 }
@@ -187,8 +198,8 @@ function renderExam() {
     const q = ids.get(n);
     html += '<section class="exam-question"><h3><label for="draft-'+n+'">'+n+'․ '+q.title+'</label></h3>'+
       '<textarea rows="4" id="draft-'+n+'" data-draft="'+n+'" placeholder="Գրիր պատասխանդ…"></textarea>'+
-      (exam.checked?'<details class="sample"><summary>Համեմատել ուսումնական պատասխանի հետ</summary>'+
-        (q.lead?'<p>'+q.lead+'</p>':'')+(q.formula?'<div class="formula">'+q.formula+'</div>':'')+'<div class="answer">'+q.body+'</div></details>':'')+'</section>';
+      (exam.checked?'<details class="sample"><summary>Համեմատել գրավոր պատասխանի հետ</summary>'+
+        writtenAnswer(q)+'</details>':'')+'</section>';
   }
   html += '<div class="answer-footer">'+(exam.checked?
     '<button class="btn" data-do="edit-exam">Շարունակել գրելը</button><button class="btn" data-do="draw-exam">Փոխարինել նոր քննատոմսով →</button>':
@@ -244,6 +255,14 @@ document.addEventListener('click', e=>{
     return;
   }
   switch(el.dataset.do) {
+    case 'print': window.print();break;
+    case 'section': {
+      const section=el.closest('.plan').nextElementSibling.querySelectorAll('h3')[Number(el.dataset.i)];
+      section.tabIndex=-1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+      break;
+    }
     case 'clear': $('search').value='';renderList();$('search').focus();break;
     case 'mark': {
       const n=Number(el.dataset.number);
