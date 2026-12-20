@@ -182,6 +182,7 @@ def side_nav():
             out += ('</div>' if grp else '') + f'<div class="grp"><h4>{g}</h4>'; grp = g
         out += f'<a href="#{pid}" data-nav="{pid}">{lab}</a>'
     out += ('</div><div class="grp"><h4>Այլ էջեր</h4>'
+            '<a class="ext" href="dzernark.html">Ձեռնարկ և սահմանումներ</a>'
             '<a class="ext" href="tetr.html">✍ Տետրում գրելու</a><a class="ext" href="bacatrutyun.html">Բացատրություն</a></div>')
     return f'<nav class="side" aria-label="Բաժիններ">{out}</nav>'
 def pager(pid):

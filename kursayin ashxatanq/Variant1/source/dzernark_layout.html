@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Կուրսայինի ուղեցույց · Տարբերակ 1</title>
+<meta name="theme-color" content="#123e3c">
+<link rel="icon" href="../../assets/home/favicon.svg">
+<style>
+:root{--ink:#133434;--sea:#086955;--soft:#e5f1ea;--muted:#516866;--line:#ccdcd4;--warm:#9f4827;--paper:#fafbf7;--night:#123e3c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Sans Armenian","DejaVu Sans",Arial,sans-serif}a{color:var(--sea);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:none;border:0}a:hover,button:hover{text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e49743;outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,h4,p,figure,dl,dd,ol{margin:0}h1,h2,h3,h4{line-height:1.42;letter-spacing:-.025em;text-wrap:balance}p{max-width:79ch}h1{font-family:"Noto Serif Armenian",Georgia,serif;font-size:clamp(27px,3vw,40px);font-weight:600}h2{font-size:clamp(21px,2.2vw,29px);margin:36px 0 15px}h3{font-size:19px}.wrap{width:min(1290px,93%);margin:auto}header{background:var(--night);color:#fcfbf3}header a{color:#eff8f2;text-decoration:none}.row,header nav,.tabs,.links,.tools,.numbers,.pager,.routes{display:flex;align-items:center;gap:13px;flex-wrap:wrap}header nav{justify-content:space-between;padding:18px 0;font-size:14px}.brand{display:flex;gap:10px;align-items:center;font-weight:bold}.brand b{color:#efc477}.brand svg{width:27px}.tabs{gap:30px;margin-top:6px}.tabs a{font-weight:600;padding:8px 0 13px;border-bottom:4px solid transparent;color:#c7deda}.tabs a[aria-current]{border-color:#efc477;color:white}main{margin-top:30px!important;min-height:80vh}.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:clamp(28px,4vw,65px)}aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.over{color:var(--sea);font-size:13px;font-weight:700;letter-spacing:.025em}.nav a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;padding:10px;border-radius:8px}.nav a:hover{background:var(--soft)}.nav a[aria-current]{background:var(--night);color:white;font-weight:bold}.nav i{font:13px ui-monospace,Menlo,monospace;color:var(--muted)}.nav a[aria-current] i{color:#efc477}.nav-head{margin:0 0 10px 9px}.note{font-size:13px;color:var(--muted);line-height:1.65}.mini{display:none}aside details{margin:16px 0 0 9px}.links{font-size:14px;gap:7px 18px;margin-top:17px}.links a{font-weight:600}#lesson{min-width:0}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,44%);align-items:center;gap:26px;border-bottom:1px solid var(--line);padding-bottom:27px}.hero h1{margin:10px 0 14px;font-size:clamp(25px,2.3vw,35px)}figure{background:#fff;border:1px solid var(--line);overflow:hidden;border-radius:16px}figure svg{width:100%;display:block;background:linear-gradient(#e9efec77 1px,transparent 1px),linear-gradient(90deg,#e9efec77 1px,transparent 1px);background-size:22px 22px}figcaption{border-top:1px solid var(--line);padding:11px 17px;color:#23564d;font-size:14px;line-height:1.6;background:#eff6f1}.steps{list-style:none;counter-reset:s;padding:0}.steps li{position:relative;counter-increment:s;margin:0 0 22px;padding-left:49px}.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;border:1px solid #aac9be;border-radius:50%;width:32px;text-align:center;color:var(--sea);font-weight:700;line-height:32px}.steps p{margin:6px 0 10px}.formula{border-left:3px solid #42a78d;background:var(--soft);padding:11px 16px;font-weight:650;color:#134e44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.term{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-wrap:anywhere}.term dt{font-weight:bold;line-height:1.48}.sym{display:inline-block;border-radius:5px;background:#e4f1ea;color:#075840;padding:2px 9px;margin-right:8px;font:700 16px/1.5 "DejaVu Sans",Arial,sans-serif}.term dd{font-size:15px;line-height:1.67;margin:9px 0 0}.term dd:nth-of-type(2){color:var(--muted)}.term a{display:inline-block;font-size:13px;margin-top:3px}.term b{color:var(--sea)}.say{background:#f7f0dd;padding:22px 25px;border-radius:13px;margin:26px 0 14px}.say h3,.say .over{color:#824323;margin:0 0 8px}.ask{border-bottom:1px solid var(--line);padding:15px 0}.ask summary{font-weight:650}.ask p{margin-top:10px}.pager{justify-content:space-between;margin-top:27px}.pager a,.primary{display:inline-block;font-size:14px;font-weight:600;background:var(--sea);color:#fff;border-radius:8px;padding:10px 16px;text-decoration:none}.pager a:first-child:not(:last-child),.secondary{color:var(--sea);background:var(--soft)}footer{margin:40px auto 24px!important;border-top:1px solid var(--line);padding:19px 0}input,select,.tools button{background:#fff;border:1px solid #a7bdb3;padding:10px;border-radius:9px;max-width:100%;min-width:0}.tools{margin:21px 0 10px}.tools input{flex:1;min-width:min(280px,100%)}.spread{justify-content:space-between}#dictionary h2{font-size:21px;margin:30px 0 13px}#dictionary{max-width:1080px;margin:auto}.numbers{gap:6px;margin:11px 0 15px}.numbers button{border-radius:8px;padding:6px 13px;border:1px solid #a8c1b5;background:#fff;font-size:15px}.numbers [aria-pressed=true]{background:var(--night);color:white;border-color:var(--night)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 12px}.facts div{padding:13px 16px}.facts small{display:block;color:var(--muted)}.facts b{font-size:18px;font-variant-numeric:tabular-nums}.facts div:nth-child(even){background:#eef4f0}.air{max-width:1070px;margin:auto}.air .hero{margin-top:14px}.air p+p{margin-top:12px}.air .steps{margin:25px 0}.routes a{font-size:14px}.script{max-width:850px;margin:auto}.script p{font-size:18px;line-height:1.9;margin:8px 0 24px}.script h3{margin-top:21px;color:var(--sea)}.script .prompt{font-size:14px;font-weight:600;color:var(--warm);margin-bottom:6px}.sources{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}.sources a{font-size:14px}#print{padding:4px 0;color:white}.warning{border-left:4px solid #b85930;background:#fff0e5;padding:14px 20px;margin:22px 0}.warning b{color:#8b381a}
+@media(max-width:1100px){.layout{grid-template-columns:225px minmax(0,1fr);gap:24px}.hero{grid-template-columns:1fr 42%;gap:18px}.hero p{font-size:15px}.nav a{font-size:13px}}
+@media(max-width:940px){.layout{display:block}aside{display:none}.mini{display:flex;align-items:center;gap:9px;margin:0 0 20px}.mini select{width:100%}.tabs{gap:20px}.hero{grid-template-columns:1fr 43%}.wrap{width:92%}}
+@media(max-width:700px){body{font-size:15.5px}.hero,.grid{grid-template-columns:1fr}.hero{padding-bottom:16px}.hero figure{max-width:480px;justify-self:center;width:100%}header nav{font-size:13px;gap:10px;padding:13px 0 9px}header nav .row{gap:14px}#print{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr 1.24fr;gap:10px;align-items:stretch}.tabs a{font-size:13px;text-align:center;line-height:1.5;display:flex;align-items:center;justify-content:center;padding:8px 0 10px;overflow-wrap:anywhere}main{margin-top:18px!important}h2{margin-top:25px}.steps li{padding-left:0}.steps h3{padding:3px 0 6px 40px;font-size:17px}.steps li:before{width:28px;line-height:28px;top:0}.links{gap:6px 13px}.formula{font-size:15px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:10px}.facts b{font-size:16px}.facts small{font-size:12px}.numbers{gap:4px}.numbers button{flex:1;padding:6px 2px;min-width:27px}.term,.say{padding:16px}.tools input{flex:1 0 100%;width:100%}.tools select{flex:1 1 180px}.tools button{padding-inline:7px}.mini select,.tools select,.tools input{font-size:16px}.script p{font-size:16px}.pager a{max-width:100%}.routes{gap:8px 14px}}
+@media(max-width:385px){.tabs a{font-size:11.5px}.wrap{width:94%}header .brand{font-size:12px}.mini select{padding:8px 3px}.tools select{width:100%}h1{font-size:25px}}
+@media print{header,aside,footer,.mini,.pager,.tools,.numbers,.links,.routes,.term a,.noprint{display:none!important}.layout{display:block}.wrap{width:100%}body{font-size:11pt;background:white}figure,.term,.steps li,.say,.ask,.script p,.facts{break-inside:avoid}h1,h2,h3,.prompt{break-after:avoid}.grid{display:block}.term{margin:0 0 8px;padding:10px}.term dd{font-size:10pt}.script p{font-size:12pt}.hero{grid-template-columns:1fr 42%}a{color:inherit}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Կուրսայինի նյութեր"><a href="./" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 11 6 27 15 5 25Z" fill="none" stroke="#efc477" stroke-width="2.5"/><g stroke="white" fill="#123e3c" stroke-width="2"><circle cx="5" cy="25" r="3"/><circle cx="11" cy="6" r="3"/><circle cx="27" cy="15" r="3"/></g></svg>Կուրսային <b> / 01</b></a>
+<div class="row"><a href="inchu_video.html">Տեսադասեր</a><a href="hashvebacatragir.pdf?v=24">Հաշվեբացատրագիր ↗</a><button id="print">Տպել</button></div></nav>
+<div class="tabs" role="navigation" aria-label="Ուղեցույցի բաժիններ">
+<a id="tab-guide" href="#step-1">Ըստ ձեռնարկի</a>
+<a id="tab-dict" href="#terms">Սահմանումներ</a>
+<a id="tab-air" href="#aircraft">Ինքնաթիռում կիրառումը</a>
+</div></div></header>
+<main class="wrap">
+<section id="guide" class="layout">
+<aside><div class="over nav-head">ԱՌԱՋԱԴՐԱՆՔ 2 · ՏԱՐԲԵՐԱԿ 1</div><nav class="nav" aria-label="Բոլոր թեմաները" id="nav"></nav>
+<details class="note"><summary>Բաժինների համարակալումը</summary>01–12-ը այս ուղեցույցի թեմաներն են։ Մեթոդականի կետերը նշված են առանձին՝ ըստ կուրսայինում պահպանված հղումների։</details></aside>
+<article id="lesson"><div class="mini"><select aria-label="Ընտրել թեման" id="jump"></select></div><div id="lesson-body"></div></article>
+</section>
+<section id="dictionary" hidden>
+<div class="over">ՏԱՐԲԵՐԱԿ 1 · ԲՈԼՈՐ ԹԵՄԱՆԵՐԸ</div>
+<h1>Սահմանումներ և նշանակումներ</h1>
+<div class="tools"><input type="search" id="search" placeholder="Փնտրիր բառ, նշան կամ թիվ" aria-label="Որոնել սահմանում"><select id="filter" aria-label="Ընտրել թեման"></select><button id="clear">Մաքրել</button></div>
+<div id="count" role="status" class="note"></div>
+<div id="results"></div>
+</section>
+<section class="air" id="aircraft" hidden>
+<nav class="routes" aria-label="Բեռնախցիկի մասին"><a class="primary" href="#brief">▶ Կարճ պատասխան</a><a class="primary secondary" href="#speech">▶ Ամբողջ խոսքը</a><a href="#questions">Դասախոսի հարցերը ↓</a></nav>
+<div class="hero">
+<div><div class="over">ՆԵՐԱԾՈՒԹՅՈՒՆ ԵՎ ԵԶՐԱԿԱՑՈՒԹՅՈՒՆ</div>
+<h1>Ի՞նչ գործ է կատարում մեխանիզմը բեռնախցիկում։</h1>
+<p>Ա320 ընտանիքի ինքնաթիռների բեռնման համակարգի օրինակում գլանակները տեղաշարժում են հարթակը, իսկ սևեռիչները պահում են այն տեղում։ Քո վեցօղակ մեխանիզմում շարժիչը պտտում է լիսեռը, իսկ ելքում F սողնակն իջնում է 70 մմ ու վերադառնում։ Հաշվարկի նպատակն է այդ փոփոխական բեռնվածքի համար ընտրել թափանիվի իներցիան։</p>
+<div class="links"><a href="hashvebacatragir.pdf?v=24#page=3">Ներածություն · էջ 3</a><a href="hashvebacatragir.pdf?v=24#page=23">Եզրակացություն · էջ 23</a></div></div>
+<figure>
+<svg viewBox="0 0 500 310" role="img" aria-label="Բեռնախցիկի հատակի պայմանական տեսքը վերևից։ Գնդիկավոր հենարաններից բեռնահարթակն անցնում է գլանային ուղու վրա և ամրացվում։">
+<defs><pattern id="balls" x="32" y="89" width="23" height="24" patternUnits="userSpaceOnUse"><circle cx="11" cy="12" r="6" fill="#e2ebe7" stroke="#6a928c" stroke-width="2"/></pattern>
+<pattern id="rollers" width="27" height="52" patternUnits="userSpaceOnUse"><rect x="3" width="12" height="49" rx="5" fill="#c9dbd4" stroke="#63847f" stroke-width="2"/></pattern></defs>
+<g fill="#133434" font-size="17" font-weight="600"><text x="24" y="36">Դռան մոտ</text><text x="219" y="36">Գլանային ուղի</text></g>
+<path d="M20 249V63H425Q483 73 483 155T425 249H20" fill="#f5f8f6" stroke="#a6bcb4" stroke-width="2"/>
+<rect x="29" y="81" width="128" height="151" fill="url(#balls)"/>
+<g fill="url(#rollers)"><rect x="160" y="89" width="282" height="50"/><rect x="160" y="173" width="282" height="50"/></g>
+<g stroke="#167765" stroke-width="6"><path d="M162 80H430 M162 232H430"/></g>
+<rect x="290" y="92" width="134" height="127" rx="5" fill="#dfece5" stroke="#135c53" stroke-width="3"/><path d="M292 94L422 217M422 94L292 217" stroke="#96b9ac" stroke-width="2"/>
+<path d="M73 216V177Q73 155 97 155H263" fill="none" stroke="#bd542d" stroke-width="6" stroke-linecap="round"/><path d="M254 143L275 155 254 167Z" fill="#bd542d"/>
+<g fill="#bd542d"><rect x="278" y="140" width="11" height="33" rx="3"/><rect x="425" y="140" width="11" height="33" rx="3"/></g>
+<g font-weight="700" font-size="17" text-anchor="middle" fill="#19473e"><circle cx="65" cy="103" r="15" fill="#164c47"/><text x="65" y="109" fill="white">1</text><circle cx="211" cy="116" r="15" fill="#164c47"/><text x="211" y="122" fill="white">2</text><circle cx="358" cy="156" r="17" fill="#164c47"/><text x="358" y="162" fill="white">3</text><text x="100" y="284">Հենարաններ</text><text x="354" y="284">Բեռնահարթակ</text></g>
+</svg>
+<figcaption>Պայմանական տեսք վերևից։ Սլաքը ցույց է տալիս բեռնահարթակի ուղին։ F սողնակը տեսնում ես մեխանիզմի առանձին գծագրում։</figcaption></figure></div>
+<h2>Դռան մոտից մինչև ամրացված դիրք</h2>
+<ol class="steps">
+<li><h3>Շրջել ու հավասարեցնել</h3><p>Բեռնահարթակը բեռը կրող հարթ հիմքն է։ Դռան մոտ պետք է փոխել դրա շարժման ուղղությունը։ Գնդիկավոր հենարանները կարող են պտտվել տարբեր ուղղություններով, ուստի օգնում են հարթակը շրջել ու համընկեցնել ուղու հետ։</p></li>
+<li><h3>Տեղափոխել ու ուղղորդել</h3><p>Շարժաբեր գլանակները հարթակը տեղաշարժում են։ Կողային ուղղորդիչները սահմանափակում են շեղումը։ Դրանք տարբեր գործեր են։ Մեր սխեմայում էլ EF-ն է շարժում սողնակը, իսկ ուղղորդիչը սահմանում է նրա թույլատրելի ուղին։</p></li>
+<li><h3>Պահել ընտրված դիրքում</h3><p>Սևեռիչն ամրացնող տարր է, որը սահմանափակում է տեղ հասած բեռնահարթակի անցանկալի տեղաշարժը։ Հարթակը խցիկով երկար ճանապարհ է անցնում, իսկ որևէ տեղային հենակի բարձրանալը կամ հետ քաշվելը կարող է շատ կարճ շարժում պահանջել։</p></li>
+</ol>
+<p class="warning"><b>Պաշտպանության ժամանակ հիշիր։</b> 70 մմ-ը F սողնակի ընթացքն է։ Առաջադրանքը չի հաստատում, թե F-ն անպայման սևեռիչ է, դուռ է բացում կամ բարձրացնում է ամբողջ բեռնահարթակը։ Ներածության մեջ Ա320-ի սարքավորումներն ու փոխակրիչի կանգնակը բերված են որպես կիրառության օրինակներ։ Քո սխեման ավարտվում է F-ով։</p>
+<div class="grid">
+<div class="term"><h3>Ի՞նչն է բացատրում փոխակրիչի օրինակը։</h3><p>Պահեստային փոխակրիչի շարժական հենակը դուրս է գալիս ճանապարհի վրա կամ հետ է քաշվում։ Այդ օրինակը ցույց է տալիս, թե ինչպես կարող է փոքր ընթացքը կառավարել մեծ հարթակի տեղաշարժը։ Այն կիրառության համեմատություն է։</p><a href="hashvebacatragir.pdf?v=24#page=3">Ներածություն · էջ 3 ↗</a></div>
+<div class="term"><h3>Ի՞նչ կապ ունի այս ամենը թափանիվի հետ։</h3><p>Երկրորդ դիրքում շարժիչն ապահովում է մոտ 42 Ն·մ, իսկ արտաքին ուժերի բերված մոմենտը մոտ −223 Ն·մ է։ Այդ պահին շարժումը շարունակելու համար մեխանիզմն օգտագործում է կուտակած էներգիան։ Թափանիվը սահմանափակում է արագության տատանումը։</p><a href="hashvebacatragir.pdf?v=24#page=23">Եզրակացություն · էջ 23 ↗</a></div>
+</div>
+<div class="links"><a href="#step-1">Տեսնել մեխանիզմի օղակները →</a><a href="#step-6">Տեսնել F-ի դիմադրության կորը →</a></div>
+<section class="script" id="brief"><h2>Եթե հարցրին միայն կիրառության մասին</h2></section>
+<section class="script" id="speech"><h2>Ինչպես կներկայացնեմ կուրսայինս</h2><p class="note">Խոսքի յուրաքանչյուր մասից առաջ նշված է՝ որ էջը բացել կամ գծագրի որ մասը ցույց տալ։</p></section>
+<section class="script" id="questions"><h2>Ինչ կարող է հարցնել դասախոսը</h2>
+<details class="ask"><summary>Ի՞նչ է անում հենց ձեր մեխանիզմը։</summary><p>Պտտական շարժումը փոխակերպում է սողնակի ուղղաձիգ, կրկնվող շարժման։ Հաշվել եմ այդ շարժումն ապահովող չափերն ու դրա համար անհրաժեշտ շարժիչի մոմենտը և թափանիվի իներցիան։</p></details>
+<details class="ask"><summary>Եթե բեռնահարթակը գնում է հորիզոնական, ինչո՞ւ է F-ը շարժվում ուղղաձիգ։</summary><p>Դրանք տարբեր շարժումներ են։ Հարթակի տեղափոխումն ամբողջ համակարգի գործողությունն է։ Իմ սխեմայում տրված է միայն գործադիր օղակի ուղղաձիգ ընթացքը։ Կարճ շարժումով տեղային գործողության օրինակ է փոխակրիչի շարժական հենակը։</p></details>
+<details class="ask"><summary>Կարո՞ղ եք պնդել, որ հենց այս մեխանիզմն է տեղադրված Ա320-ում։</summary><p>Ոչ։ Ա320 ընտանիքի բեռնման համակարգը հաշվեբացատրագրում բերված է որպես օրինակ։ Առաջադրանքում ինքնաթիռի կոնկրետ մոդել ու F-ին ամրացված սարք նշված չեն։</p></details>
+<details class="ask"><summary>Եթե այդ սարքը նշված չէ, ինչպե՞ս կարողացաք հաշվարկել բեռը։</summary><p>Ինձ տրված է նրա ազդեցությունը՝ սողնակի տեղաշարժից կախված ուժը։ Օրինակ՝ երկրորդ դիրքում վերցրել եմ մոտ 46,4 մմ տեղաշարժին համապատասխանող 6860 Ն և հաշվել այդ ուժի հզորությունը տվյալ արագությամբ։</p></details>
+<details class="ask"><summary>7800 Ն-ից կարելի՞ է որոշել ինքնաթիռի տեղափոխած բեռի զանգվածը։</summary><p>Ոչ։ Դա սողնակի օգտակար դիմադրության առավելագույն արժեքն է։ Սխեման չի տալիս ամբողջ բեռի կշռի և այդ ուժի միջև կապը։</p></details>
+<details class="ask"><summary>Ի՞նչ նշանակություն ունի վերջի 6,1 թիվը բեռնախցիկի համար։</summary><p>Տրված ցիկլն ու թույլատրելի անհավասարաչափությունը ապահովելու համար մուտքային լիսեռին պետք է մոտ 6,1 կգ·մ² լրացուցիչ իներցիա։ Դրանով սահմանափակում եմ պտտման արագության տատանումը։ Անիվի զանգվածը որոշելու համար դեռ պետք են չափերն ու ձևը։</p></details>
+<div class="sources"><b>Հաշվեբացատրագրում նշված օրինակների աղբյուրները</b>
+<div class="links"><a href="https://safetyfirst.airbus.com/a320-family-cargo-containers-pallets-movement/">Էյրբաս · Բեռնման համակարգ ↗</a>
+<a href="https://www.dornerconveyors.com/wp-content/uploads/2025/10/Dorner_ERT_150_Man_1025a.pdf#page=27">Դորներ · Փոխակրիչի հենակներ ↗</a>
+<a href="hashvebacatragir.pdf?v=24#page=24">Գրականություն · էջ 24 ↗</a></div></div>
+</section></section>
+</main>
+<footer class="wrap row spread note"><a href="./">← Կուրսային աշխատանք</a><a href="inchu_video.html#defense">▶ Պաշտպանության տեսանյութը</a><a href="#terms">Գտնել սահմանումը ↑</a></footer>
+<script>
+'use strict';
+const model=@@GUIDE@@;
+const {chapters,pos}=model, el=id=>document.getElementById(id);
+const pad=i=>String(i).padStart(2,'0');
+const fmt=(v,n=1)=>Number(v).toFixed(n).replace('.',',').replace('-','−');
+const active=(node,on)=>on?node.setAttribute('aria-current','page'):node.removeAttribute('aria-current');
+const tag=(symbol,title,desc,usage,href='')=>`<dl class="term"><dt><span class="sym">${symbol}</span>${title}</dt><dd>${desc}</dd><dd><b>Կիրառումը</b> · ${usage}</dd>${href?'<dd><a href="'+href+'">Տեսնել հաշվարկը →</a></dd>':''}</dl>`;
+const blue='#245d9b',green='#096d5d',red='#b74926',dark='#173e40',grey='#76948f',purple='#755199';
+const line=(a,b,c=grey,w=2,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+const dot=(a,r=5,c=dark,fill='white')=>`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="2.5"/>`;
+const text=(x,y,label,c=dark,size=18,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-weight="600" font-size="${size}" text-anchor="${anchor}" stroke="white" stroke-width="3" paint-order="stroke">${label}</text>`;
+const path=(d,c=green,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-linejoin="round" stroke-width="${w}"/>`;
+const dashed=(a,b)=>line(a,b,grey,1.6,'5 5');
+function linkage(j,both){
+  const xy=([x,y])=>[161+x*1.16,32-y*1.16];
+  const A=xy(model.A),D=xy(model.D);
+  let s=dot(A,28,'#9cb6af','none')+line([136,233],[136,319],grey,4)+line([186,233],[186,319],grey,4);
+  for(const [x,y] of [A,D])s+=path(`M${x-13} ${y+16}l13 -16 13 16Z`,grey)+line([x-17,y+16],[x+17,y+16],grey);
+  function rods(q,ghost){
+    const p={A,D};
+    for(const k of ['B','C','E','F','S2'])p[k]=xy(q[k]);
+    if(!ghost)s+=`<polygon points="${p.C} ${p.D} ${p.E}" fill="#ede7f1" /><rect x="144" y="${p.F[1]-12}" width="34" height="24" fill="#f5cd8b" stroke="${dark}" stroke-width="2" rx="4"/>`;
+    for(const [k,c] of Object.entries({AB:red,BC:green,CD:purple,DE:purple,CE:purple,EF:blue})){
+      s+=ghost?dashed(p[k[0]],p[k[1]]):line(p[k[0]],p[k[1]],c,k==='CE'?3:6);
+    }
+    if(ghost){
+      s+=dot(p.F,5,blue)+text(225,p.F[1]+6,'F₀′',blue);
+      return;
+    }
+    const offsets={A:[0,38],D:[-20,-2],C:[4,-15],E:[-22,5],B:[p.B[0]<A[0]?-14:16,p.B[1]<A[1]+7?-12:18],F:[-46,8],S2:[0,27]};
+    for(const [k,[dx,dy]] of Object.entries(offsets)){
+      const [x,y]=p[k];
+      s+=dot(p[k],5,dark,k==='S2'?'#f4bc56':'#fff')+text(x+dx,y+dy,k==='S2'?'S₂':both&&k==='F'?'F₀':k);
+    }
+  }
+  if(both)rods(model.bottom,true);
+  rods(pos[j].pos,false);
+  for(const v of [model.bottom,pos[0].pos])s+=dashed([54,xy(v.F)[1]],[128,xy(v.F)[1]]);
+  s+=line([66,257],[66,303],red,2)+text(58,239,'70 մմ',red,17);
+  for(const y of [257,303])s+=line([60,y],[72,y],red,2);
+  return s+text(336,240,both?'Վերին և ստորին եզրեր':'Դիրք '+j,green,19)+
+    text(336,273,both?'AB* ≈ 24,05 մմ':'φ = '+45*j+'°',dark,19)+
+    text(336,304,both?'BC* ≈ 145,65 մմ':'Sꜰ ≈ '+fmt(pos[j].s,2)+' մմ',blue,18);
+}
+function vectors(acc){
+  const scale=acc?2.45:3.68, ox=acc?203:108, oy=acc?124:140;
+  const p={};
+  for(const [k,[x,y]] of Object.entries(acc?model.acc:model.vel))p[k]=[ox+x*scale,oy-y*scale];
+  const from=acc?'pi':'p';
+  let s='';
+  for(const [a,b,col] of [[from,'b',red],[from,'c',green],[from,'e',purple],[from,'f',blue],['b','c',green],['e','f',blue]]){
+    s+=line(p[a],p[b],col,3);
+  }
+  const offsets=acc?{pi:[-23,6],b:[-20,5],c:[-36,0],e:[18,7],f:[-16,-5],n2:[31,7],n4:[33,5],s2:[-24,4]}:
+    {p:[-22,1],b:[25,4],c:[9,-13],e:[23,5],f:[-18,7],s2:[31,3]};
+  if(acc)for(const [a,b] of [['b','n2'],['pi','n3'],['e','n4']])s+=line(p[a],p[b],red,5);
+  for(const [k,[dx,dy]] of Object.entries(offsets)){
+    const name=({s2:'s₂',pi:'π',n2:'n₂',n4:'n₄',c:acc?'c ≈ n₃':'c'})[k]||k;
+    s+=dot(p[k],k.startsWith('n')?3:4)+text(p[k][0]+dx,p[k][1]+dy,name,k===from?red:dark);
+  }
+  return s+text(375,32,'Դիրք 2',dark,18)+text(365,274,acc?'πf ≈ 37,2 մմ':'pf ≈ 39,5 մմ',blue,17)+
+    text(365,302,acc?'10,82 մ/վ² ↑':'0,732 մ/վ ↓',green,18);
+}
+function plot(k,j){
+  const q=pos[j],padded=68,X=i=>padded+i*46;
+  const [key,title,top,low,col]=({
+    6:['f','Դիմադրության ուժը, Ն',8500,0,red],
+    7:['moment','Բերված մոմենտը, Ն·մ',28,-250,red],
+    8:['work','Արտաքին ուժերի աշխատանքը, Ջ',40,-285,green],
+    9:['de','Էներգիայի փոփոխությունը, Ջ',55,-135,blue]
+  })[k];
+  const Y=v=>268-(v-low)*211/(top-low),a=Y(0);
+  let s=text(240,29,title,dark,18);
+  for(let i=0;i<=(k===6?7:8);i++){
+    const x=k===6?X(i*8/7):X(i);
+    s+=line([x,56],[x,268],'#d2dfda',1.3)+text(x,290,k===6?10*i:i,dark,16);
+  }
+  s+=line([padded,56],[padded,268])+line([padded,a],[446,a])+text(54,a+6,'0',grey,15,'end');
+  if(k===6){
+    const x=s=>X(s*8/70);
+    s+=path('M'+model.force.map(([u,v])=>[x(u),Y(v)]).join(' L'),col);
+    s+=line([x(58.8),Y(7800)],[67,Y(7800)],grey,1,'4 5')+text(61,Y(7800)+5,'7800',grey,14,'end');
+    s+=dashed([x(q.s),a],[x(q.s),Y(q.f)])+dot([x(q.s),Y(q.f)],6,col,'#f9cd80');
+    if(j>=5)s+=line([69,a],[435,a],blue,3)+dot([x(q.s),a],6,blue,'#f9cd80');
+    return s+text(250,315,'Տեղաշարժ, մմ',grey,15);
+  }
+  const mul=key==='work'?4.35:1,val=r=>r[key]*mul;
+  let d='M'+[X(0),Y(val(pos[0]))];
+  for(const segment of model.curves[key]){
+    d+=' C'+[0,2,4].map(h=>[X(segment[h]),Y(segment[h+1]*mul)]).join(' ');
+  }
+  const bound={7:-222.9,8:-263,9:-118.32}[k];
+  s+=dashed([66,Y(bound)],[436,Y(bound)])+text(62,Y(bound)+5,fmt(bound,k===8?0:1),grey,14,'end');
+  s+=path(d,col,3.5)+dashed([X(j),56],[X(j),268]);
+  pos.forEach((r,i)=>s+=dot([X(i),Y(val(r))],i===j?7:3.5,col,i===j?'#f9cd80':'white'));
+  return s+text(252,315,'Շուռտվիկի դիրքը',grey,15);
+}
+function inertia(j){
+  const X=v=>88+v*7750,Y=u=>272-u*28;
+  let s=text(240,27,'Բերված իներցիան, կգ·մ²',dark,18)+line([88,42],[88,272])+line([88,272],[427,272]);
+  let d='M'+[X(pos[0].ip),Y(0)];
+  for(const r of model.curves.ip)d+=' C'+[0,2,4].map(h=>[X(r[h+1]),Y(r[h])]).join(' ');
+  s+=path(d,purple);
+  pos.forEach((r,i)=>{
+    const x=X(r.ip),y=Y(i);
+    s+=text(66,y+6,i,dark,16)+line([88,y],[x,y],i===j?green:'#cdded7',i===j?3:1.8)+dot([x,y],i===j?7:4,purple,i===j?'#f9cd80':'white');
+  });
+  return s+text(252,309,'Դիրք '+j+' · '+fmt(pos[j].ip,5)+' կգ·մ²',purple,17);
+}
+function loop(j,final){
+  const xy=([x,y])=>[86+4.15*x,113-4.15*y];
+  let s=line([86,35],[86,305])+line([81,113],[462,113])+text(85,24,'ΔT',dark,19)+text(452,99,'Iբ');
+  let d='M'+xy(model.loop[0][0]);
+  for(const seg of model.loop)d+=' C'+seg.slice(1).map(xy).join(' ');
+  s+=path(d,blue,3);
+  if(final){
+    model.supports.forEach((r,i)=>{
+      let y=r.intercept_mm;
+      s+=line(xy([0,y]),xy([88,y+88*r.slope]),green,2.3)+dot(xy([0,y]),4,green)+
+        dot(xy([r.contact_x_mm,r.contact_y_mm]),6,red,'#f9cd80')+text(68,xy([0,y])[1]+6,i?'b':'a',red);
+    });
+    s+=line([42,94],[42,235],red,2)+line([36,94],[48,94],red)+line([36,235],[48,235],red)+
+       text(43,169,'ab',red,17)+text(338,313,'ab ≈ 33,91 մմ',green,18);
+  }else{
+    const v=xy([pos[j].x,pos[j].y]);
+    s+=dashed(v,[86,v[1]])+dashed(v,[v[0],113]);
+    const offsets=[[-10,24],[0,-13],[14,15],[0,24],[-5,24],[-15,6],[8,24],[14,-9]];
+    for(let i=0;i<8;i++){
+      const p=xy([pos[i].x,pos[i].y]);
+      s+=dot(p,j%8===i?7:4,blue,j%8===i?'#f9cd80':'white')+text(p[0]+offsets[i][0],p[1]+offsets[i][1],i||'0, 8',dark,16);
+    }
+    s+=text(315,309,'Դիրք '+j+' · ('+fmt(pos[j].x)+' մմ, '+fmt(pos[j].y)+' մմ)',green,16);
+  }
+  return s;
+}
+
+const sheets=['A3_1','A3_2','A4_graf','A3_4'];
+const chapterLink=i=>'#step-'+(i+1);
+const nameOf=i=>pad(i+1)+' · '+chapters[i].title;
+let current=0,j=2;
+function diagram(k,r){
+  if(k<=3)return linkage(k===2?0:r,k===2);
+  if(k<=5)return vectors(k===5);
+  if(k<=9)return plot(k,r);
+  if(k===10)return inertia(r);
+  return loop(r,k===12);
+}
+function caption(k,r){
+  const q=pos[r];
+  return [
+    'Կարմիր՝ AB, կանաչ՝ BC, մանուշակագույն՝ CDE, կապույտ՝ EF։ Դեղին կետը S₂-ն է։',
+    'Հոծ գծերով վերին դիրքն է։ Ընդհատվող գծերով պատկերված է ստորին դիրքը։',
+    'Փոխիր դիրքը ստորև և հետևիր՝ որտեղ է հայտնվում F-ը նույն 45° քայլից հետո։',
+    'Արագությունների պլան։ p-ից կարդում ենք բացարձակ արագությունները։ bc և ef հատվածները տալիս են հարաբերականները։',
+    'Արագացումների պլան։ n₃-ը գրեթե համընկնում է c-ին, իսկ n₄-ը մոտ է f-ին։',
+    'Կարմիրը իջնելու ժամանակ գործող ուժն է։ Վերադարձին այն զրո է։ Դիրք '+r+' · '+fmt(q.f,0)+' Ն։',
+    'Դիրք '+r+' · Mբ = '+fmt(q.moment)+' Ն·մ։ Առանցքից վերև մոմենտն օգնում է պտույտին, ներքև՝ խանգարում։',
+    'Դիրք '+r+' · Կուտակված աշխատանքը մոտ '+fmt(q.work*4.35)+' Ջ է։',
+    'Դիրք '+r+' · Սկզբնական վիճակի համեմատ էներգիան փոխվել է '+fmt(q.de,2)+' Ջ-ով։',
+    'Նկարը շրջված է, ինչպես չորրորդ թերթում։ Աջ ուղղությամբ չափում ենք իներցիան։',
+    'Հորիզոնականը՝ Iբ, ուղղաձիգը՝ ΔT։ Նշված են գծագրական կոորդինատները։',
+    'Կանաչ գծերը սահմանային շոշափողներն են, նարնջագույն կետերը՝ հպման տեղերը։ ab-ն չափում ենք ձախ առանցքի վրա։'
+  ][k-1];
+}
+function displayPosition(r){
+  const k=current+1, q=pos[r];
+  const figure=el('diagram');
+  figure.innerHTML=diagram(k,r);
+  el('caption').textContent=caption(k,r);
+  if(!el('measure'))return;
+  el('numbers').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===r)));
+  const facts=[
+    ['Շուռտվիկի անկյուն',r*45+'°'],['Տեղաշարժ',fmt(q.s,2)+' մմ'],
+    ['Արագություն',fmt(q.v.VF,3)+' մ/վ '+(q.v.VF?q.v.VFs:'')],
+    ['Դիմադրություն',fmt(q.f,0)+' Ն'],['Բերված մոմենտ',fmt(q.moment)+' Ն·մ'],
+    ['Բերված իներցիա',fmt(q.ip,5)+' կգ·մ²'],['Բեռի աշխատանք',fmt(q.work*4.35)+' Ջ'],
+    ['Շարժիչի աշխատանք',fmt(q.drive*4.35)+' Ջ'],['Փոփոխություն ΔT',fmt(q.de,2)+' Ջ']
+  ];
+  el('measure').innerHTML=facts.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+  el('readout').textContent=[
+    'Վերին եզրն է։ Սողնակը կանգ է առնում միայն մի պահ։ Շարժաթևի զանգվածի կենտրոնը շարունակում է շարժվել։',
+    'Իջնելն արդեն սկսվել է, բայց սողնակը դեռ չի հասել դիմադրության կորի բեռնված հատվածին։',
+    'Սողնակը շարժվում է ներքև, արագացումն ուղղված է վեր։ Այս հաշվարկային դիրքում դիմադրող մոմենտը մեծությամբ ամենամեծն է։',
+    'Ուժը 2-րդ դիրքի համեմատ աճել է, բայց սողնակն ավելի դանդաղ է շարժվում։ Էներգիան սկզբնականից մոտ 118 Ջ-ով պակաս է։',
+    'Դեռ ներքև է շարժվում։ Մինչև ստորին ծայրակետը պակասում է մոտ 0,14 մմ։',
+    'Վերադարձն արդեն սկսվել է։ Այստեղ օգտակար դիմադրություն չկա, բայց կան ծանրության ուժեր։',
+    'Վերադարձին սողնակն արագ է բարձրանում, իսկ S₂-ի արագությունը մոտ 1,020 մ/վ է։',
+    'Վերադարձի դիրք է։ Բերված իներցիան ամենամեծն է ընտրված դիրքերի մեջ, թեև օգտակար դիմադրություն չկա։',
+    'Մեխանիզմը վերադարձել է 0 դիրքին։ Երկու աշխատանքներն իրար հավասարակշռում են։ ΔT-ն զրո է։'
+  ][r];
+}
+function showChapter(i){
+  current=i;
+  const c=chapters[i],k=i+1,variable=![2,4,5,12].includes(k);
+  el('tab-guide').href=chapterLink(i);
+  el('jump').selectedIndex=i;
+  el('nav').querySelectorAll('a').forEach((a,z)=>active(a,z===i));
+  const summary=c.ref?'Մեթոդական · '+c.ref:'Թերթ '+c.sheet;
+  const before=i>0?`<a href="${chapterLink(i-1)}">← ${chapters[i-1].title}</a>`:'';
+  const after=i<chapters.length-1?`<a href="${chapterLink(i+1)}">${chapters[i+1].title} →</a>`:'<a href="#aircraft">Ինչպես ներկայացնել →</a>';
+  el('lesson-body').innerHTML=`
+    <div class="hero"><div><div class="over">ԹԵՄԱ ${pad(k)} / ${chapters.length}　·　${summary}</div>
+    <h1>${c.question}</h1><p>${c.intro}</p>
+    <div class="links"><a href="hashvebacatragir.pdf?v=24#page=${parseInt(c.report)}">Հաշվեբացատրագիր · էջ ${c.report}</a>
+    <a href="tetr.html#p${parseInt(c.page)}">Տետր · էջ ${c.page}</a>
+    <a href="chertej_${sheets[c.sheet-1]}.pdf">Թերթ ${c.sheet} ↗</a>
+    <a href="inchu_video.html#${c.film}">▶ Տեսադաս</a>
+    ${i===0?'<a href="#aircraft">Ինչպես ներկայացնել կիրառությունը →</a>':''}</div></div>
+    <figure><svg role="img" id="diagram" aria-label="${c.title}" viewBox="0 0 480 330"></svg><figcaption id="caption"></figcaption></figure></div>
+    ${variable?`<div class="numbers" id="numbers" role="group" aria-label="Ընտրիր դիրքը"><b>Դիրք</b>${pos.map((v,z)=>`<button data-j="${z}" aria-label="Դիրք ${z}">${z}</button>`).join('')}</div>
+    <p id="readout" aria-live="polite"></p>
+    <details class="ask"><summary>Այս դիրքի թվերը բոլոր թերթերում</summary><div class="facts" id="measure"></div><p class="note">Հաշվարկները գծագրական չափերի և կլորացված մասշտաբների հիման վրա են։</p></details>`:''}
+    <h2>Հաշվարկը քայլ առ քայլ</h2><ol class="steps">${c.steps.map(([name,body,result])=>`<li><h3>${name}</h3><p>${body}</p><div class="formula">${result}</div></li>`).join('')}</ol>
+    <div class="row spread"><h2>Սահմանումներ</h2><a href="#terms-${k}">Որոնել այս թեմայում ↗</a></div>
+    <div class="grid">${c.terms.map(t=>tag(...t)).join('')}</div>
+    <div class="say"><h3>Ինչպես կասեմ պաշտպանությանը</h3><p>${c.spoken}</p></div>
+    <details class="ask"><summary>${c.check}</summary><p>${c.answer}</p></details><div class="pager">${before}${after}</div>`;
+  displayPosition(j);
+}
+function normalize(s){
+  return s.normalize('NFKC').toLowerCase().replaceAll('φ','ϕ').replaceAll('ω','w').replaceAll('μ','m').replaceAll('ₚ','p').replaceAll('ꜰ','f').replace(/[\s_.,−·՝՞-]/gu,'');
+}
+function search(){
+  const word=normalize(el('search').value),filter=Number(el('filter').value);
+  let count=0;
+  el('results').innerHTML=chapters.map((c,i)=>{
+    if(filter&&filter!==i+1)return '';
+    const terms=c.terms.filter(t=>normalize(t.join(' ')).includes(word));
+    count+=terms.length;
+    if(!terms.length)return '';
+    return `<section><h2>${nameOf(i)}</h2><div class="grid">${terms.map(t=>tag(...t,chapterLink(i))).join('')}</div></section>`;
+  }).join('');
+  el('count').textContent=count?'Գտնվել է '+count+' սահմանում։':'Համընկնում չկա։ Փորձիր ավելի կարճ բառ կամ ընտրիր բոլոր թեմաները։';
+}
+for(const [i,c] of chapters.entries()){
+  el('nav').insertAdjacentHTML('beforeend',`<a href="${chapterLink(i)}"><i>${pad(i+1)}</i>${c.title}</a>`);
+  el('jump').add(new Option(nameOf(i),String(i+1)));
+  el('filter').add(new Option(c.title,String(i+1)));
+}
+el('filter').add(new Option('Բոլոր թեմաները','0'),0);
+el('filter').value='0';
+el('filter').onchange=search;
+el('search').oninput=search;
+el('clear').onclick=()=>{el('filter').value='0';el('search').value='';search();el('search').focus()};
+el('jump').onchange=()=>location.hash='step-'+el('jump').value;
+el('lesson-body').onclick=e=>{
+  const b=e.target.closest('[data-j]');
+  if(b){j=Number(b.dataset.j);displayPosition(j)}
+};
+const narrators=[];
+for(const [id,file,time] of [['brief','brief','0:37'],['speech','full','3:17']]){
+  const audio='video/cargo-'+file+'.mp3';
+  el(id).insertAdjacentHTML('beforeend',`<div class="say noprint"><div class="row spread"><b>Լսել · մոտ ${time}</b><a download href="${audio}">Ներբեռնել ձայնը ↓</a></div>
+  <audio controls preload="metadata" aria-label="${el(id).querySelector('h2').textContent}" src="${audio}" style="width:100%;display:block;margin:10px 0"></audio><div class="note">Հայերեն սինթեզված ձայն · <a href="https://huggingface.co/davit312/piper-TTS-Armenian">Գոռ</a></div></div>`+
+    model[id].map(([name,tip,words])=>`<h3>${name}</h3><div class="prompt">${tip}</div><p>${words}</p>`).join(''));
+  const audioNode=el(id).querySelector('audio');
+  narrators.push(audioNode);
+  audioNode.onplay=()=>narrators.filter(a=>a!==audioNode).forEach(a=>a.pause());
+}
+el('print').onclick=()=>window.print();
+function route(){
+  const hash=location.hash.slice(1);
+  const match=hash.match(/^terms(?:-(\d+))?$/);
+  const air=['aircraft','brief','speech','questions'].includes(hash);
+  const guide=!match&&!air;
+  el('guide').hidden=!guide;el('dictionary').hidden=!match;el('aircraft').hidden=!air;
+  active(el('tab-guide'),guide);active(el('tab-dict'),!!match);active(el('tab-air'),air);
+  if(!air)narrators.forEach(a=>a.pause());
+  if(guide){
+    const n=Number(hash.match(/^step-(\d+)$/)?.[1]);
+    showChapter(n>=1&&n<=chapters.length?n-1:0);
+  }
+  if(match){
+    el('filter').value=Number(match[1])<=chapters.length?match[1]:'0';
+    el('search').value='';search();
+  }
+  document.title=(guide?chapters[current].title:air?'Ինքնաթիռում կիրառումը':'Սահմանումներ')+' · Կուրսային աշխատանք';
+  if(air&&hash!=='aircraft')el(hash).scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

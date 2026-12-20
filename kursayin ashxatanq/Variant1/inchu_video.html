@@ -183,6 +183,8 @@
     </div>
   </section>
   <nav class="directories" aria-label="Հաշվարկների ուղեցույց">
+    <a href="dzernark.html">Ձեռնարկ և սահմանումներ ↗</a>
+    <a href="dzernark.html#aircraft">Ինքնաթիռում կիրառումը ↗</a>
     <a href="#guide">Գտնել ըստ թվի, նշանի կամ տետրի էջի</a>
     <a href="#trace">Հետևել հաշվարկին՝ ըստ դիրքի →</a>
   </nav>
@@ -435,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
     el('links').innerHTML=l.sheets.map(n=>'<a href="chertej_'+sheets[n-1]+'.pdf">Թերթ '+n+' ↗</a>').join('')+
       '<a href="gceri_video.html#t='+original[i]+'">Ինչպես գծել ↗</a>'+
-      (i===7?'<a href="hashvebacatragir.pdf">Հաշվեբացատրագիր ↗</a>':'<a href="#'+lessons[i+1].slug+'">'+(i===6?'Անցնել պաշտպանությանը':'Հաջորդ դասը')+' →</a>');
+      (i===7?'<a href="hashvebacatragir.pdf?v=24">Հաշվեբացատրագիր ↗</a>':'<a href="#'+lessons[i+1].slug+'">'+(i===6?'Անցնել պաշտպանությանը':'Հաջորդ դասը')+' →</a>');
     el('question').textContent=l.question;
     el('answer').textContent=l.answer;
     document.querySelector('.practice').open=false;
