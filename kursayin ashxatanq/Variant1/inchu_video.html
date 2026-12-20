@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f34">
+  <title>Ի՞նչն ինչի համար է · Կուրսայինի պաշտպանություն</title>
+  <link rel="icon" href="../../assets/home/favicon.svg">
+  <script src="video/why/lessons.js" defer></script>
+  <style>
+    :root{--ink:#153239;--muted:#536a68;--green:#126953;--line:#d6e0d8;--gold:#edbd67;--paper:#fffefa}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:#f4f6ef;font:15px/1.58 "Noto Sans Armenian",Arial,sans-serif}
+    a{color:var(--green);text-underline-offset:4px}
+    button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:hover,a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:3px;outline:3px solid #b4651d}
+    .wrap{width:min(1370px,93%);margin-inline:auto}
+    header{border-bottom:1px solid var(--line);background:var(--paper)}
+    header nav,.row,.intro,.resources,.player-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header nav{min-height:60px;font-size:13px;font-weight:600;padding-block:10px}
+    header a,.intro a,.topics a,.resources a{text-decoration:none}
+    .intro{margin:30px 0 24px}
+    h1,h2,h3,p{margin:0}
+    .intro p,.small{color:var(--muted);font-size:13px}
+    h1{font:600 clamp(27px,3vw,41px)/1.42 "Noto Serif Armenian",Georgia,serif;letter-spacing:-.03em;margin-top:3px}
+    .intro a{display:inline-flex;align-items:center;gap:12px;background:#123c3b;color:white;padding:12px 19px;border-radius:9px;font-size:14px;font-weight:600}
+    .intro a span{color:var(--gold)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,29%);align-items:start;gap:26px}
+    #watch{scroll-margin-top:12px;min-width:0}
+    .media{background:#102f34;overflow:hidden;border-radius:14px;box-shadow:0 5px 18px #123b3513}
+    video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+    .player-tools{background:var(--paper);border:1px solid var(--line);border-top:0;padding:12px 17px;font-size:13px;font-weight:600}
+    .player-tools a{text-decoration:none}.player-tools select{border:0;background:inherit;padding:2px 3px;color:var(--green)}
+    .topics,.info,details{background:var(--paper);border:1px solid var(--line);border-radius:13px}
+    .topics{padding:16px 10px;position:sticky;top:10px}
+    .topics .row{padding:0 9px 12px;font-size:13px;color:var(--muted)}
+    h2{font-size:19px;line-height:1.5}.topics h2{font-size:16px;color:var(--ink)}
+    .topics a{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;color:var(--ink);padding:12px 9px;border-radius:8px;font-size:13px;line-height:1.55;font-weight:550}
+    .topics a:hover{background:#f0f4ed}
+    .topics a[aria-current]{background:#e2efe7;color:#105742}
+    .num{display:grid;place-items:center;height:28px;width:28px;font:600 12px ui-monospace,monospace;color:#426056;background:#ebefe7;border-radius:7px}
+    [aria-current] .num{color:white;background:#146651}
+    .topics a:last-child{margin-top:9px;background:#f6edd9;color:#724515}
+    .topics a:last-child[aria-current]{background:#f6e2b7}
+    .topics a:last-child .num{background:#794e17;color:white}
+    time{font:500 12px ui-monospace,monospace;color:var(--muted)}
+    .info{margin:17px 0;padding:20px 23px}
+    .info .small{margin-bottom:5px;color:var(--green);font-weight:600}
+    .info p{margin-top:8px}
+    .resources{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);justify-content:start;gap:10px 20px;font-size:13px;font-weight:550}
+    .resources a:last-child{margin-left:auto}
+    details{margin:14px 0;padding:16px 21px}
+    summary{font-weight:650;cursor:pointer;font-size:15px}
+    .chapters{padding:0;list-style:none;margin-bottom:2px}
+    .chapters li{border-top:1px solid var(--line)}
+    .chapters button{display:flex;text-align:left;align-items:baseline;gap:13px;padding:10px 0;width:100%;font-size:14px}
+    .chapters button[aria-current]{color:var(--green);font-weight:700}
+    .chapters button[aria-current] time{color:var(--green);font-weight:700}
+    .chapters p{font-size:14px;color:#3d5252;margin:0 0 14px}
+    .practice summary{font-weight:600}.practice p{margin-top:10px}
+    #mobile-list{display:none}
+    footer{margin:30px auto;padding:17px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    @media(max-width:950px){
+      .layout{display:flex;flex-direction:column;gap:6px}.layout>*{width:100%}
+      .topics{position:static}.topics a{font-size:14px}
+      #mobile-list{display:block;width:100%;margin-bottom:10px;min-height:41px;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:13px;padding:7px}
+      .intro{margin:17px 0}.intro a{font-size:13px;padding:10px 15px}
+    }
+    @media(max-width:540px){
+      body{font-size:14px}.wrap{width:94%}header nav{min-height:48px;font-size:11px;gap:5px}
+      .intro p,.small,.resources,.player-tools{font-size:12px}.intro{gap:9px}
+      h2{font-size:17px}.info,details{padding:14px}.resources{gap:12px}.resources a:last-child{margin-left:0}
+      .player-tools{padding:9px 11px;gap:5px}.chapters button{gap:8px}
+    }
+  </style>
+</head>
+<body>
+<header><nav class="wrap"><a href="./">← Կուրսային աշխատանք</a><a href="gceri_video.html">Ինչպես գծել չորս թերթերը ↗</a></nav></header>
+<main class="wrap">
+  <section class="intro">
+    <div><p>ՄՄՏ · Առաջադրանք 2 · Տարբերակ 1</p><h1>Ի՞նչն ինչի համար է</h1></div>
+    <a href="#defense" id="defense-link"><span aria-hidden="true">▶</span> Պաշտպանության օրինակ <span id="length"></span></a>
+  </section>
+  <noscript><a href="video/why/defense.mp4">Դիտել կուրսայինի պաշտպանությունը</a></noscript>
+  <div class="layout">
+    <section id="watch" aria-labelledby="title">
+      <select id="mobile-list" aria-label="Ընտրել տեսանյութը"></select>
+      <div class="media">
+        <video controls playsinline preload="metadata" aria-labelledby="title"></video>
+        <div class="player-tools">
+          <label>Արագություն <select id="rate"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+          <a id="download" download>Ներբեռնել MP4 ↓</a>
+        </div>
+      </div>
+      <div class="info">
+        <div class="small" id="number"></div>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+        <div class="resources" id="links"></div>
+      </div>
+      <details open id="chapters"><summary>Անցնել տեսանյութի հատվածին</summary><ol class="chapters" id="steps"></ol></details>
+      <details class="practice"><summary id="question"></summary><p id="answer"></p></details>
+      <details id="text"><summary>Կարդալ ամբողջ խոսքը</summary><ol class="chapters" id="speech"></ol></details>
+    </section>
+    <aside class="topics"><div class="row"><h2>Տեսանյութեր</h2><span id="total"></span></div><nav id="playlist" aria-label="Տեսանյութերի ցանկ"></nav></aside>
+  </div>
+</main>
+<footer class="wrap">Հայերեն ենթագրեր և սինթեզված ձայն · <a href="https://huggingface.co/davit312/piper-TTS-Armenian">Piper / Գոռ</a> · <a href="handznum.html">Պաշտպանության ստուգաթերթ ↗</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = id => document.getElementById(id);
+  const player = document.querySelector('video');
+  const pad = n => String(n).padStart(2,'0');
+  const time = t => pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+  const runtime = t => time(Math.round(t));
+  const short = ['Մեխանիզմի օղակները','Արագությունների պլանը','Արագացումների պլանը','Ուժերն ու բերված մոմենտը','Աշխատանքն ու էներգիան','Բերված իներցիայի մոմենտը','Վերջին թերթն ու թափանիվը','Կուրսայինի պաշտպանությունը'];
+  const sheets = ['A3_1','A3_2','A4_graf','A3_4'];
+  const original = [0,399.405,1133.276,1439.711,1439.711,1908.445,2172.775,0];
+  el('total').textContent=runtime(lessons.reduce((t,l)=>t+l.duration,0));
+  el('length').textContent=runtime(lessons.at(-1).duration);
+  lessons.forEach((l,i)=>{
+    el('playlist').insertAdjacentHTML('beforeend','<a href="#'+l.slug+'"><span class="num">'+pad(i+1)+'</span><span>'+short[i]+'</span><time>'+runtime(l.duration)+'</time></a>');
+    el('mobile-list').add(new Option(pad(i+1)+' · '+short[i]+' · '+runtime(l.duration),l.slug));
+  });
+  let current = -1;
+  function select(i) {
+    if (i===current) return;
+    current=i;
+    const l=lessons[i], path='video/why/'+l.slug;
+    player.pause();
+    player.poster=path+'.jpg';
+    player.src=path+'.mp4';
+    player.defaultPlaybackRate=Number(el('rate').value);
+    player.playbackRate=player.defaultPlaybackRate;
+    el('mobile-list').value=l.slug;
+    el('download').href=path+'.mp4';
+    el('title').textContent=l.title;
+    document.title=l.title+' · ՄՄՏ';
+    el('number').textContent=(i===7?'Պաշտպանության օրինակ':'Տեսադաս '+(i+1)+' / 7')+' · '+runtime(l.duration);
+    el('description').textContent=i===7?'Առաջին դեմքով ներկայացնում եմ աշխատանքս՝ առաջադրանքից մինչև թափանիվի հաշվարկը։ Վերջում պատասխանում եմ հանձնաժողովի երկու հնարավոր հարցի։':l.question;
+    el('links').innerHTML=l.sheets.map(n=>'<a href="chertej_'+sheets[n-1]+'.pdf">Թերթ '+n+' ↗</a>').join('')+
+      '<a href="gceri_video.html#t='+original[i]+'">Ինչպես գծել ↗</a>'+
+      (i===7?'<a href="hashvebacatragir.pdf">Հաշվեբացատրագիր ↗</a>':'<a href="#'+lessons[i+1].slug+'">'+(i===6?'Անցնել պաշտպանությանը':'Հաջորդ դասը')+' →</a>');
+    el('question').textContent=i===7?l.question:'Ստուգիր պատասխանդ';
+    el('answer').textContent=l.answer;
+    document.querySelector('.practice').open=false;
+    el('text').open=false;
+    el('chapters').open=true;
+    for(const id of ['steps','speech']){
+      el(id).innerHTML=l.scenes.map(s=>'<li><button data-start="'+s.start+'"><time>'+time(s.start)+'</time><span>'+s.title+'</span></button>'+(id==='speech'?'<p>'+s.speech+'</p>':'')+'</li>').join('');
+    }
+    [...el('playlist').children].forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    highlight();
+  }
+  function highlight() {
+    const idx=lessons[current].scenes.findLastIndex(s=>s.start<=player.currentTime+.03);
+    for(const id of ['steps','speech']){
+      el(id).querySelectorAll('button').forEach((b,i)=>i===idx?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));
+    }
+  }
+  function route(){
+    const i=lessons.findIndex(l=>l.slug===location.hash.slice(1));
+    select(i<0?0:i);
+  }
+  function show(slug) {
+    if (location.hash!=='#'+slug) history.pushState(null,'','#'+slug);
+    route();
+    el('watch').scrollIntoView({block:'start'});
+    player.play().catch(()=>{});
+  }
+  player.addEventListener('timeupdate',highlight);
+  el('rate').onchange=()=>{player.playbackRate=Number(el('rate').value)};
+  el('mobile-list').onchange=e=>show(e.target.value);
+  document.addEventListener('click',e=>{
+    const item=e.target.closest('button[data-start]');
+    if(item){
+      player.currentTime=Number(item.dataset.start);
+      player.play().catch(()=>{});
+      el('watch').scrollIntoView({block:'start'});
+      return;
+    }
+    const link=e.target.closest('a[href^="#"]');
+    if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();show(link.hash.slice(1));}
+  });
+  window.addEventListener('hashchange',route);
+  route();
+});
+</script>
+</body>
+</html>
