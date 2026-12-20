@@ -91,7 +91,7 @@ function connectGuide(lessons,short,time,play) {
   const pageName=p=>String(p).replace('a','ա');
   const pageLabel=p=>'Էջ '+pageName(p);
   const pageLink=p=>'<a href="tetr.html#p'+p+'">'+pageLabel(p)+' ↗</a>';
-  const entries=lessons.map((l,i)=>l.scenes.map((s,k)=>({...s,i,k,page:s.page??positionPages[i][k]})));
+  const entries=lessons.map((l,i)=>l.scenes.map((s,k)=>({...s,i,k,page:s.page??positionPages[i][s.original??k]})));
   const all=entries.flat();
   const formula=s=>'<div class="formula">'+s.value+'</div>';
   const rows=s=>!s.rows?'':'<ol class="calcs">'+s.rows.map(([a,b,c])=>'<li><span>'+a+'</span><b>'+b+'</b><strong>'+c+'</strong></li>').join('')+'</ol>';
@@ -146,7 +146,7 @@ function connectGuide(lessons,short,time,play) {
     const current=(j===8||j===0)?'Եզրային դիրք։ Սողնակը մի պահ անշարժ է։':j<5?'Աշխատանքային ընթացք։ Սողնակն իջնում է։':'Հետադարձ ընթացք։ Սողնակը բարձրանում է։';
     const lines=[];
     function line(i,k,heading,calc,use) {
-      const s=entries[i][k];
+      const s=entries[i].find(step=>step.original===k)??entries[i][k];
       lines.push('<li><div class="row"><h4>'+heading+'</h4>'+pageLink(s.page)+'</div><p class="formula">'+calc+'</p><p>'+use+'</p>'+playButton(s,'▶ Դիտել համապատասխան բացատրությունը')+'</li>');
     }
     line(0,10,'Որտե՞ղ է սողնակը',j+' × 45° = '+j*45+'°  ·  Sꜰ ≈ '+n(q.travel)+' մմ',current+' Տեղաշարժը տանում եմ ուժի կորին։');

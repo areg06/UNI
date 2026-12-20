@@ -610,25 +610,36 @@ def plate(lesson,number,idx):
     while len(lines:=wrap(scene['idea'],size,582,True))>5:size-=1
     for i,s in enumerate(lines):label(d,x,277+i*48,s,size,INK,True,585,'lm')
     d.rounded_rectangle((949,528,1562,627),15,'#dbeae1')
-    if scene['view']=='worked':
+    if scene['view']=='worked' and 'visual' not in scene:
         page=str(scene['page']).replace('a','ա')
         label(d,1255,576,'Տետրի էջ '+page,32,TEAL,True,570)
-    else:label(d,1255,576,scene['value'],35,TEAL,True,570)
-    label(d,x,683,lesson['title'],24,DIM,False,580,'lm')
+    elif not scene.get('rows'):
+        label(d,1255,576,scene['value'],35,TEAL,True,570)
+    footer=scene['value'] if scene.get('rows') and 'visual' in scene else lesson['title']
+    label(d,x,683,footer,25,DIM,False,580,'lm')
     d.rectangle((0,750,W,H),fill=NAVY)
     return im
 
 
 def frame(base,scene,t,caption,progress):
     im=base.copy()
-    if scene['view']=='worked':
+    if scene['view']=='worked' and 'visual' not in scene:
         panel=worked_panel(scene,t)
     elif scene.get('sheet') and t<.23:
         panel=sheet_preview(*scene['sheet'])
+    elif 'visual' in scene:
+        from motion_panels import animated_panel
+        panel=animated_panel(scene,(t-.23)/.77 if scene.get('sheet') else t)
     else:
         panel=diagram(scene['view'],(t-.23)/.77 if scene.get('sheet') else t)
     im.paste(panel,(35,152))
     d=ImageDraw.Draw(im)
+    if scene.get('rows') and 'visual' in scene:
+        from motion_panels import cuts
+        idx=sum(t>=p for p in cuts(scene,3)[1:-1])
+        name,expression,result=scene['rows'][idx]
+        label(d,1255,553,f'{idx+1}/3    {name}',22,DIM,True,567)
+        label(d,1255,597,expression+'  →  '+result,30,TEAL,True,567)
     stroke(d,[(0,750),(progress*W,750)],GOLD,6)
     if caption:
         lines=caption.splitlines()

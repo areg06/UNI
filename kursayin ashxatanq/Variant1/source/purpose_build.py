@@ -13,7 +13,7 @@ import wave
 
 import calc as C
 import model as M
-from purpose_lessons import LESSONS
+from extended_lessons import LESSONS
 from purpose_draw import W,H,FPS,FOCUS,plate,frame
 from video_build import timestamp,synthesize,probe
 
@@ -25,7 +25,7 @@ def timeline(lesson, entries):
     steps=[]
     captions=[]
     for e in entries:
-        step={key:e[key] for key in ('view','title','speech','value','idea','rows','page') if key in e}
+        step={key:e[key] for key in ('view','title','speech','value','idea','rows','page','original') if key in e}
         steps.append(dict(step,start=cursor))
         for c in e['captions']:
             captions.append(dict(start=c['start']+cursor,end=c['end']+cursor,text=c['text']))
@@ -71,8 +71,8 @@ def encode(task):
     command=['ffmpeg','-nostdin','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24',
         '-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','pipe:0','-i',str(wav),'-i',str(meta),
         '-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2',
-        '-c:v','libx264','-preset','veryfast','-threads','3','-crf','23','-g',str(FPS*3),
-        '-pix_fmt','yuv420p','-af','volume=-1dB','-c:a','aac','-b:a','80k','-ar','44100',
+        '-c:v','libx264','-preset','veryfast','-threads','3','-crf','24','-g',str(FPS*3),
+        '-pix_fmt','yuv420p','-af','volume=-1dB','-c:a','aac','-b:a','72k','-ar','44100',
         '-metadata:s:a:0','language=hye','-movflags','+faststart',str(clip)]
     print('Սկիզբ',name,flush=True)
     with subprocess.Popen(command,stdin=subprocess.PIPE) as ff:
