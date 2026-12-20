@@ -65,6 +65,7 @@ def pose(j):
 def linkage(d,view,t):
     end=M.PHI_W/45
     j=8*t
+    if view=='distance':j=2*clamp(t*1.5)
     if view=='return':j=end+(8-end)*t
     if view=='positions':j=min(8,math.floor(9*t)+clamp((9*t%1)*2-.5))
     if view in ('scale','ends'):j=end*clamp((t-.22)*2)
@@ -106,6 +107,16 @@ def linkage(d,view,t):
         label(d,618,350,'AB ≈ 42,1 մմ',28,RED,True)
         label(d,618,406,'BC ≈ 254,9 մմ',28,TEAL,True)
         ribbon(d,'Գծագրի վրա՝ 40 մմ     •     Իրականում՝ 70 մմ' if view=='scale' else 'AC₀ = BC + AB       AC₀′ = BC − AB')
+    elif view=='distance':
+        a=pt(M.F0)[1]
+        guide(d,(94,a),(249,a),DIM,3)
+        guide(d,(94,y),(248,y),DIM,3)
+        arrow(d,(118,a),(118,y),RED,5)
+        label(d,131,a-36,'Սկիզբ',24,INK,True)
+        label(d,613,337,'Թերթ 1    •    դիրք 2',25,INK,True)
+        label(d,613,394,'F₀F₂ ≈ 26,54 մմ',29,TEAL,True)
+        label(d,613,447,f'φ = {n(j*45,0)}°',26,DIM,True)
+        ribbon(d,'Թղթի վրա՝ 26,54 մմ    →    Իրականում՝ մոտ 46,4 մմ')
     elif view=='normal':
         x,y=Q['B'];ax,ay=Q['A']
         arrow(d,(x,y),(x-(y-ay)*3,y+(x-ax)*3),BLUE)
@@ -208,6 +219,178 @@ def bars(d,view,t):
     ribbon(d,footer)
 
 
+def traced(d, values, pt, until, color):
+    """Use the sheet's shape-preserving interpolation between position marks."""
+    slopes=M._pchip_slopes(list(range(9)),values)
+    pts=[]
+    for j in range(8):
+        poly=FW._hermite(values[j],values[j+1],slopes[j],slopes[j+1])
+        pts.extend(pt(j+k/24,FW.polynomial(poly,k/24)) for k in range(24))
+    pts.append(pt(8,values[-1]))
+    i=round(24*until)
+    stroke(d,pts,GRID,4)
+    if i:stroke(d,pts[:i+1],color,6)
+    for k in range(0,i+1,24):dot(d,pts[k],6,color,PAPER)
+    dot(d,pts[i],9,color,GOLD)
+
+
+def two_moments(d,t):
+    x=lambda j:86+86*j
+    y=lambda v:184-1.06*v
+    label(d,42,42,'Մոմենտ, Ն·մ',27,INK,True,anchor='lm')
+    for j in range(9):
+        guide(d,(x(j),114),(x(j),435),GRID)
+        label(d,x(j),458,j,23,DIM,True)
+    arrow(d,(86,434),(86,90),INK,3)
+    arrow(d,(86,184),(819,184),INK,3)
+    label(d,53,184,'0',23,INK)
+    traced(d,[m['M'] for m in C.MP],lambda u,z:(x(u),y(z)),8*clamp(t*1.55+.15),RED)
+    line=y(C.M_M)
+    guide(d,(86,line),(x(8),line),TEAL,4)
+    stroke(d,[(86,line),(x(8*clamp(3*t-1.7)),line)],TEAL,6)
+    label(d,800,97,'Շարժիչի հաստատուն Mₘ',29,TEAL,True,anchor='rm')
+    label(d,800,306,'Բեռի փոփոխական Mₚ',29,RED,True,anchor='rm')
+    label(d,800,368,'Դիրք 2    •    −222,9 Ն·մ',25,RED,False,anchor='rm')
+    ribbon(d,'Ո՞ր բարձրության վրա դնեմ կանաչ ուղիղը։')
+
+
+def widths(d,t):
+    label(d,40,44,'Պայմանական օրինակ   •   M = 10 Ն·մ',29,INK,True,anchor='lm')
+    for k in range(2):
+        x=65+410*k
+        arrow(d,(x,352),(x+314,352),INK,3)
+        arrow(d,(x,352),(x,119),INK,3)
+        label(d,x+128,103,'Մեկ ռադիան' if k==0 else 'Երկու ռադիան',25,INK,True)
+        w=136*(k+1)
+        d.rectangle((x+2,181,x+w,349),PALE)
+        frac=clamp(2.45*t-.96*k)
+        d.rectangle((x+2,181,x+2+int((w-2)*frac),349),'#a4dacc')
+        stroke(d,[(x,181),(x+w,181)],TEAL,6)
+        if k: guide(d,(x+136,185),(x+136,350),TEAL)
+        label(d,x-28,180,'10',22,INK,True)
+        for j in range(k+1):
+            label(d,x+136*j+68,261,'10 Ջ',28,TEAL,True)
+            label(d,x+136*(j+1),382,j+1,24,INK,True)
+        label(d,x+136,441,f'10 × {k+1} = {10*(k+1)} Ջ',28,TEAL,True)
+    ribbon(d,'Նույն բարձրությունը, կրկնակի լայնությունը, կրկնակի աշխատանքը։')
+
+
+def running_sum(d,t):
+    x=lambda j:78+88*j
+    y=lambda h:111-2*h
+    z=lambda h:315-2.45*h
+    # Dwell on the first two intervals before sweeping through the full turn.
+    u=clamp(t*1.15)
+    pos=2*clamp(u/.54)+6*clamp((u-.59)/.41)
+    label(d,40,42,'Mₚ   •   յուրաքանչյուր քայլի բեռը',27,RED,True,anchor='lm')
+    for j in range(9):
+        guide(d,(x(j),92),(x(j),473),GRID)
+        label(d,x(j),81,j,21,DIM,True)
+    for h in [y(0),z(0)]:arrow(d,(x(0),h),(815,h),INK,3)
+    for j,h in enumerate(C.YMID):
+        if pos<=j:break
+        d.rectangle((x(j)+1,min(y(h),111),max(x(j)+1,x(min(pos,j+1))-1),max(y(h),111)),'#f6c4b4' if h<0 else '#a9d6bf')
+    traced(d,[m['Mmm'] for m in C.MP],lambda a,b:(x(a),y(b)),8,RED)
+    label(d,818,268,'Aᵣ   •   գումարը մինչև տվյալ դիրքը',26,PLUM,True,anchor='rm')
+    j=min(7,int(pos))
+    height=C.AR[j]+(pos-j)*(C.AR[j+1]-C.AR[j])
+    pts=[(x(i),z(C.AR[i])) for i in range(9)]
+    stroke(d,pts,GRID,4)
+    stroke(d,pts[:j+1]+[(x(pos),z(height))],PLUM,6)
+    for i in range(j+1):dot(d,pts[i],5,PLUM)
+    guide(d,(x(pos),111),(x(pos),z(height)),GOLD,3)
+    dot(d,(x(pos),z(height)),9,PLUM,GOLD)
+    d.rounded_rectangle((555,339,815,388),10,PAPER)
+    label(d,790,363,'Aᵣ ≈ '+n(height*C.MU_A,0)+' Ջ',30,PLUM,True,anchor='rm')
+    ribbon(d,'1-ին դիրք՝ +3 Ջ     →     2-րդ՝ −82 Ջ     →     8-րդ՝ −263 Ջ')
+
+
+def mirror(d,t):
+    label(d,43,42,'Վերջին դիրքը  •  մեկ լրիվ պտույտ',28,INK,True,anchor='lm')
+    x=lambda j:69+79*j
+    y=lambda h:272-2.9*h
+    arrow(d,(69,465),(69,73),INK,3)
+    arrow(d,(69,272),(814,272),INK,3)
+    label(d,46,293,'0',22,INK,True)
+    traced(d,C.AR,lambda a,b:(x(a),y(b)),8,RED)
+    label(d,474,379,'Բեռը խլում է 263 Ջ',26,RED,True)
+    label(d,740,448,'8′',27,RED,True)
+    label(d,744,248,'8',23,INK,True)
+    guide(d,(x(8),y(C.AR[8])),(x(8),y(C.AM[8])),DIM,3)
+    a=clamp((t-.19)*2.1)
+    end=(x(8),y(C.AR[8]*(1-2*a)))
+    arrow(d,(x(8)+86,273),(x(8)+86,y(C.AR[8])),RED,5)
+    if a>.5:arrow(d,(x(8)+86,271),(x(8)+86,end[1]),TEAL,5)
+    dot(d,end,11,TEAL,GOLD)
+    label(d,740,93,'8″',27,TEAL,True)
+    label(d,324,105,'Շարժիչը տալիս է 263 Ջ',26,TEAL,True)
+    b=clamp((t-.71)*4)
+    stroke(d,[(69,272),(x(8*b),y(b*C.AM[8]))],TEAL,6)
+    ribbon(d,'8′   →   8″     •     Սկզբի և վերջի կինետիկ էներգիան նույնն է։')
+
+
+def parallel(d,t):
+    # Both lines use the same millimetre scale. OP spans exactly 1/4 of a turn on paper.
+    p,o,start=(65,174),(213,174),(213,454)
+    w=592
+    dy=-C.AR[8]*w/160
+    height=dy*C.OP/160
+    def line_at(base,width,rise,frac,color):
+        end=base[0]+width*frac,base[1]-rise*frac
+        stroke(d,[base,end],color,7)
+        dot(d,end,8,color,GOLD)
+    label(d,42,43,'Վերևում գտնում ենք Mₘ-ը',28,TEAL,True,anchor='lm')
+    arrow(d,p,(830,174),INK,3)
+    arrow(d,(213,210),(213,79),INK,3)
+    label(d,53,147,'P',24,INK,True)
+    label(d,211,205,'O',24,INK,True)
+    label(d,127,207,'40 մմ',23,DIM)
+    label(d,797,86,'Mₘ = 15,1 × 2,79 ≈ 42,1 Ն·մ',27,TEAL,True,anchor='rm')
+    label(d,797,151,'15,1 մմ',22,TEAL,True,anchor='rm')
+    guide(d,p,(213,174-height),TEAL,3)
+    line_at(p,148,height,clamp(t*3-.85),TEAL)
+    stroke(d,[(213,174-height),(213+592*clamp(3*t-1.75),174-height)],TEAL,6)
+    arrow(d,start,(839,454),INK,3)
+    arrow(d,start,(213,253),INK,3)
+    guide(d,(805,454),(805,454-dy))
+    label(d,202,476,'0',20,INK,True)
+    label(d,814,208,'8″',24,BLUE,True)
+    label(d,417,265,'Aₘ  •  ներքևի ուղիղը',26,BLUE,True)
+    label(d,518,421,'160 մմ',24,DIM,True)
+    label(d,739,360,'60,5 մմ',23,BLUE,True)
+    line_at(start,w,dy,1,BLUE)
+    if .13<t<.62:
+        q=clamp((t-.13)/.49)
+        line_at((213-148*q,454-280*q),148,height,1,GOLD)
+    ribbon(d,'Նույն թեքությունը    •    60,5 / 160 = y / 40     →     y ≈ 15,1 մմ')
+
+
+def comparisons(d,view,t):
+    if view=='quotient':
+        title='Նույն մոմենտի երկու գնահատում'
+        rows=[('Պտույտի աշխատանքը','60,5 × 4,35','≈ 263 Ջ'),('Թվային ստուգում','263 / (2π)','≈ 41,9 Ն·մ'),('Թերթի մասշտաբով','15,1 × 2,79','≈ 42,1 Ն·մ')]
+        note='Փոքր տարբերությունը կլորացումից է։'
+    elif view=='trials':
+        title='Մեկ պտույտում անհրաժեշտ է մոտ 263 Ջ'
+        rows=[('30 Ն·մ','188 − 263','−75 Ջ'),('≈ 41,86 Ն·մ','263 − 263','≈ 0 Ջ'),('60 Ն·մ','377 − 263','+114 Ջ')]
+        note='Ձախից աջ՝ մոմենտ, աշխատանքների գումար, էներգիայի փոփոխություն։'
+    else:
+        title='Երկրորդից երրորդ դիրք  •  45°'
+        rows=[('Բեռի աշխատանքը','−31,0 × 4,35','≈ −135 Ջ'),('Շարժիչի տվածը','+7,6 × 4,35','≈ +33 Ջ'),('Էներգիայի փոփոխությունը','33 − 135','≈ −102 Ջ')]
+        note='Կուտակած էներգիայից ծախսվում է մոտ 102 Ջ։'
+    label(d,42,52,title,29,INK,True,790,'lm')
+    for i,(a,b,c) in enumerate(rows):
+        y=150+i*123
+        active=min(2,int(t*3.4))==i
+        col=TEAL if view=='quotient' or i==1 else (BLUE if view=='trials' and i==2 else RED)
+        fill=('#d9eee4' if col==TEAL else '#e4edf8' if col==BLUE else '#f8e0d8') if active else '#eff3f1'
+        d.rounded_rectangle((30,y-46,840,y+46),12,fill)
+        label(d,50,y,a,27,INK,True,322,'lm')
+        label(d,497,y,b,26,DIM,False,217)
+        label(d,820,y,c,29,col,True,203,'rm')
+    ribbon(d,note)
+
+
 def chart(d,view,t):
     data={
         'torque':('Բերված մոմենտը  •  Ն·մ',[(RED,[a['M'] for a in C.MP])],-245,30),
@@ -252,8 +435,9 @@ def chart(d,view,t):
         label(d,248,397,'Բեռ՝ −263 Ջ',25,RED,True)
     else:
         label(d,465,374,'−222,9 Ն·մ',28,RED,True)
+        if view=='torque':label(d,617,214,'4-րդ՝ −8,5 Ն·մ',25,RED,True)
     ribbon(d,{'torque':'Դիրքեր 0–8     •     մեկ քայլը՝ 45°','area':'Գունավոր մակերեսները մոտարկում են աշխատանքը։',
-              'work':'Մեկ ամբողջ պտույտից հետո՝ +263 − 263 = 0 Ջ','balance':'5 → 6    •    −87 Ջ-ից մինչև մոտ −56 Ջ','ip':'5-րդ՝ 0,00726      •      7-րդ՝ 0,04066'}[view])
+              'work':'Մեկ ամբողջ պտույտից հետո՝ +263 − 263 = 0 Ջ','balance':'1 → 3    •    +35,7 Ջ-ից մինչև −118,3 Ջ    •    անկումը՝ 154 Ջ','ip':'5-րդ՝ 0,00726      •      7-րդ՝ 0,04066'}[view])
 
 
 def force(d,t):
@@ -270,7 +454,7 @@ def force(d,t):
     guide(d,(px,414),(px,py),RED,4);guide(d,(px,py),(115,py),RED,4)
     dot(d,(px,py),10,RED,GOLD)
     label(d,170,110,'Fդ, Ն',25,INK,True)
-    label(d,48,167,'6860',23,RED,True)
+    if t>.61:label(d,48,167,'6860',23,RED,True)
     label(d,113,451,'0',24,DIM)
     label(d,770,451,'70 մմ',24,DIM)
     if t>.61:label(d,px,451,'46,4 մմ',26,RED,True)
@@ -373,11 +557,37 @@ def grid():
     return im
 
 
+def worked_panel(scene,t):
+    panel=grid().copy()
+    d=ImageDraw.Draw(panel)
+    page=str(scene['page']).replace('a','ա')
+    label(d,36,50,'Տետր    /    էջ '+page,29,INK,True,anchor='lm')
+    label(d,828,50,'ՀԱՇՎԱՐԿԸ',22,TEAL,True,anchor='rm')
+    for i,(text,expr,number) in enumerate(scene['rows']):
+        y=136+129*i
+        active=min(2,int(t*3.2))==i
+        fg=TEAL if active else DIM
+        d.rounded_rectangle((28,y-45,842,y+59),14,('#dcefe6' if active else '#f0f4f1'))
+        dot(d,(70,y+6),22,fg,fg)
+        label(d,70,y+6,i+1,22,PAPER,True)
+        label(d,111,y-15,text,22,fg,True,455,'lm')
+        label(d,111,y+29,expr,29,INK,True,433,'lm')
+        label(d,817,y+9,number,30,TEAL if active else INK,True,259,'rm')
+    ribbon(d,scene['value'])
+    return panel
+
+
 def diagram(view,t):
     im=grid().copy();d=ImageDraw.Draw(im)
     if view in ('vb','vc','vf','center','parts','accplan'):vectors(d,view,t)
     elif view in ('terms','compare','three'):bars(d,view,t)
     elif view in ('work','torque','area','balance','ip'):chart(d,view,t)
+    elif view=='two_moments':two_moments(d,t)
+    elif view=='widths':widths(d,t)
+    elif view=='running_sum':running_sum(d,t)
+    elif view=='mirror':mirror(d,t)
+    elif view=='parallel':parallel(d,t)
+    elif view in ('quotient','trials','deficit'):comparisons(d,view,t)
     elif view=='force':force(d,t)
     elif view=='pole':pole(d,t)
     elif view in ('pair','loop','supports','intercepts'):loop(d,view,t)
@@ -395,12 +605,15 @@ def plate(lesson,number,idx):
     label(d,43,84,scene['title'],42,PAPER,True,1510,'lm')
     d.rounded_rectangle((29,146,910,728),20,PAPER,GRID,2)
     x=961
-    label(d,x,204,'ԻՄ ՀԻՄՆԱՎՈՐՈՒՄԸ' if number==8 else 'Ի՞ՆՉ Է ՑՈՒՅՑ ՏԱԼԻՍ ԳԾԱԳԻՐԸ',23,TEAL,True,anchor='lm')
+    label(d,x,204,'ԻՄ ՀԻՄՆԱՎՈՐՈՒՄԸ' if number==8 else 'ԻՆՉՈ՞Ւ Է ՍԱ ՊԵՏՔ',23,TEAL,True,anchor='lm')
     size=35
     while len(lines:=wrap(scene['idea'],size,582,True))>5:size-=1
     for i,s in enumerate(lines):label(d,x,277+i*48,s,size,INK,True,585,'lm')
     d.rounded_rectangle((949,528,1562,627),15,'#dbeae1')
-    label(d,1255,576,scene['value'],35,TEAL,True,570)
+    if scene['view']=='worked':
+        page=str(scene['page']).replace('a','ա')
+        label(d,1255,576,'Տետրի էջ '+page,32,TEAL,True,570)
+    else:label(d,1255,576,scene['value'],35,TEAL,True,570)
     label(d,x,683,lesson['title'],24,DIM,False,580,'lm')
     d.rectangle((0,750,W,H),fill=NAVY)
     return im
@@ -408,7 +621,9 @@ def plate(lesson,number,idx):
 
 def frame(base,scene,t,caption,progress):
     im=base.copy()
-    if scene.get('sheet') and t<.23:
+    if scene['view']=='worked':
+        panel=worked_panel(scene,t)
+    elif scene.get('sheet') and t<.23:
         panel=sheet_preview(*scene['sheet'])
     else:
         panel=diagram(scene['view'],(t-.23)/.77 if scene.get('sheet') else t)
@@ -427,9 +642,9 @@ def frame(base,scene,t,caption,progress):
 SHEETS = {1:'A3_1',2:'A3_2',3:'A4_graf',4:'A3_4'}
 FOCUS = {
     'links':(1,(.07,.05,.84,.90)), 'ends':(1,(.17,.68,.31,.92)),
-    'positions':(1,(.65,.23,.84,.49)), 'vc':(2,(.50,.09,.72,.47)),
+    'force':(1,(.30,.69,.49,.93)), 'vf':(2,(.50,.09,.72,.47)),
     'brake':(1,(.59,.48,.80,.91)), 'terms':(1,(.30,.69,.49,.93)),
-    'area':(3,(.035,.075,.975,.45)), 'work':(3,(.21,.46,.985,.91)),
+    'parallel':(3,(.035,.06,.97,.19)), 'area':(3,(.035,.075,.975,.45)), 'work':(3,(.21,.46,.985,.91)),
     'balance':(3,(.215,.615,.986,.81)), 'three':(4,(.61,.045,.91,.637)),
     'loop':(4,(.615,.64,.934,.82)), 'intercepts':(4,(.62,.64,.719,.82))
 }

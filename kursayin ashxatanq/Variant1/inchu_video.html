@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#102f34">
   <title>Ի՞նչն ինչի համար է · Կուրսայինի պաշտպանություն</title>
   <link rel="icon" href="../../assets/home/favicon.svg">
-  <script src="video/why/lessons.js" defer></script>
+  <script src="video/why/lessons.js?v=3" defer></script>
+  <script src="inchu_guide.js?v=3" defer></script>
   <style>
     :root{--ink:#153239;--muted:#536a68;--green:#126953;--line:#d6e0d8;--gold:#edbd67;--paper:#fffefa}
     *{box-sizing:border-box}
@@ -71,6 +72,104 @@
       h2{font-size:17px}.info,details{padding:14px}.resources{gap:12px}.resources a:last-child{margin-left:0}
       .player-tools{padding:9px 11px;gap:5px}.chapters button{gap:8px}
     }
+    .actions,.choices,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+    .intro a.try{background:#e1eee6;color:#13584d;box-shadow:inset 0 0 0 1px #c1d8cb}
+    .chain{display:grid;gap:5px;margin:13px 0}
+    .chain:empty{display:none}
+    .chain button{display:grid;grid-template-columns:136px 1fr 53px;gap:12px;align-items:center;text-align:left;padding:10px 12px;font-size:13px;line-height:1.5;background:#f2f5f1;border-radius:8px}
+    .chain button:hover,.chain button:focus-visible{background:#e8f1ee;text-decoration:none;box-shadow:inset 0 0 0 1px var(--green)}
+    .chain b{font-size:15px;color:#a54235}.chain button:nth-child(n+3) b{color:var(--green)}
+    .chain time{text-align:right;color:var(--green)}
+    @media(max-width:730px){
+      .chain button{grid-template-columns:1fr auto;gap:4px}
+      .chain button span{grid-row:2;grid-column:1/-1}
+    }
+    .reason{border-inline-start:3px solid #dba741;padding-inline-start:13px;font-size:14px}
+    .reason strong{color:#855319}
+    #experiment{margin-top:14px;scroll-margin:14px;padding:20px 22px;border:1px solid var(--line);background:var(--paper);border-radius:13px;--red:#aa4132;--teal:#057363;--blue:#295c9e}
+    .lab-head p,.explain{margin-top:6px;color:#425e5d;font-size:14px}
+    .lab-head h2{font-size:21px}
+    .controls{margin:16px 0;padding:14px 17px;background:#eff5ef;border-radius:10px}
+    .controls label,.lab-title{font-size:14px;font-weight:650}
+    #torque-value{color:var(--teal);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+    #torque{display:block;width:100%;height:26px;cursor:pointer;accent-color:var(--teal);margin:6px 0}
+    .choices button,.periods button{padding:7px 12px;background:var(--paper);border:1px solid #c3d5cb;border-radius:7px;font-size:13px;font-weight:600;color:var(--green)}
+    .choices button[aria-pressed=true],.periods button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+    .legend{font-size:13px;font-weight:600;column-gap:16px}
+    .legend span:before{content:"";display:inline-block;vertical-align:middle;margin:0 6px 3px 0;width:17px;border-top:3px solid currentColor}
+    .legend span:nth-child(1){color:var(--red)}.legend span:nth-child(2){color:var(--teal)}.legend span:nth-child(3){color:var(--blue)}
+    .plots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+    .plots figure{margin:0;border:1px solid #dae3dc;border-radius:9px;overflow:hidden;background:#fcfcf9}
+    .plots figcaption{font-weight:650;font-size:14px;padding:9px 12px 0}
+    .plots svg{display:block;width:100%;height:auto;touch-action:pan-y}
+    .plots text{font:13px Arial,sans-serif;fill:#496467}
+    .plots .marker{font-weight:bold;fill:#83490d}
+    .result{border-radius:8px;background:#e3f1e9;padding:12px 15px;color:#185044;font-size:14px}
+    .result[data-state=low]{color:#86382b;background:#fbeddf}
+    .result[data-state=high]{color:#194c7f;background:#e8f1fc}
+    .result strong,#interval-result strong{display:block;font-variant-numeric:tabular-nums;font-size:17px;margin-bottom:3px}
+    .lab-title{margin:17px 0 8px}
+    .periods{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+    .periods button{padding:9px 2px}
+    #interval-result{font-size:14px;margin-top:12px}
+    #interval-result strong{color:#294d7a}
+    #experiment details{padding:12px 0 0;border:0;border-radius:0;border-top:1px solid var(--line);margin-bottom:0}
+    #experiment summary{font-size:14px;color:var(--green)}
+    .return-to-video{font-weight:600;margin-top:14px;font-size:13px;display:inline-block}
+    @media(max-width:720px){
+      .plots{grid-template-columns:1fr}
+      .plots svg{max-height:235px}
+      .periods{grid-template-columns:repeat(4,1fr)}
+      #experiment{padding:14px}
+      .lab-head h2{font-size:18px}
+      .controls{padding:10px 12px}
+      .intro .actions a{font-size:12px;padding:10px;gap:6px}
+      .actions{gap:6px}
+      .choices{gap:5px}
+      .choices button{font-size:12px;padding:7px 8px}
+      .result strong,#interval-result strong{font-size:15px}
+      .legend{font-size:12px;column-gap:10px}
+    }
+    .directories{display:flex;gap:12px 30px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:-6px 0 17px}
+    .directory,.guide{font-size:14px;line-height:1.68;scroll-margin-top:15px}
+    .directory{margin-bottom:20px}
+    .directory:not([open]){display:none}
+    .guide summary,.directory summary{color:var(--green)}
+    #current-time{color:var(--muted);font-weight:500;font-size:13px}
+    .guide h4,.directory h4{font-size:15px;margin:10px 0 3px}
+    .guide .row,.directory .row{margin:14px 0 5px;gap:4px 16px}
+    .guide .row strong{font-size:16px;max-width:88%}
+    .guide .row a,.directory .row a{white-space:nowrap}
+    .formula{border-radius:7px;padding:9px 12px;margin:8px 0;background:#eaf2ee;color:#105846;overflow-wrap:anywhere;font-weight:650}
+    .guide .destination,.directory .destination{background:#f8f0dc;padding:9px 13px;border-radius:7px;margin-top:12px;color:#634819}
+    .mini-nav button,#reset-find,#path-rows button{font-size:13px;font-weight:600;color:var(--green);padding:6px 0}
+    .filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:15px 0}
+    .filter input,.filter select{display:block;min-width:0;width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid #bfcfc7;background:white;border-radius:7px;color:var(--ink)}
+    #hits{max-height:46vh;overflow:auto;margin-top:8px}
+    .hit{border-top:1px solid var(--line)}
+    .hit button{text-align:left;width:100%;display:block;padding:10px 5px}
+    .hit b,.hit small,.hit span{display:block}
+    .hit span{font-size:13px;color:var(--green)}
+    .hit small{color:var(--muted);font-size:12px}
+    #match-count{margin-top:14px}
+    #positions{grid-template-columns:repeat(9,minmax(0,1fr));margin:16px 0}
+    #path-rows,.calcs{padding:0;margin:11px 0;list-style:none}
+    #path-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;counter-reset:item}
+    #path-rows li{break-inside:avoid;border-top:1px solid var(--line);padding:4px 0 10px;counter-increment:item}
+    #path-rows h4:before{content:counter(item) ". ";color:var(--green)}
+    #path-rows h4,#path-rows .row{margin:2px 0}
+    .calcs li{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+    .calcs strong{color:var(--green);text-align:right}
+    @media(max-width:850px){
+      #path-rows{grid-template-columns:minmax(0,1fr)}
+      .directories{font-size:13px;gap:6px 15px}
+      .filter{display:flex;flex-wrap:wrap}
+      .filter input,.filter select{font-size:16px}
+      #positions{gap:3px}
+      .guide .row strong{max-width:100%}
+      .calcs li{grid-template-columns:auto 1fr}
+      .calcs span{grid-column:1/-1;color:var(--muted)}
+    }
   </style>
 </head>
 <body>
@@ -78,8 +177,34 @@
 <main class="wrap">
   <section class="intro">
     <div><p>ՄՄՏ · Առաջադրանք 2 · Տարբերակ 1</p><h1>Ի՞նչն ինչի համար է</h1></div>
-    <a href="#defense" id="defense-link"><span aria-hidden="true">▶</span> Պաշտպանության օրինակ <span id="length"></span></a>
+    <div class="actions">
+      <a class="try" href="#experiment">M → A → M · Փորձիր</a>
+      <a href="#defense" id="defense-link"><span aria-hidden="true">▶</span> Պաշտպանության օրինակ <span id="length"></span></a>
+    </div>
   </section>
+  <nav class="directories" aria-label="Հաշվարկների ուղեցույց">
+    <a href="#guide">Գտնել ըստ թվի, նշանի կամ տետրի էջի</a>
+    <a href="#trace">Հետևել հաշվարկին՝ ըստ դիրքի →</a>
+  </nav>
+  <details class="directory" id="lookup">
+    <summary>Որտե՞ղ է օգտագործվում այս մեծությունը</summary>
+    <div class="filter">
+      <input id="query" aria-label="Որոնել բոլոր տեսանյութերում" placeholder="Օրինակ՝ 39,5, իներցիա, ω₂" type="search">
+      <select id="book-page" aria-label="Տետրի էջը"><option value="">Բոլոր էջերը՝ 10–26</option></select>
+      <button id="reset-find" type="button">Մաքրել</button>
+    </div>
+    <div id="book-info"></div>
+    <p class="small" id="match-count" role="status"></p>
+    <div id="hits"></div>
+  </details>
+  <details class="directory" id="trace">
+    <summary>Ինչպես է մեկ դիրքի արդյունքը հասնում հաջորդ թերթին</summary>
+    <p class="explain">Ընտրիր դիրքը։ Կտեսնես՝ որ թիվը որ բանաձևի մեջ է մտնում և ինչ է տալիս։ Տեսանյութերի օրինակները հիմնականում 2-րդ դիրքով են։ Ստորև թվերը փոխվում են ըստ քո ընտրության։</p>
+    <div role="group" aria-label="Ընտրիր կռունկի դիրքը" id="positions" class="periods"></div>
+    <h3 id="path-title"></h3>
+    <ol id="path-rows"></ol>
+    <a href="#mechanism">Դիտել առաջին տեսադասը ↑</a>
+  </details>
   <noscript><a href="video/why/defense.mp4">Դիտել կուրսայինի պաշտպանությունը</a></noscript>
   <div class="layout">
     <section id="watch" aria-labelledby="title">
@@ -95,8 +220,54 @@
         <div class="small" id="number"></div>
         <h2 id="title"></h2>
         <p id="description"></p>
+        <div class="chain" id="chain"></div>
+        <p class="reason"><strong id="reason-title"></strong> <span id="missing"></span></p>
         <div class="resources" id="links"></div>
       </div>
+      <details id="meaning" class="guide" open>
+        <summary>Այս քայլի բացատրությունը · <span id="current-time"></span></summary>
+        <div id="current-explanation"></div>
+      </details>
+      <section id="experiment" aria-labelledby="lab-title" hidden>
+        <div class="lab-head">
+          <div class="small">Փորձարկում · Թերթ 3</div>
+          <h2 id="lab-title">Ի՞նչ կլինի, եթե փոխեմ շարժիչի մոմենտը</h2>
+          <p>Ընտրիր 30 Ն·մ, հետո՝ 60 Ն·մ։ Հետևիր կանաչ գծին։ Որքան բարձր է այն առաջին գրաֆիկում, այնքան կտրուկ է աճում աշխատանքը երկրորդում։</p>
+        </div>
+        <div class="controls">
+          <div class="row">
+            <label for="torque">Շարժիչի հաստատուն Mₘ</label>
+            <output for="torque" id="torque-value"></output>
+          </div>
+          <input type="range" id="torque" min="0" max="70" step="0.01" value="30">
+          <div class="choices">
+            <button type="button" data-m="30">30 Ն·մ</button>
+            <button type="button" data-m="balance">Հավասարակշռել</button>
+            <button type="button" data-m="60">60 Ն·մ</button>
+          </div>
+        </div>
+        <div class="legend"><span>Բեռ</span><span>Շարժիչ</span><span>Էներգիայի փոփոխություն</span></div>
+        <div class="plots">
+          <figure>
+            <figcaption>1. Մոմենտները · Ն·մ</figcaption>
+            <svg id="moment-plot" viewBox="0 0 360 214" role="img" aria-label="Բեռի փոփոխական և շարժիչի հաստատուն մոմենտներն ըստ դիրքի"></svg>
+          </figure>
+          <figure>
+            <figcaption>2. Աշխատանքները և ΔT-ն · Ջ</figcaption>
+            <svg id="work-plot" viewBox="0 0 360 214" role="img" aria-label="Բեռի և շարժիչի աշխատանքներն ու դրանց գումարն ըստ դիրքի"></svg>
+          </figure>
+        </div>
+        <div id="cycle-result" class="result" aria-live="polite"></div>
+        <h3 class="lab-title">Իսկ պտույտի ներսո՞ւմ։ Ընտրիր երկու հարևան դիրք։</h3>
+        <div id="periods" class="periods" role="group" aria-label="Պտույտի միջակայքը"></div>
+        <div id="interval-result" aria-live="polite"></div>
+        <details>
+          <summary>Ինչո՞ւ է թվերով 41,9 Ն·մ, իսկ գծագրում՝ 42,1 Ն·մ</summary>
+          <p class="explain" id="rounding"></p>
+          <p class="explain">Փորձի համար ամբողջ պտույտի ծախսն ընդունել ենք 263 Ջ։ Դիրքերի միջև երևում են մոտավոր արժեքներ։ Դեղին շերտը մեկ 45° քայլ է։</p>
+        </details>
+        <a class="return-to-video" href="#energy">↑ Դիտել բացատրությունը</a>
+      </section>
       <details open id="chapters"><summary>Անցնել տեսանյութի հատվածին</summary><ol class="chapters" id="steps"></ol></details>
       <details class="practice"><summary id="question"></summary><p id="answer"></p></details>
       <details id="text"><summary>Կարդալ ամբողջ խոսքը</summary><ol class="chapters" id="speech"></ol></details>
@@ -112,7 +283,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const pad = n => String(n).padStart(2,'0');
   const time = t => pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
   const runtime = t => time(Math.round(t));
-  const short = ['Մեխանիզմի օղակները','Արագությունների պլանը','Արագացումների պլանը','Ուժերն ու բերված մոմենտը','Աշխատանքն ու էներգիան','Բերված իներցիայի մոմենտը','Վերջին թերթն ու թափանիվը','Կուրսայինի պաշտպանությունը'];
+  const reasons = [
+    ['Սկզբում հարցնում ենք՝ ինչո՞ւ է պետք թափանիվը։ Հետո պարզում ենք՝ ինչու դրա հաշվարկը սկսվում է մեխանիզմի չափերից։','Միայն 70 մմ ընթացքը իմանալով չեմ կարող ասել՝ ո՛ր անկյան դեպքում սողնակն ինչ բեռ է հաղթահարում։'],
+    ['Դիրքը տալիս է դիմադրության ուժը։ Արագությունից է կախված, թե այդ ուժը վայրկյանում քանի ջոուլ է խլում։','Միայն 6860 Ն ուժից չեմ իմանա, որ 2-րդ դիրքում դիմադրության հաղթահարման համար պետք է մոտ 5 կՎտ։'],
+    ['Սողնակն իջնում է, իսկ արագացումն ուղղված է վեր։ Դա նշանակում է, որ այն դանդաղում է։','Առանց արագացման չեմ գտնի սողնակի վրա ազդող ուժերի համազորը։ Շարժիչի մոմենտը մեր մեթոդով կարող եմ որոշել նաև առանց այդ պլանի։'],
+    ['Սողնակի ուժը պետք է արտահայտել պտտվող լիսեռի վրա համարժեք մոմենտով։ Այդպես բեռն ու շարժիչը կհամեմատեմ նույն տեղում ու նույն միավորով։','Միայն ուժերի մեծությունից կթվար, թե 3-րդ դիրքում ավելի դժվար է պտտել լիսեռը։ Արագությունները հաշվի առնելիս ամենամեծ բեռը ստացվում է 2-րդում։'],
+    ['Առաջին M-ը բեռի փոփոխական մոմենտն է, վերջինը՝ շարժիչի հաստատուն պտտող մոմենտը։ Նրանց կապում է մեկ պտույտում կատարված աշխատանքը։ Ընտրիր քայլը՝ բացատրությունը դիտելու համար։','Միայն միջին մոմենտը գտնելու համար կարելի էր աշխատանքները թվերով գումարել։ Միայն վերջնական թիվը պահելով՝ չէի տեսնի, որ 2-ից 3 անցնելիս մոտ 102 Ջ է պակասում։'],
+    ['Շարժվող մասերը պտույտի յուրաքանչյուր պահին տարբեր քանակի էներգիա ունեն։ Դրանց համարժեք իներցիան հաշվում ենք հենց մուտքային լիսեռի համար։','Միայն էներգիայի տատանումից չեմ իմանա, թե որքան կփոխվի արագությունը։ Նույն աշխատանքը թեթև և ծանր անիվների արագությունները տարբեր չափով է փոխում։'],
+    ['Պտույտի ծանր հատվածում թափանիվը վերադարձնում է թեթև հատվածում կուտակած էներգիան։ Պետք է որոշել՝ ինչ իներցիա է անհրաժեշտ տրված անհավասարության համար։','Միայն էներգիայի գրաֆիկով չէի կարող հաշվի առնել փոփոխական իներցիան։ Դրա համար միասին ենք օգտագործում երկու կորերն ու շոշափողները։'],
+    ['Առաջին դեմքով բացատրում եմ, թե ինչպես յուրաքանչյուր արդյունքից հասա հաջորդ խնդրին։ Վերջում պատասխանում եմ հանձնաժողովի չորս հնարավոր հարցի։','Ի՞նչ եմ հիմնավորում յուրաքանչյուր թերթով և առանց ո՞ր տվյալի չէր ստացվի հաջորդ հաշվարկը։']
+  ];
+  const short = ['Կուրսայինի նպատակը','Արագությունների պլանը','Արագացումների պլանը','Ուժերն ու բերված մոմենտը','Ինչո՞ւ M → A → M','Բերված իներցիայի մոմենտը','Վերջին թերթն ու թափանիվը','Կուրսայինի պաշտպանությունը'];
   const sheets = ['A3_1','A3_2','A4_graf','A3_4'];
   const original = [0,399.405,1133.276,1439.711,1439.711,1908.445,2172.775,0];
   el('total').textContent=runtime(lessons.reduce((t,l)=>t+l.duration,0));
@@ -121,26 +302,135 @@ document.addEventListener('DOMContentLoaded', () => {
     el('playlist').insertAdjacentHTML('beforeend','<a href="#'+l.slug+'"><span class="num">'+pad(i+1)+'</span><span>'+short[i]+'</span><time>'+runtime(l.duration)+'</time></a>');
     el('mobile-list').add(new Option(pad(i+1)+' · '+short[i]+' · '+runtime(l.duration),l.slug));
   });
+  function makeExperiment(sheet) {
+    const slider=el('torque'), tau=2*Math.PI, target=sheet.cycle/tau;
+    const positions=sheet.torque.map((_,i)=>i), count=positions.length-1;
+    // Keep the shape measured on the drawing, normalizing to the displayed whole joules.
+    const load=sheet.load.map(a=>-a*sheet.cycle/sheet.load.at(-1));
+    const presets=[...el('experiment').querySelectorAll('[data-m]')];
+    const valueOf=b=>b.dataset.m==='balance'?Number(target.toFixed(2)):Number(b.dataset.m);
+    const num=(v,d=0)=>v.toFixed(d).replace('.',',').replace('-','−');
+    const signed=v=>(v>0?'+':'')+num(v,Math.abs(v)<1&&v!==0?2:0);
+    const unit=v=>num(v,Number.isInteger(v)?0:2)+' Ն·մ';
+    let step=3;
+    function plot(id,series,limits,ticks) {
+      const x=i=>47+296*i/count;
+      const y=v=>179-164*(v-limits[0])/(limits[1]-limits[0]);
+      const rows=['<rect x="'+x(step-1)+'" y="11" width="'+(296/count)+'" height="171" rx="4" fill="#fae8ba"/>'];
+      for(const v of ticks){
+        rows.push('<path d="M45 '+y(v)+'H345" stroke="'+(v===0?'#78918a':'#dae2dc')+'"/>'+
+          '<text text-anchor="end" x="40" y="'+(y(v)+4)+'">'+num(v)+'</text>');
+      }
+      for(const i of positions){
+        const hot=i===step||i===step-1;
+        rows.push('<path d="M'+x(i)+' 13V183" stroke="#87998f" opacity=".22" stroke-dasharray="3,4"/>'+
+          '<text text-anchor="middle" x="'+x(i)+'" y="201" class="'+(hot?'marker':'')+'">'+i+'</text>');
+      }
+      for(const [values,color] of series){
+        // Same shape-preserving cubic slopes as model.py for equally spaced angles.
+        const slopes=values.map((v,i)=>{
+          if(!i)return values[1]-v;
+          if(i===count)return v-values[i-1];
+          const a=v-values[i-1], b=values[i+1]-v;
+          return a*b<=0?0:2*a*b/(a+b);
+        });
+        let path='M'+x(0)+' '+y(values[0]);
+        for(let i=1;i<=count;i++){
+          path+=' C'+x(i-2/3)+' '+y(values[i-1]+slopes[i-1]/3)+' '+x(i-1/3)+' '+y(values[i]-slopes[i]/3)+' '+x(i)+' '+y(values[i]);
+        }
+        rows.push('<path d="'+path+'" fill="none" stroke="var(--'+color+')" stroke-width="2.6"/>');
+        for(const j of [step-1,step,count].filter((v,i,a)=>a.indexOf(v)===i)){
+          rows.push('<circle r="3.3" cx="'+x(j)+'" cy="'+y(values[j])+'" fill="var(--'+color+')" stroke="white" stroke-width="1.1"/>');
+        }
+      }
+      el(id).innerHTML=rows.join('');
+    }
+    function update(){
+      const m=Number(slider.value);
+      const balanced=m===Number(target.toFixed(2));
+      const work=balanced?sheet.cycle:m*tau;
+      const motor=positions.map(i=>work*i/count);
+      const energy=load.map((a,i)=>a+motor[i]);
+      const net=work-sheet.cycle;
+      el('torque-value').textContent=(balanced?'≈ ':'')+unit(m);
+      slider.setAttribute('aria-valuetext',unit(m));
+      for(const b of presets)b.setAttribute('aria-pressed',String(m===valueOf(b)));
+      plot('moment-plot',[[sheet.torque,'red'],[positions.map(()=>m),'teal']],[-245,85],[-200,-100,0,60]);
+      plot('work-plot',[[load,'red'],[motor,'teal'],[energy,'blue']],[-300,460],[-263,-130,0,130,263,400]);
+      const result=el('cycle-result');
+      result.dataset.state=balanced?'balanced':net<0?'low':'high';
+      const message=balanced?'Մեկ պտույտի վերջում արագությունը վերականգնվում է։ Պտույտի ներսում կապույտ կորը դեռ տատանվում է։':
+        net<0?'Մեկ պտույտի հաշվով էներգիա է պակասում։ Եթե պակասը կրկնվի ամեն պտույտում, թափանիվի կուտակած էներգիան աստիճանաբար կսպառվի։':
+        'Շարժիչն ավելի շատ էներգիա է տալիս, քան ծախսվում է։ Հաջորդ պտույտը կսկսվի ավելի մեծ արագությամբ։';
+      result.innerHTML='<strong>Մեկ պտույտում՝ '+num(work,Math.abs(net)<1&&!balanced?2:0)+' − '+num(sheet.cycle)+' ≈ '+signed(net)+' Ջ</strong>'+message;
+      const change=load[step]-load[step-1], delta=change+work/count;
+      const detail=delta<0?'Պակասող էներգիան տալիս են շարժվող մասերը, այդ թվում՝ թափանիվը։':
+        'Այս հատվածում շարժվող մասերը կինետիկ էներգիա են կուտակում։';
+      // Only show an equation when its visible rounded terms agree.
+      const fmt=(v,d)=>num(v,d).replace(/,0+$/,'');
+      let precision=0;
+      const scaled=(v)=>Math.round(v*10**precision);
+      while(precision<3 && (scaled(work/count)+scaled(change)!==scaled(delta) ||
+         [work/count,delta].some(v=>v!==0&&scaled(v)===0)))precision++;
+      const given=fmt(work/count,precision), expense=fmt(Math.abs(change),precision);
+      const eq=scaled(work/count)+scaled(change)===scaled(delta)?
+        given+(change>=0?' + ':' − ')+expense+' ≈ ':'ΔT ≈ ';
+      const netStep=(delta>0?'+':'')+fmt(delta,precision);
+      el('interval-result').innerHTML='<strong>'+ (step-1)+' → '+step+' դիրքեր՝ '+eq+netStep+' Ջ</strong>'+
+        'Շարժիչը տալիս է մոտ '+given+' Ջ։ Բեռը '+(change<0?'խլում':'ավելացնում')+' է մոտ '+expense+' Ջ։ '+detail;
+      for(const b of el('periods').children)b.setAttribute('aria-pressed',String(step===Number(b.dataset.step)));
+    }
+    for(let i=1;i<=count;i++){
+      const b=document.createElement('button');
+      b.type='button';
+      b.dataset.step=i;
+      b.textContent=(i-1)+' → '+i;
+      b.onclick=()=>{step=i;update()};
+      el('periods').append(b);
+    }
+    slider.oninput=update;
+    for(const b of presets)b.onclick=()=>{slider.value=valueOf(b);update()};
+    el('rounding').textContent='Թվային ստուգման համար մեկ պտույտի '+num(sheet.cycle)+' Ջ աշխատանքը բաժանում ենք 2π ռադիանի վրա։ Ստանում ենք մոտ '+num(target,1)+' Ն·մ։ Թերթի վրա '+num(sheet.motor.at(-1),1)+' մմ բարձրանում ենք 160 մմ երկարության վրա։ Նույն թեքությամբ P բևեռից '+num(sheet.pole)+' մմ աջ գնալիս բարձրանում ենք մոտ '+num(sheet.ordinate,1)+' մմ։ Մոմենտի մասշտաբով՝ '+num(sheet.ordinate,1)+' × '+num(sheet.momentScale,2)+' ≈ '+num(sheet.graphTorque,1)+' Ն·մ։ Փոքր տարբերությունը չափումների ու մասշտաբների կլորացումից է։';
+    slider.value=target.toFixed(2);
+    update();
+  }
+  makeExperiment(lessons.find(l=>l.slug==='energy').sheetData);
   let current = -1;
+  const follow=connectGuide(lessons,short,time,s=>{
+    history.pushState(null,'','#'+lessons[s.i].slug);
+    select(s.i);
+    player.currentTime=s.start;
+    player.play().catch(()=>{});
+    el('watch').scrollIntoView({block:'start'});
+  });
   function select(i) {
     if (i===current) return;
     current=i;
     const l=lessons[i], path='video/why/'+l.slug;
     player.pause();
-    player.poster=path+'.jpg';
-    player.src=path+'.mp4';
+    player.poster=path+'.jpg?v=3';
+    player.src=path+'.mp4?v=3';
     player.defaultPlaybackRate=Number(el('rate').value);
     player.playbackRate=player.defaultPlaybackRate;
     el('mobile-list').value=l.slug;
-    el('download').href=path+'.mp4';
+    el('download').href=path+'.mp4?v=3';
     el('title').textContent=l.title;
     document.title=l.title+' · ՄՄՏ';
     el('number').textContent=(i===7?'Պաշտպանության օրինակ':'Տեսադաս '+(i+1)+' / 7')+' · '+runtime(l.duration);
-    el('description').textContent=i===7?'Առաջին դեմքով ներկայացնում եմ աշխատանքս՝ առաջադրանքից մինչև թափանիվի հաշվարկը։ Վերջում պատասխանում եմ հանձնաժողովի երկու հնարավոր հարցի։':l.question;
+    el('description').textContent=reasons[i][0];
+    el('reason-title').textContent=i===7?'Փորձիր պատասխանել։':'Ի՞նչ կմնա անհայտ։';
+    el('missing').textContent=reasons[i][1];
+    el('experiment').hidden=l.slug!=='energy';
+    el('chain').innerHTML=l.slug!=='energy'?'':[
+      [1,'Mₚ(φ)','Ե՞րբ է լիսեռը ծանր պտտվում։ 2-րդ դիրքում բերված մոմենտը −222,9 Ն·մ է։ Այդ կետից դեռ չգիտեմ՝ ինչ անկյան վրա է բեռը մեծ։'],
+      [7,'Aᵣ ≈ −263 Ջ','Որքա՞ն էներգիա է խլում բեռը մեկ պտույտում։ Ամբողջ կորի նշանով մակերեսը տալիս է 8′ կետի արժեքը։'],
+      [8,'Aₘ ≈ +263 Ջ','Որքա՞ն պիտի վերադարձնի շարժիչը։ Նույն արագությամբ հաջորդ պտույտը սկսելու համար 8′-ը հայելային տեղափոխում եմ 8″։'],
+      [10,'Mₘ ≈ 42,1 Ն·մ','Ի՞նչ հաստատուն մոմենտով կստանամ այդ աշխատանքը։ 0–8″ ուղղի թեքությունը ցույց է տալիս մեկ ռադիանին ընկնող աշխատանքը։']
+    ].map(([k,key,why])=>'<button type="button" data-start="'+l.scenes[k].start+'"><b>'+key+'</b><span>'+why+'</span><time>▶ '+time(l.scenes[k].start)+'</time></button>').join('');
     el('links').innerHTML=l.sheets.map(n=>'<a href="chertej_'+sheets[n-1]+'.pdf">Թերթ '+n+' ↗</a>').join('')+
       '<a href="gceri_video.html#t='+original[i]+'">Ինչպես գծել ↗</a>'+
       (i===7?'<a href="hashvebacatragir.pdf">Հաշվեբացատրագիր ↗</a>':'<a href="#'+lessons[i+1].slug+'">'+(i===6?'Անցնել պաշտպանությանը':'Հաջորդ դասը')+' →</a>');
-    el('question').textContent=i===7?l.question:'Ստուգիր պատասխանդ';
+    el('question').textContent=l.question;
     el('answer').textContent=l.answer;
     document.querySelector('.practice').open=false;
     el('text').open=false;
@@ -152,18 +442,36 @@ document.addEventListener('DOMContentLoaded', () => {
     highlight();
   }
   function highlight() {
+    if(current<0)return;
     const idx=lessons[current].scenes.findLastIndex(s=>s.start<=player.currentTime+.03);
+    follow(current,idx);
     for(const id of ['steps','speech']){
       el(id).querySelectorAll('button').forEach((b,i)=>i===idx?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));
     }
   }
   function route(){
-    const i=lessons.findIndex(l=>l.slug===location.hash.slice(1));
+    const directory={'#trace':'trace','#guide':'lookup'}[location.hash];
+    el('lookup').open=directory==='lookup';
+    el('trace').open=directory==='trace';
+    if(directory){
+      if(current<0)select(0);
+      player.pause();
+      el(directory).scrollIntoView({block:'start'});
+      return;
+    }
+    const experiment=location.hash==='#experiment';
+    const slug=experiment?'energy':location.hash.slice(1);
+    const i=lessons.findIndex(l=>l.slug===slug);
     select(i<0?0:i);
+    if(experiment){
+      player.pause();
+      el('experiment').scrollIntoView({block:'start'});
+    }
   }
   function show(slug) {
     if (location.hash!=='#'+slug) history.pushState(null,'','#'+slug);
     route();
+    if(['experiment','trace','guide'].includes(slug))return;
     el('watch').scrollIntoView({block:'start'});
     player.play().catch(()=>{});
   }
@@ -173,6 +481,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click',e=>{
     const item=e.target.closest('button[data-start]');
     if(item){
+      if(['#experiment','#trace','#guide'].includes(location.hash)){
+        history.pushState(null,'','#'+lessons[current].slug);
+        route();
+      }
       player.currentTime=Number(item.dataset.start);
       player.play().catch(()=>{});
       el('watch').scrollIntoView({block:'start'});

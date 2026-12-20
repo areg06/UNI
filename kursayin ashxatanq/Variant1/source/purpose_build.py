@@ -11,6 +11,8 @@ from pathlib import Path
 import subprocess
 import wave
 
+import calc as C
+import model as M
 from purpose_lessons import LESSONS
 from purpose_draw import W,H,FPS,FOCUS,plate,frame
 from video_build import timestamp,synthesize,probe
@@ -23,11 +25,26 @@ def timeline(lesson, entries):
     steps=[]
     captions=[]
     for e in entries:
-        steps.append(dict(start=cursor,title=e['title'],speech=e['speech']))
+        step={key:e[key] for key in ('view','title','speech','value','idea','rows','page') if key in e}
+        steps.append(dict(step,start=cursor))
         for c in e['captions']:
             captions.append(dict(start=c['start']+cursor,end=c['end']+cursor,text=c['text']))
         cursor+=e['duration']
-    return dict(lesson,scenes=steps,duration=cursor),captions
+    info=dict(lesson,scenes=steps,duration=cursor)
+    if lesson['slug']=='mechanism':
+        # The explorer reads the same rounded rows as notebook.py, for all eight positions.
+        info['positions']=[
+            dict(j=j, travel=C.r(M.POS[j%8]['sF']*M.MU*1000),velocity=C.vchain(j%8),
+                 moment=C.MP[j], inertia=C.IP[j],load=C.AR[j],drive=C.AM[j],
+                 delta=C.DE[j],joules=C.EM_ROWS[j]['DEjoule'],
+                 mid=C.YMID[j-1] if j else None)
+            for j in range(9)]
+    if lesson['slug']=='energy':
+        # Use the actual third sheet values, including the notebook's rounded scales.
+        info['sheetData']=dict(torque=[row['M'] for row in C.MP],load=C.AR,motor=C.AM,
+                               workScale=C.MU_A,cycle=C.A_CYCLE,graphTorque=C.M_M,
+                               pole=C.OP,ordinate=C.YMM,momentScale=C.MU_M)
+    return info,captions
 
 
 def encode(task):
@@ -64,7 +81,7 @@ def encode(task):
             bg=plate(lesson,number,idx)
             if number==8 and e['view'] in FOCUS:e['sheet']=FOCUS[e['view']]
             if idx==0:
-                poster=frame(bg,e,.30,'',0)
+                poster=frame(bg,e,1.0 if e['view']=='two_moments' else .30,'',0)
                 poster.save(DEST/(name+'.jpg'),quality=93)
             frames=round(e['duration']*FPS)
             for k in range(frames):
