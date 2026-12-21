@@ -51,7 +51,15 @@ def data():
         curves[key]=[[round(j+1/3,4),round(values[j]+derivatives[j]/3,6),
                       round(j+2/3,4),round(values[j+1]-derivatives[j+1]/3,6),
                       j+1,values[j+1]] for j in range(8)]
-    return dict(chapters=chapters,brief=brief,speech=full,pos=pos,curves=curves,acc=points(M.aplan(2)),vel=points(M.vplan(2)),
+    rollers=json.loads((HERE.parent/'video'/'cargo-rollers.json').read_text())
+    # The small-screen reader uses the final film's exact cue times, also offline.
+    vtt=(HERE.parent/'video'/'cargo-rollers.hy.vtt').read_text()
+    rollers['cues']=[]
+    for cue in vtt.strip().split('\n\n')[1:]:
+        stamp,*lines=cue.splitlines()
+        h,m,sec=stamp.split(' --> ')[0].split(':')
+        rollers['cues'].append([int(h)*3600+int(m)*60+float(sec),' '.join(lines)])
+    return dict(rollers=rollers,chapters=chapters,brief=brief,speech=full,pos=pos,curves=curves,acc=points(M.aplan(2)),vel=points(M.vplan(2)),
                 D=M.D,A=M.A,bottom=points(M.position(M.TH0P,M.POS[4]['C'])),
                 force=[[i/2,round(M.FMAX*M.fre_shape(i/140),2)] for i in range(141)],
                 loop=[s['bezier'] for s in C.FLYWHEEL['segments']],

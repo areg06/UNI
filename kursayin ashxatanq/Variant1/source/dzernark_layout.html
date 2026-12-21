@@ -14,6 +14,16 @@
 @media(max-width:700px){body{font-size:15.5px}.hero,.grid{grid-template-columns:1fr}.hero{padding-bottom:16px}.hero figure{max-width:480px;justify-self:center;width:100%}header nav{font-size:13px;gap:10px;padding:13px 0 9px}header nav .row{gap:14px}#print{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr 1.24fr;gap:10px;align-items:stretch}.tabs a{font-size:13px;text-align:center;line-height:1.5;display:flex;align-items:center;justify-content:center;padding:8px 0 10px;overflow-wrap:anywhere}main{margin-top:18px!important}h2{margin-top:25px}.steps li{padding-left:0}.steps h3{padding:3px 0 6px 40px;font-size:17px}.steps li:before{width:28px;line-height:28px;top:0}.links{gap:6px 13px}.formula{font-size:15px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:10px}.facts b{font-size:16px}.facts small{font-size:12px}.numbers{gap:4px}.numbers button{flex:1;padding:6px 2px;min-width:27px}.term,.say{padding:16px}.tools input{flex:1 0 100%;width:100%}.tools select{flex:1 1 180px}.tools button{padding-inline:7px}.mini select,.tools select,.tools input{font-size:16px}.script p{font-size:16px}.pager a{max-width:100%}.routes{gap:8px 14px}}
 @media(max-width:385px){.tabs a{font-size:11.5px}.wrap{width:94%}header .brand{font-size:12px}.mini select{padding:8px 3px}.tools select{width:100%}h1{font-size:25px}}
 @media print{header,aside,footer,.mini,.pager,.tools,.numbers,.links,.routes,.term a,.noprint{display:none!important}.layout{display:block}.wrap{width:100%}body{font-size:11pt;background:white}figure,.term,.steps li,.say,.ask,.script p,.facts{break-inside:avoid}h1,h2,h3,.prompt{break-after:avoid}.grid{display:block}.term{margin:0 0 8px;padding:10px}.term dd{font-size:10pt}.script p{font-size:12pt}.hero{grid-template-columns:1fr 42%}a{color:inherit}}
+#rollers{padding:16px 0 20px;margin-top:16px;border-bottom:1px solid var(--line)}
+#rollers h2{margin:4px 0 12px}#roller-film{display:block;background:var(--night);border-radius:12px;aspect-ratio:16/9;width:min(100%,125vh);margin:auto}
+.film-tools{font-size:14px;gap:8px 20px;margin:12px 0}.film-tools select{padding:6px 9px;margin-left:6px}
+.film-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+.film-list button{display:flex;align-items:baseline;text-align:left;gap:12px;padding:10px 12px;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:8px;background:white}
+.film-list b{font-variant-numeric:tabular-nums;color:var(--sea)}
+.film-list button[aria-current]{background:var(--night);color:white;border-color:var(--night)}.film-list [aria-current] b{color:#efc477}
+#film-script h3{margin:18px 0 5px;color:var(--sea);font-size:17px}
+#film-caption{display:none}
+@media(max-width:760px){#film-caption{display:grid;align-items:center;text-align:center;background:var(--soft);color:var(--night);font-size:16px;line-height:1.5;min-height:7.3em;padding:10px 12px;border-radius:10px;margin-top:6px}.film-list{grid-template-columns:1fr}.film-tools{gap:9px 12px;font-size:13px}.film-list button{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -39,7 +49,7 @@
 <div id="results"></div>
 </section>
 <section class="air" id="aircraft" hidden>
-<nav class="routes" aria-label="Բեռնախցիկի մասին"><a class="primary" href="#brief">▶ Կարճ պատասխան</a><a class="primary secondary" href="#speech">▶ Ամբողջ խոսքը</a><a href="#questions">Դասախոսի հարցերը ↓</a></nav>
+<nav class="routes" aria-label="Բեռնախցիկի մասին"><a class="primary" href="#rollers">▶ Գլանակներն ու F սողնակը</a><a class="primary secondary" href="#brief">▶ Կարճ պատասխան</a><a class="primary secondary" href="#speech">▶ Ամբողջ խոսքը</a><a href="#questions">Դասախոսի հարցերը ↓</a></nav>
 <div class="hero">
 <div><div class="over">ՆԵՐԱԾՈՒԹՅՈՒՆ ԵՎ ԵԶՐԱԿԱՑՈՒԹՅՈՒՆ</div>
 <h1>Ի՞նչ գործ է կատարում մեխանիզմը բեռնախցիկում։</h1>
@@ -48,11 +58,11 @@
 <figure>
 <svg viewBox="0 0 500 310" role="img" aria-label="Բեռնախցիկի հատակի պայմանական տեսքը վերևից։ Գնդիկավոր հենարաններից բեռնահարթակն անցնում է գլանային ուղու վրա և ամրացվում։">
 <defs><pattern id="balls" x="32" y="89" width="23" height="24" patternUnits="userSpaceOnUse"><circle cx="11" cy="12" r="6" fill="#e2ebe7" stroke="#6a928c" stroke-width="2"/></pattern>
-<pattern id="rollers" width="27" height="52" patternUnits="userSpaceOnUse"><rect x="3" width="12" height="49" rx="5" fill="#c9dbd4" stroke="#63847f" stroke-width="2"/></pattern></defs>
+<pattern id="roller-pattern" width="27" height="52" patternUnits="userSpaceOnUse"><rect x="3" width="12" height="49" rx="5" fill="#c9dbd4" stroke="#63847f" stroke-width="2"/></pattern></defs>
 <g fill="#133434" font-size="17" font-weight="600"><text x="24" y="36">Դռան մոտ</text><text x="219" y="36">Գլանային ուղի</text></g>
 <path d="M20 249V63H425Q483 73 483 155T425 249H20" fill="#f5f8f6" stroke="#a6bcb4" stroke-width="2"/>
 <rect x="29" y="81" width="128" height="151" fill="url(#balls)"/>
-<g fill="url(#rollers)"><rect x="160" y="89" width="282" height="50"/><rect x="160" y="173" width="282" height="50"/></g>
+<g fill="url(#roller-pattern)"><rect x="160" y="89" width="282" height="50"/><rect x="160" y="173" width="282" height="50"/></g>
 <g stroke="#167765" stroke-width="6"><path d="M162 80H430 M162 232H430"/></g>
 <rect x="290" y="92" width="134" height="127" rx="5" fill="#dfece5" stroke="#135c53" stroke-width="3"/><path d="M292 94L422 217M422 94L292 217" stroke="#96b9ac" stroke-width="2"/>
 <path d="M73 216V177Q73 155 97 155H263" fill="none" stroke="#bd542d" stroke-width="6" stroke-linecap="round"/><path d="M254 143L275 155 254 167Z" fill="#bd542d"/>
@@ -60,6 +70,20 @@
 <g font-weight="700" font-size="17" text-anchor="middle" fill="#19473e"><circle cx="65" cy="103" r="15" fill="#164c47"/><text x="65" y="109" fill="white">1</text><circle cx="211" cy="116" r="15" fill="#164c47"/><text x="211" y="122" fill="white">2</text><circle cx="358" cy="156" r="17" fill="#164c47"/><text x="358" y="162" fill="white">3</text><text x="100" y="284">Հենարաններ</text><text x="354" y="284">Բեռնահարթակ</text></g>
 </svg>
 <figcaption>Պայմանական տեսք վերևից։ Սլաքը ցույց է տալիս բեռնահարթակի ուղին։ F սողնակը տեսնում ես մեխանիզմի առանձին գծագրում։</figcaption></figure></div>
+<section class="noprint" id="rollers" aria-labelledby="film-title">
+<div class="over">ՏԵՍԱԴԱՍ · 2 րոպե 27 վայրկյան · Հայերեն սինթեզված ձայն և ենթագրեր</div>
+<h2 id="film-title">Ի՞նչ կապ ունի F սողնակը գլանակների հետ։</h2>
+<video id="roller-film" controls playsinline preload="metadata" aria-labelledby="film-title" poster="video/cargo-rollers.jpg" src="video/cargo-rollers.mp4"></video>
+<p id="film-caption" aria-label="Տեսանյութի ենթագրեր" hidden></p>
+<div class="row spread film-tools">
+<label>Արագություն<select id="film-speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+<a href="video/cargo-rollers.mp4" download>Ներբեռնել MP4-ը ↓</a></div>
+<p>Դիտիր՝ ինչ է լինում, երբ կանգնակն իջնում է, իսկ գլանակները դեռ չեն պտտվում։ Կանգնակը պայմանական օրինակ է։ Քո գծագիրն ավարտվում է F սողնակով։</p>
+<div class="film-list" id="film-list" role="group" aria-label="Ընտրել տեսարան"></div>
+<details class="ask"><summary>Կարդալ տեսանյութի խոսքը</summary>
+<div id="film-script"></div>
+<div class="links"><a download href="video/cargo-rollers.hy.vtt">Ներբեռնել հայերեն ենթագրերը ↓</a><a href="https://huggingface.co/davit312/piper-TTS-Armenian">Սինթեզված ձայն · Գոռ</a></div></details>
+</section>
 <h2>Դռան մոտից մինչև ամրացված դիրք</h2>
 <ol class="steps">
 <li><h3>Շրջել ու հավասարեցնել</h3><p>Բեռնահարթակը բեռը կրող հարթ հիմքն է։ Դռան մոտ պետք է փոխել դրա շարժման ուղղությունը։ Գնդիկավոր հենարանները կարող են պտտվել տարբեր ուղղություններով, ուստի օգնում են հարթակը շրջել ու համընկեցնել ուղու հետ։</p></li>
@@ -338,7 +362,40 @@ el('lesson-body').onclick=e=>{
   const b=e.target.closest('[data-j]');
   if(b){j=Number(b.dataset.j);displayPosition(j)}
 };
-const narrators=[];
+const film=el('roller-film'),speed=el('film-speed'),scenes=model.rollers.chapters;
+const narrators=[film];
+const filmTime=t=>Math.floor(Math.round(t)/60)+':'+pad(Math.round(t)%60);
+const sceneButtons=scenes.map(({title,start,speech})=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<b>${filmTime(start)}</b><span>${title}</span>`;
+  b.onclick=()=>{
+    film.currentTime=start;
+    film.play().catch(()=>film.focus());
+    film.scrollIntoView({block:'start'});
+  };
+  el('film-list').append(b);
+  el('film-script').insertAdjacentHTML('beforeend',`<h3>${filmTime(start)} · ${title}</h3><p>${speech}</p>`);
+  return b;
+});
+function highlightScene(){
+  const t=film.currentTime;
+  const reader=el('film-caption');
+  reader.hidden=t===0||film.ended;
+  let phrase='';
+  for(const [time,words] of model.rollers.cues){
+    if(time>t)break;
+    phrase=words;
+  }
+  if(reader.textContent!==phrase)reader.textContent=phrase;
+  sceneButtons.forEach((b,i)=>{
+    if(scenes[i].start<=t&&(!scenes[i+1]||t<scenes[i+1].start))b.setAttribute('aria-current','time');
+    else b.removeAttribute('aria-current');
+  });
+}
+film.ontimeupdate=film.onseeked=film.onended=highlightScene;
+highlightScene();
+speed.onchange=()=>film.playbackRate=Number(speed.value);
+film.onratechange=()=>speed.value=String(film.playbackRate);
 for(const [id,file,time] of [['brief','brief','0:37'],['speech','full','3:17']]){
   const audio='video/cargo-'+file+'.mp3';
   el(id).insertAdjacentHTML('beforeend',`<div class="say noprint"><div class="row spread"><b>Լսել · մոտ ${time}</b><a download href="${audio}">Ներբեռնել ձայնը ↓</a></div>
@@ -346,13 +403,13 @@ for(const [id,file,time] of [['brief','brief','0:37'],['speech','full','3:17']])
     model[id].map(([name,tip,words])=>`<h3>${name}</h3><div class="prompt">${tip}</div><p>${words}</p>`).join(''));
   const audioNode=el(id).querySelector('audio');
   narrators.push(audioNode);
-  audioNode.onplay=()=>narrators.filter(a=>a!==audioNode).forEach(a=>a.pause());
 }
+for(const node of narrators)node.onplay=()=>narrators.filter(a=>a!==node).forEach(a=>a.pause());
 el('print').onclick=()=>window.print();
 function route(){
   const hash=location.hash.slice(1);
   const match=hash.match(/^terms(?:-(\d+))?$/);
-  const air=['aircraft','brief','speech','questions'].includes(hash);
+  const air=['aircraft','rollers','brief','speech','questions'].includes(hash);
   const guide=!match&&!air;
   el('guide').hidden=!guide;el('dictionary').hidden=!match;el('aircraft').hidden=!air;
   active(el('tab-guide'),guide);active(el('tab-dict'),!!match);active(el('tab-air'),air);
@@ -365,7 +422,7 @@ function route(){
     el('filter').value=Number(match[1])<=chapters.length?match[1]:'0';
     el('search').value='';search();
   }
-  document.title=(guide?chapters[current].title:air?'Ինքնաթիռում կիրառումը':'Սահմանումներ')+' · Կուրսային աշխատանք';
+  document.title=(guide?chapters[current].title:hash==='rollers'?el('film-title').textContent:air?'Ինքնաթիռում կիրառումը':'Սահմանումներ')+' · Կուրսային աշխատանք';
   if(air&&hash!=='aircraft')el(hash).scrollIntoView({block:'start'});
   else window.scrollTo(0,0);
 }
